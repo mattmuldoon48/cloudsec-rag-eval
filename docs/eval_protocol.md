@@ -9,7 +9,7 @@ The repository contains two local document sets under `data/raw_docs/`:
 - **Synthetic starter docs**: short, non-official sample notes used by the original starter eval (`data/eval_sets/cloudsec_eval_v1.jsonl`). These are useful for exercising the pipeline locally, but they should not be described as AWS, NIST, or production guidance.
 - **Official-source notes**: concise local notes derived from public AWS IAM, AWS CloudTrail, and NIST SP 800-61 Rev. 3 sources. These notes include source URLs in `data/doc_manifest.json`, but they are not full copies of the upstream documentation.
 
-The current credibility numbers in the README are based on the official-source-notes eval set, not the synthetic starter data.
+The README metrics use the official-source-notes question set rather than the starter question set. This does not select an official-only retrieval corpus: with the default raw-document directory and manifest, index builds include both synthetic samples and official-source notes. Experiment names, `source_type`, and `is_official` do not filter indexed or retrieved documents. Synthetic samples can therefore appear as answer evidence. To evaluate an official-only corpus, prepare a separate raw-document directory and matching manifest, then build a separate index using the README's [alternate-corpus instructions](../README.md#ingest-an-alternate-corpus); treat those results as a different corpus experiment.
 
 ## Chunking and retrieval setup
 
