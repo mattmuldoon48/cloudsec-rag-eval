@@ -132,6 +132,33 @@ The judge returns structured JSON with:
 
 The reported `average_faithfulness_score` is the average judge score across questions. Citation presence and citation-number validity are checked separately in code. Expected answer points are checked with lightweight keyword overlap, so missing-point counts are a heuristic review aid rather than a semantic grading system.
 
+### Authoring and previewing prompt templates
+
+Select custom templates through the experiment JSON fields `answer_prompt_path` and `faithfulness_judge_prompt_path`. Templates use Python `str.format`: the answer template can reference `{question}` and `{evidence}`; the judge template can also reference `{answer}`.
+
+Double literal braces in template text, including JSON examples: `{{` and `}}` render as `{` and `}`. The bundled judge template demonstrates this. Braces inside substituted question, evidence, or answer values do not need escaping. Invalid format syntax or unknown placeholders fail before the corresponding model request, not through the judge-response fallback below.
+
+From the repository root, preview both templates without an index, API key, or model calls; replace the filenames with your custom paths:
+
+```bash
+python - <<'PY'
+from pathlib import Path
+
+values = {
+    "question": "What does this policy allow?",
+    "evidence": '[1] Policy | policy.md\n{"Effect": "Allow"}',
+}
+templates = (
+    ("prompts/answer_v1.txt", values),
+    ("prompts/faithfulness_judge_v1.txt",
+     {**values, "answer": "The policy allows the action [1]."}),
+)
+for filename, fields in templates:
+    print(f"\n=== {filename} ===")
+    print(Path(filename).read_text(encoding="utf-8").format(**fields))
+PY
+```
+
 ### Interpreting judge-output failures
 
 Unparseable judge text or a response that fails the judgment schema becomes a conservative fallback: `faithfulness_score=0.0`, `is_faithful=false`, and `unsupported_claims=["Judge did not return valid JSON."]`. This diagnostic also covers syntactically valid JSON with missing or extra fields, wrong types, or invalid score ranges. Its `rationale` preserves the raw response with surrounding whitespace stripped; it is not an explanation of unsupported answer claims.
