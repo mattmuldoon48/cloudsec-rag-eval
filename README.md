@@ -154,6 +154,8 @@ The source `score` is cosine similarity (`1 - cosine distance`) between the quer
 
 Retrieval selects up to `top_k` nearest chunks, limited by the number of indexed chunks—not `top_k` distinct documents. Multiple numbered sources can therefore show the same file. There is no minimum similarity cutoff: even zero- or negative-similarity chunks can be returned and passed to answer generation. The CLI does not reject an out-of-corpus question or skip generation based on relevance, so a populated source list does not establish that the corpus can answer it.
 
+`ask.py` is a generation demo, not an evaluation run: it performs no citation checks or faithfulness judging and saves no eval report. `=== Sources ===` lists every retrieved chunk, including chunks the answer never cites. For scored results, add the question and its expected evidence to an eval set and run `run_eval.py` with that set configured; this generates a new answer rather than grading the earlier CLI answer. See [eval-set configuration](docs/eval_protocol.md) for the input format and validation command.
+
 A good cited answer should stay inside the retrieved evidence, cite the source notes it used, and say when the local corpus is insufficient. Treat uncited operational advice as a review finding, not as validated guidance.
 
 Run the official-source eval:
