@@ -90,6 +90,12 @@ If you prefer Poetry:
 poetry install
 ```
 
+`poetry install` does not activate its environment in your current shell. For the Python commands below and in linked documentation, use `poetry run python` instead of `python`, including `poetry run python -m pytest`. For example, check the question CLI without an API call:
+
+```bash
+poetry run python scripts/ask.py --help
+```
+
 Copy the example environment file:
 
 ```bash
