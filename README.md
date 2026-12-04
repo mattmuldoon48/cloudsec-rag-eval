@@ -128,6 +128,12 @@ Without a JSON, environment, or `.env` override, `top_k` is `3`. `experiment_nam
 
 Base environment/`.env` settings are validated before the JSON overlay, so a config cannot repair an invalid base value. The merged settings are validated again, including the requirement that chunk overlap be smaller than chunk size.
 
+### Data sent to OpenAI
+
+“Local” describes the pipeline and saved artifacts, not local model execution. Building an index sends every chunk's text to OpenAI for embedding. Querying a nonempty index also sends the question for embedding. With the bundled prompts, answer generation sends the question and retrieved chunk text, including document titles and source paths; evaluation's faithfulness judge additionally receives the generated answer.
+
+The request pipeline does not automatically redact sensitive content. Before using a custom corpus, remove secrets and confidential material from documents, questions, titles, and paths unless their transmission is authorized. Use the [offline chunk and evidence preview](docs/eval_protocol.md#preview-chunk-text-and-evidence) to inspect source content before making model calls.
+
 ## Demo Commands
 
 Build the official-source-notes index:
