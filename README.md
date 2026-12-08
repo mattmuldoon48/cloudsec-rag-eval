@@ -176,7 +176,16 @@ Run the official-source eval:
 python scripts/run_eval.py --config configs/official_notes.json
 ```
 
-The eval command writes a timestamped JSON report under `reports/runs/` and prints the saved report path; review aggregate retrieval, faithfulness, latency, and estimated-cost metrics in that JSON or in exported summaries. Generated full reports stay local; only sanitized examples should be committed.
+By default, the eval command writes a timestamped JSON report under `reports/runs/` and prints the saved report path; review aggregate retrieval, faithfulness, latency, and estimated-cost metrics in that JSON or in exported summaries. Generated full reports stay local; only sanitized examples should be committed.
+
+To store full reports outside the checkout, set `RUN_REPORTS_DIR` in the process environment or `.env`. Replace this example with your chosen directory:
+
+```bash
+RUN_REPORTS_DIR="/absolute/path/to/private-runs" \
+  python scripts/run_eval.py --config configs/official_notes.json
+```
+
+The destination is created when the report is saved. This setting is not an experiment JSON field and does not redirect indexes or exported summaries; use `export_report.py --output-dir` separately for exports.
 
 The report's `config.chunk_size` and `config.chunk_overlap` come from the loaded index's recorded build settings, not the current evaluation settings. Changing those settings without rebuilding does not rechunk the index. If the index metadata omits either value, that report field is JSON `null` (unknown), rather than an inferred default. `config.top_k` still describes the current evaluation's retrieval request.
 
