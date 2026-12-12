@@ -14,7 +14,8 @@ It is included to support the README metrics without committing generated answer
 - Timestamp: `2026-05-25T22:27:41Z`
 - Experiment: `official_notes_top5`
 - Top-k: `5`
-- Source set: concise official-source notes for AWS IAM, AWS CloudTrail, and NIST SP 800-61 Rev. 3
+- Target sources: concise notes derived from AWS IAM, AWS CloudTrail and NIST SP 800-61 Rev. 3
+- Retrieval corpus: three official-source notes and three synthetic samples
 - Eval set: `data/eval_sets/cloudsec_official_notes_eval_v1.jsonl`
 - Questions: `25`
 - Retrieval recall@k: `0.9733`
@@ -37,3 +38,5 @@ These metrics are a local sanity check over a small 25-question eval set, not a 
 ## Comparison context
 
 Compared with the top-3 `official_notes` run, this top-5 run improved average recall@k from `0.9067` to `0.9733` and kept average faithfulness at `1.0`. It also increased estimated cost from `$0.036722` to `$0.05144` because more retrieved context was included.
+
+The fifth chunk for `official_q25` came from `aws_cloudtrail_official_notes`, which the question marks for avoidance. The current regression gate flags this additional hit. See the [ranked evidence](official_notes_top5_2026-05-25_retrieval.json).

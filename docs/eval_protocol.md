@@ -103,9 +103,15 @@ Both lists are treated as sets for scoring. For example, expected IDs `["iam", "
 
 A question expecting one document scores `1.0` if that document appears in any retrieved chunk and `0.0` otherwise. A question expecting three documents scores `0.6667` when two of the three expected document IDs appear in the retrieved chunks. The run-level `retrieval_recall_at_k` is the average of per-question recall values.
 
+### Replay saved rankings
+
+The [offline commands](../README.md#replay-the-comparison-offline) compute retrieval metrics from the document IDs preserved in rank order. Each position represents one chunk. Repeated document IDs consume separate positions. Keep the first k positions before deduplicating IDs for recall. If any row has fewer than k saved positions, the replay stops rather than extrapolating.
+
+The May 25 runs share the same first three document IDs on every question. Keeping four positions from the saved top-five rankings yields 0.9467 mean recall. Questions 18 and 19 remain incomplete. No new answers were generated or judged. A test checks both reports against the 25 question definitions and counts which queries retrieved a synthetic source using the manifest's `is_official` field. That count measures exposure to synthetic evidence, regardless of whether an answer cited it.
+
 ### Interpreting avoided-document checks
 
-`avoided_doc_ids` are reported separately as a retrieval-noise diagnostic. They do not change recall@k and are not part of the regression gate; they identify cases where retrieval pulled documents the eval author expected to be unrelated for that question.
+`avoided_doc_ids` identifies documents the author expects to be unrelated to a question. These checks leave recall@k unchanged. On detailed reports, the regression gate intersects each question's retrieved and avoided IDs in each run and fails for any newly retrieved avoided ID. A repeated baseline hit alone does not fail the gate. Fixing one hit cannot offset a new one on another question. The comparison command displays the same details without applying a verdict.
 
 `avoided_doc_ids_found` lists avoided IDs that were retrieved, and `avoided_doc_ids_pass` is `true` when that list is empty. A question with `avoided_doc_ids: []` also emits `true`: it has no configured avoidance check, not a measured pass.
 
@@ -215,7 +221,7 @@ The current eval is a small local sanity check, not a broad benchmark:
 - the 25 questions were written for this repository and are not an external benchmark
 - faithfulness is model-judged and can miss or overstate issues
 - expected-answer-point matching is keyword based
-- avoided-doc checks are diagnostic and do not replace a precision metric
+- only three questions configure avoided documents, so the gate has limited coverage and does not measure overall precision
 - latency and estimated cost are local run observations, not stable performance claims or billing records
 - higher top-k can improve recall while increasing prompt context and estimated cost
 

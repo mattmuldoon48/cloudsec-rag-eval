@@ -2,41 +2,40 @@
 
 [![CI](https://github.com/mattmuldoon48/cloudsec-rag-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/mattmuldoon48/cloudsec-rag-eval/actions/workflows/ci.yml)
 
-Local RAG evaluation system for cloud security guidance. This project demonstrates evaluated retrieval, grounded cited generation, experiment comparison, latency/cost tracking, report exports, and regression gates without adding a web app or deployment layer.
-
-## What This Demonstrates
-
-- Local document ingestion, chunking, OpenAI embeddings, and vector retrieval
-- Cited answer generation using retrieved evidence
-- Retrieval recall@k evaluation against expected source documents
-- LLM-as-judge faithfulness evaluation for generated answers
-- Multi-document eval questions that expose retrieval misses
-- Named experiment configs for top-k/chunking/prompt comparisons
-- Cost and latency tracking in every eval report
-- Markdown/CSV report exports for review and portfolio summaries
-- CI-backed tests and a regression gate for eval-run comparisons
-
-## Why Evaluated RAG Matters
-
-Production RAG is more than a chat interface over documents. It needs evidence-aware retrieval, grounded generation, and repeatable evals so changes to chunking, retrieval depth, prompts, and models can be measured instead of guessed. This repo focuses on that evaluation loop.
+How many chunks should a cloud security assistant retrieve before answering? This Python project measures whether a RAG system finds the expected documents, pulls in unrelated material and supports its answers with citations. It includes a local vector index, OpenAI embeddings and generation, a faithfulness judge, and a regression gate.
 
 ## Eval Coverage
 
-The current official-source-notes eval uses concise local notes derived from AWS IAM, AWS CloudTrail, and NIST SP 800-61 Rev. 3 sources. The eval set now includes `25` questions across:
+Retrieving five chunks instead of three raised mean document recall from **90.67% to 97.33%** on 25 questions. The estimated run cost rose **40.1%**. The fifth chunk brought an unrelated CloudTrail source into a question about NIST incident coordination (`official_q25`). The original aggregate thresholds passed. The updated gate flags this specific regression.
 
-- single-source retrieval
-- multi-source retrieval
-- ambiguous cloud security questions
-- not-enough-information questions
-- IAM plus CloudTrail questions
-- questions with `avoided_doc_ids` to check that retrieval does not pull unrelated docs
+| Chunks | Mean document recall | Questions missing a source | Avoidance checks passed | Questions with synthetic evidence | Estimated run cost |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| [3](reports/examples/official_notes_2026-05-25_summary.md) | 90.67% | 4/25 | 3/3 | 18/25 | $0.036722 |
+| 4 (offline replay) | 94.67% | 2/25 | 3/3 | 24/25 | Unmeasured |
+| [5](reports/examples/official_notes_top5_2026-05-25_summary.md) | 97.33% | 2/25 | 2/3 | 25/25 | $0.051440 |
 
-| Experiment | Top-k | Questions | Recall@k | Faithfulness | Avg latency ms | Est. cost USD |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `official_notes` | `3` | `25` | `0.9067` | `1.0` | `3401.76` | `$0.036722` |
-| `official_notes_top5` | `5` | `25` | `0.9733` | `1.0` | `2873.9` | `$0.05144` |
+The [questions](data/eval_sets/cloudsec_official_notes_eval_v1.jsonl) target short notes derived from AWS IAM, AWS CloudTrail and NIST SP 800-61 Rev. 3. Both runs searched a **mixed corpus** of three such notes and three synthetic samples. The synthetic evidence column counts questions where at least one retrieved chunk came from a sample. Only three questions explicitly label unrelated documents.
 
-The expanded 25-question eval exposed several harder multi-document retrieval misses. The top-5 experiment improved recall by `0.0666`, preserved average faithfulness, and passed the regression gate. It still missed expected sources on two questions, which is useful signal for future retrieval work. Estimated cost increased because more retrieved evidence was included. The latency result is useful for this local run but should not be treated as a stable latency benchmark. The latency column is a local phase-timing average, and the cost column is an approximate estimate, not provider billing data. These numbers are backed by sanitized checked-in summaries under `reports/examples/`.
+The [top-3 run](reports/examples/official_notes_2026-05-25_retrieval.json) and [top-5 run](reports/examples/official_notes_top5_2026-05-25_retrieval.json) both recorded a mean judge faithfulness score of 1.0. Their average phase times were 3,401.76 ms and 2,873.90 ms respectively. The [evaluation protocol](docs/eval_protocol.md) explains the small sample, phase timings and approximate cost formula.
+
+**What to test next.** Four chunks recovered every expected document on the same 23 questions as five chunks. The fifth chunk improved partial coverage on the remaining two. The four-chunk result comes from truncating saved rankings. A fresh run would be needed to measure answer quality, latency and cost at that depth.
+
+## Replay the comparison offline
+
+After [installing dependencies](#setup), run these commands from the repository root. They need no model credentials, index build or network connection.
+
+```bash
+BASE=reports/examples/official_notes_2026-05-25_retrieval.json
+CANDIDATE=reports/examples/official_notes_top5_2026-05-25_retrieval.json
+python scripts/replay_retrieval.py "$CANDIDATE" --k 4
+python scripts/compare_runs.py "$BASE" "$CANDIDATE"
+```
+
+Run the stricter gate to see the regression. This command **intentionally exits 1** and identifies `official_q25` and `aws_cloudtrail_official_notes`.
+
+```bash
+python scripts/check_regression.py "$BASE" "$CANDIDATE"
+```
 
 ## Architecture
 
@@ -96,7 +95,7 @@ poetry install
 poetry run python scripts/ask.py --help
 ```
 
-Copy the example environment file:
+For live model calls, copy the example environment file. Skip this step for the offline replay.
 
 ```bash
 cp .env.example .env
@@ -136,7 +135,7 @@ The request pipeline does not automatically redact sensitive content. Before usi
 
 ## Demo Commands
 
-Build the official-source-notes index:
+Build a mixed-corpus index for the official-notes question set with the following command.
 
 ```bash
 python scripts/build_index.py --config configs/official_notes.json
@@ -204,7 +203,7 @@ CANDIDATE_REPORT="reports/runs/run_official_notes_top5_<timestamp>_<run_id>.json
 python scripts/compare_runs.py "$BASELINE_REPORT" "$CANDIDATE_REPORT"
 ```
 
-Check regression gates using the same saved reports:
+Check regression gates using the same saved reports. The historical 25-question comparison above exits with status 1 under the current gate.
 
 ```bash
 python scripts/check_regression.py "$BASELINE_REPORT" "$CANDIDATE_REPORT"
@@ -295,7 +294,7 @@ Each JSON report includes:
 - missing expected answer points
 - judge rationale and unsupported-claim notes
 
-Exported summaries include a compact Markdown overview and a per-question CSV. The committed examples in `reports/examples/` are sanitized summaries; generated full reports remain local by default.
+Exported summaries include a compact Markdown overview and a per-question CSV. The [committed examples](reports/examples/) contain summaries and ranked document IDs. Generated answers and full reports remain local by default.
 
 For avoided-document pass rates, count only questions with configured `avoided_doc_ids`: unchecked questions also emit `True`, and zero configured checks means **not assessed**. See [interpreting avoided-document checks](docs/eval_protocol.md#interpreting-avoided-document-checks) for JSON and CSV counting rules.
 
@@ -306,6 +305,7 @@ For avoided-document pass rates, count only questions with configured `avoided_d
 - recall delta is below the allowed threshold
 - faithfulness delta is below the allowed threshold
 - latency increase is above the allowed threshold
+- the candidate retrieves a document marked for avoidance on a question where the baseline did not retrieve it, even if a different question improves
 
 Defaults:
 
@@ -326,15 +326,15 @@ python scripts/check_regression.py "$BASELINE_REPORT" "$CANDIDATE_REPORT" \
   --max-latency-increase-ms 500
 ```
 
-Both input JSON reports must contain `retrieval_recall_at_k`, `average_faithfulness_score`, and `average_latency_ms` as finite numbers. Missing fields, `null`, quoted numeric strings, booleans, and nonfinite values are rejected. The diagnostic names the file and field, with `left` identifying the baseline and `right` the candidate.
+Both input JSON reports must contain `retrieval_recall_at_k`, `average_faithfulness_score`, and `average_latency_ms` as finite numbers. Both scores must lie between 0 and 1 inclusive. Latency must be nonnegative. Missing fields, `null`, quoted numeric strings, booleans, and nonfinite values are rejected. The diagnostic names the file and field, with `left` identifying the baseline and `right` the candidate.
 
-For valid reports and finite thresholds, the command prints `PASS` and exits `0` when every gate passes, or prints `FAIL` with the breached thresholds and exits `1`.
+The gate prints `PASS` and exits 0 when all checks pass. A regression prints `FAIL` with the affected thresholds or newly retrieved avoided documents and exits 1.
 
-An invalid saved report is an input error, not a measured regression: both comparison commands exit nonzero before displaying a comparison or gate verdict. A nonzero exit without `PASS`/`FAIL` therefore does not establish a threshold breach. Inspect the named field in the saved JSON rather than relaxing a threshold to address an invalid-input diagnostic.
+Both comparison commands exit 2 for malformed or incompatible inputs, before any verdict. For detailed reports, they match unique question IDs, exact question text and the sets of expected and avoided document IDs. They accept reordered rows and reject changed definitions, duplicate question IDs or a mix of detailed and aggregate-only inputs.
 
-`PASS` applies only to the three saved aggregate metrics above. Neither `compare_runs.py` nor `check_regression.py` checks that the runs used the same eval set or question IDs, or recomputes aggregates from `per_question_results`. Confirm that the inputs are comparable using the [evaluation protocol](docs/eval_protocol.md), and review per-question changes before accepting a candidate: an aggregate pass can hide an individual question's regression.
+The commands recompute mean recall from ranked document IDs and require agreement with the saved value at four decimal places. They also recompute avoided hits independently of saved pass flags. Faithfulness and latency use the recorded aggregates. Review the corpus, prompts and models separately using the [evaluation protocol](docs/eval_protocol.md).
 
-CI runs pytest plus a regression-gate fixture so the comparison mechanism is exercised without OpenAI calls.
+When both reports omit `per_question_results` or supply empty lists, the commands label the comparison **aggregate-only**. A pass in this mode covers just the three numeric thresholds. CI tests this legacy mode and verifies that the detailed examples fail for exactly the new CloudTrail hit.
 
 ## Tests
 

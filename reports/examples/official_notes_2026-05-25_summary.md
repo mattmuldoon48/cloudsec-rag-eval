@@ -14,7 +14,8 @@ It is included to support the README metrics without committing generated answer
 - Timestamp: `2026-05-25T22:25:06Z`
 - Experiment: `official_notes`
 - Top-k: `3`
-- Source set: concise official-source notes for AWS IAM, AWS CloudTrail, and NIST SP 800-61 Rev. 3
+- Target sources: concise notes derived from AWS IAM, AWS CloudTrail and NIST SP 800-61 Rev. 3
+- Retrieval corpus: three official-source notes and three synthetic samples
 - Eval set: `data/eval_sets/cloudsec_official_notes_eval_v1.jsonl`
 - Questions: `25`
 - Retrieval recall@k: `0.9067`
