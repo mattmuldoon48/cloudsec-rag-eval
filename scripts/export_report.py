@@ -17,7 +17,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    markdown_path, csv_path = export_report(args.report, args.output_dir)
+    try:
+        markdown_path, csv_path = export_report(args.report, args.output_dir)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     print(f"Wrote Markdown summary to {markdown_path}")
     print(f"Wrote CSV summary to {csv_path}")
 

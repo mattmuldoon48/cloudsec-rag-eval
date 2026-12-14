@@ -1,6 +1,10 @@
 import csv
 import json
+import subprocess
+import sys
+from pathlib import Path
 
+import pytest
 from markdown_it import MarkdownIt
 
 from cloudsec_rag.export_report import export_report, summarize_report
@@ -50,6 +54,39 @@ def test_summarize_report_counts_questions_and_metrics():
     assert summary["question_count"] == 1
     assert summary["failed_retrieval_count"] == 0
     assert summary["average_faithfulness_score"] == 0.9
+
+
+def test_export_cli_rejects_saved_rankings_with_replay_hint(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    rankings = root / "reports/examples/official_notes_2026-05-25_retrieval.json"
+    result = subprocess.run(
+        [sys.executable, root / "scripts/export_report.py", rankings, "--output-dir", tmp_path],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 2
+    assert "replay_retrieval.py" in result.stderr
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("field", ["recall_at_k", "answer_eval"])
+def test_export_rejects_unscored_rows_before_overwriting_summaries(tmp_path, field):
+    report = sample_report()
+    report_path = tmp_path / "run.json"
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    paths = export_report(report_path, tmp_path)
+    original = [path.read_bytes() for path in paths]
+
+    row = dict(report["per_question_results"][0], question_id="q2")
+    del row[field]
+    report["per_question_results"].append(row)
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="full eval run"):
+        export_report(report_path, tmp_path)
+    assert [path.read_bytes() for path in paths] == original
 
 
 def test_export_preserves_multiline_markdown_cells_and_original_csv_values(tmp_path):

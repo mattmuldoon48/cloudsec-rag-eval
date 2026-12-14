@@ -11,14 +11,35 @@ def load_report(path: Path) -> dict[str, Any]:
         return json.load(handle)
 
 
+def _scored_results(report: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = report.get("per_question_results") if isinstance(report, dict) else None
+    if not isinstance(rows, list) or not rows or not all(isinstance(row, dict) for row in rows):
+        raise ValueError("Export requires a full eval run with per-question result objects")
+    for index, row in enumerate(rows):
+        recall = row.get("recall_at_k")
+        answer = row.get("answer_eval")
+        if (
+            type(recall) not in (int, float)
+            or not 0 <= recall <= 1
+            or not isinstance(answer, dict)
+            or answer.get("faithfulness_score") is None
+            or not isinstance(answer.get("has_citations"), bool)
+            or not isinstance(answer.get("missing_expected_points"), list)
+        ):
+            raise ValueError(
+                "Export requires a full eval run with recall_at_k and answer_eval "
+                f"for per_question_results[{index}]. "
+                "Use scripts/replay_retrieval.py for saved rankings."
+            )
+    return rows
+
+
 def summarize_report(report: dict[str, Any]) -> dict[str, Any]:
+    per_question_results = _scored_results(report)
     config = report.get("config", {})
-    per_question_results = report.get("per_question_results", [])
-    failed_retrievals = [
-        item for item in per_question_results if float(item.get("recall_at_k") or 0.0) < 1.0
-    ]
+    failed_retrievals = [item for item in per_question_results if item["recall_at_k"] < 1.0]
     missing_answer_points = sum(
-        len((item.get("answer_eval") or {}).get("missing_expected_points") or [])
+        len(item["answer_eval"]["missing_expected_points"])
         for item in per_question_results
     )
 
@@ -41,15 +62,15 @@ def summarize_report(report: dict[str, Any]) -> dict[str, Any]:
 
 def per_question_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    for item in report.get("per_question_results", []):
-        answer_eval = item.get("answer_eval") or {}
+    for item in _scored_results(report):
+        answer_eval = item["answer_eval"]
         rows.append(
             {
                 "question_id": item.get("question_id", ""),
                 "question": item.get("question", ""),
-                "recall_at_k": item.get("recall_at_k", 0.0),
-                "faithfulness_score": answer_eval.get("faithfulness_score", ""),
-                "has_citations": answer_eval.get("has_citations", ""),
+                "recall_at_k": item["recall_at_k"],
+                "faithfulness_score": answer_eval["faithfulness_score"],
+                "has_citations": answer_eval["has_citations"],
                 "citation_coverage": answer_eval.get("citation_coverage", ""),
                 "latency_ms": item.get("latency_ms", 0.0),
                 "answer_latency_ms": item.get("answer_latency_ms", 0.0),
@@ -58,7 +79,7 @@ def per_question_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
                 "retrieved_doc_ids": ", ".join(item.get("retrieved_doc_ids", [])),
                 "avoided_doc_ids_found": ", ".join(item.get("avoided_doc_ids_found", [])),
                 "avoided_doc_ids_pass": item.get("avoided_doc_ids_pass", ""),
-                "missing_expected_points": "; ".join(answer_eval.get("missing_expected_points") or []),
+                "missing_expected_points": "; ".join(answer_eval["missing_expected_points"]),
             }
         )
     return rows
