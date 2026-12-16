@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from pydantic import ValidationError
 
@@ -26,6 +28,21 @@ def test_load_settings_applies_experiment_config(tmp_path):
     assert settings.chunk_overlap == 50
     assert settings.top_k == 2
     assert str(settings.indexes_dir) == "data/indexes/tiny_chunks"
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("top_k", True), ("chunk_size", True), ("chunk_overlap", False)],
+)
+def test_experiment_rejects_booleans_as_counts(tmp_path, field, value):
+    config_path = tmp_path / "experiment.json"
+    config = {"chunk_size": 700, "chunk_overlap": 0, "top_k": 3}
+    config[field] = value
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+
+    with pytest.raises(ValidationError) as error:
+        load_settings(config_path)
+    assert error.value.errors()[0]["loc"] == (field,)
 
 
 @pytest.mark.parametrize("top_k", [0, -1])

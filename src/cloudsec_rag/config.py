@@ -3,8 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, model_validator
-from pydantic import Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +18,13 @@ class ExperimentConfig(BaseModel):
     eval_set_path: Path | None = None
     answer_prompt_path: Path | None = None
     faithfulness_judge_prompt_path: Path | None = None
+
+    @field_validator("chunk_size", "chunk_overlap", "top_k", mode="before")
+    @classmethod
+    def reject_boolean_counts(cls, value: object) -> object:
+        if isinstance(value, bool):
+            raise ValueError("Use an integer count or null instead of a boolean")
+        return value
 
     @model_validator(mode="after")
     def chunk_overlap_must_be_smaller_than_chunk_size(self) -> "ExperimentConfig":
