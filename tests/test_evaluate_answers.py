@@ -225,6 +225,13 @@ def test_missing_expected_points_reports_absent_points():
     assert missing == ["remove inactive access keys"]
 
 
+def test_citation_numbers_do_not_count_as_revision_numbers():
+    points = ["Rev. 3 supersedes Rev. 2"]
+
+    assert missing_expected_points("Incident response [2] [3].", points) == points
+    assert missing_expected_points("Revision 3 replaces revision 2 [1].", points) == []
+
+
 def test_expected_point_matching_allows_close_wording():
     missing = missing_expected_points(
         "Inactive keys should be disabled or removed, and logs should be searchable.",

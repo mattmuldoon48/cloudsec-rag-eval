@@ -10,6 +10,8 @@ from .generate import build_evidence_section
 from .llm_client import LLMClient
 from .schemas import EvalQuestion, GeneratedAnswer
 
+_CITATION_PATTERN = re.compile(r"\[(\d+)\]")
+
 
 def summarize_answer_sources(answer: GeneratedAnswer) -> List[str]:
     return [chunk.source_path for chunk in answer.retrieved_chunks]
@@ -20,7 +22,7 @@ def answer_has_citations(answer: GeneratedAnswer) -> bool:
 
 
 def extract_citation_numbers(answer_text: str) -> set[int]:
-    return {int(match) for match in re.findall(r"\[(\d+)\]", answer_text)}
+    return {int(match) for match in _CITATION_PATTERN.findall(answer_text)}
 
 
 def citation_coverage(answer: GeneratedAnswer) -> float:
@@ -33,7 +35,7 @@ def citation_coverage(answer: GeneratedAnswer) -> float:
 
 
 def missing_expected_points(answer_text: str, expected_points: list[str]) -> list[str]:
-    answer_terms = _keyword_set(answer_text)
+    answer_terms = _keyword_set(_CITATION_PATTERN.sub(" ", answer_text))
     return [
         point
         for point in expected_points
