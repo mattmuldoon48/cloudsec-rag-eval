@@ -46,7 +46,8 @@ def test_load_index_returns_valid_artifacts_unchanged(tmp_path):
 
 
 @pytest.mark.parametrize("existing_index", [False, True])
-def test_invalid_rebuild_preserves_index_artifacts(tmp_path, existing_index):
+@pytest.mark.parametrize("invalid_part", ["embeddings", "config"])
+def test_invalid_rebuild_preserves_index_artifacts(tmp_path, existing_index, invalid_part):
     index_dir = tmp_path / "index"
     chunks = [_chunk(0), _chunk(1)]
     embeddings = np.eye(2, dtype=np.float32)
@@ -55,8 +56,13 @@ def test_invalid_rebuild_preserves_index_artifacts(tmp_path, existing_index):
         save_index(chunks, embeddings, original_config, index_dir)
         original_files = {path.name: path.read_bytes() for path in index_dir.iterdir()}
 
-    with pytest.raises(ValueError):
-        save_index(iter(chunks), np.ones((1, 2)), {"embedding_model": "replacement"}, index_dir)
+    replacement = [_chunk(2), _chunk(3)]
+    if invalid_part == "config":
+        with pytest.raises(TypeError):
+            save_index(replacement, np.ones((2, 2)), {"source": tmp_path / "doc.md"}, index_dir)
+    else:
+        with pytest.raises(ValueError):
+            save_index(iter(replacement), np.ones((1, 2)), {"embedding_model": "replacement"}, index_dir)
 
     if existing_index:
         assert {path.name: path.read_bytes() for path in index_dir.iterdir()} == original_files

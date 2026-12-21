@@ -13,6 +13,7 @@ from .schemas import Chunk
 def save_index(chunks: Iterable[Chunk], embeddings: np.ndarray, config: dict, index_dir: Path) -> None:
     chunks = list(chunks)
     _validate_index_artifacts(index_dir, chunks, embeddings)
+    config_json = json.dumps(config, indent=2)
     index_dir.mkdir(parents=True, exist_ok=True)
     chunks_path = index_dir / "chunks.jsonl"
     embeddings_path = index_dir / "embeddings.npy"
@@ -23,9 +24,7 @@ def save_index(chunks: Iterable[Chunk], embeddings: np.ndarray, config: dict, in
             handle.write(chunk.model_dump_json() + "\n")
 
     np.save(embeddings_path, embeddings)
-
-    with config_path.open("w", encoding="utf-8") as handle:
-        json.dump(config, handle, indent=2)
+    config_path.write_text(config_json, encoding="utf-8")
 
 
 def load_chunks(index_dir: Path) -> List[Chunk]:
