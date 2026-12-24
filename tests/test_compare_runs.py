@@ -130,9 +130,13 @@ def test_regression_gate_fails_on_quality_or_latency_regression():
         ("max_latency_increase_ms", float("nan")),
         ("min_recall_delta", float("-inf")),
         ("max_latency_increase_ms", float("inf")),
+        ("min_recall_delta", True),
+        ("max_latency_increase_ms", False),
+        ("min_faithfulness_delta", "0"),
+        ("max_latency_increase_ms", None),
     ],
 )
-def test_regression_gate_rejects_nonfinite_thresholds(threshold, invalid_value):
+def test_regression_gate_rejects_invalid_thresholds(threshold, invalid_value):
     diff = {
         "delta": {
             "recall_diff": -0.2,

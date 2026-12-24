@@ -228,6 +228,15 @@ def compare_run_files(left: Path, right: Path) -> dict:
     }
 
 
+def _validate_gate_number(name: str, value: Any) -> None:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, Real)
+        or not math.isfinite(value)
+    ):
+        raise ValueError(f"{name} must be a finite real number")
+
+
 def check_regression(
     diff: dict[str, Any],
     min_recall_delta: float = -0.01,
@@ -239,18 +248,12 @@ def check_regression(
         ("min_faithfulness_delta", min_faithfulness_delta),
         ("max_latency_increase_ms", max_latency_increase_ms),
     ):
-        if not math.isfinite(threshold):
-            raise ValueError(f"{name} must be finite")
+        _validate_gate_number(name, threshold)
 
     delta = diff.get("delta")
     for field in ("recall_diff", "faithfulness_diff", "latency_diff_ms"):
         value = delta.get(field) if isinstance(delta, dict) else None
-        if (
-            isinstance(value, bool)
-            or not isinstance(value, Real)
-            or not math.isfinite(value)
-        ):
-            raise ValueError(f"{field} must be a finite real number")
+        _validate_gate_number(field, value)
     recall_diff = delta["recall_diff"]
     faithfulness_diff = delta["faithfulness_diff"]
     latency_diff_ms = delta["latency_diff_ms"]
