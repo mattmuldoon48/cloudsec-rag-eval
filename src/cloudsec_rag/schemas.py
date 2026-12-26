@@ -48,9 +48,9 @@ class EvalQuestion(BaseModel):
             raise ValueError(f"{info.field_name} must not be blank")
         return value
 
-    @field_validator("expected_doc_ids", "avoided_doc_ids")
-    def document_ids_must_not_be_blank(cls, value: List[str], info):
-        if any(not doc_id.strip() for doc_id in value):
+    @field_validator("expected_doc_ids", "avoided_doc_ids", "expected_answer_points")
+    def list_entries_must_not_be_blank(cls, value: List[str], info):
+        if any(not entry.strip() for entry in value):
             raise ValueError(f"{info.field_name} entries must not be blank")
         return value
 

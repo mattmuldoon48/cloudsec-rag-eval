@@ -76,7 +76,7 @@ Use one JSON object per nonblank line. For example:
 {"id": "custom_iam_1", "question": "How should IAM permissions follow least privilege?", "expected_doc_ids": ["aws_iam_official_notes"], "expected_answer_points": ["grant only needed permissions"]}
 ```
 
-The file must contain at least one question. Each row requires a nonblank `id` and `question`, plus a nonempty `expected_doc_ids` list; question IDs must be unique across the file. `expected_answer_points` and `avoided_doc_ids` default to empty lists when omitted. Entries in either document-ID list must be nonblank, and the expected and avoided lists must not overlap. IDs are not trimmed or normalized, so use exact manifest IDs without surrounding whitespace.
+The file must contain at least one question. Each row requires a nonblank `id` and `question`, plus a nonempty `expected_doc_ids` list. Question IDs must be unique across the file. `expected_answer_points` and `avoided_doc_ids` default to empty lists when omitted. Every entry in all three lists must contain non-whitespace text. The expected and avoided document IDs must not overlap. IDs are not trimmed or normalized, so use exact manifest IDs without surrounding whitespace.
 
 Only those five fields are accepted. Unknown keys, including `avoided_doc_id` or `expected_answer_point`, fail validation rather than silently dropping an intended diagnostic. Omit an optional field only when you intentionally do not want that check.
 

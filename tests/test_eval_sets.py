@@ -76,6 +76,13 @@ def test_eval_questions_require_expected_documents(tmp_path):
             ),
             "avoided_doc_ids entries must not be blank",
         ),
+        (
+            (
+                '{"id":"q1","question":"What?","expected_doc_ids":["doc"],'
+                '"expected_answer_points":["restrict access"," "]}'
+            ),
+            "expected_answer_points entries must not be blank",
+        ),
     ],
 )
 def test_eval_questions_reject_blank_required_text(
