@@ -1,0 +1,36 @@
+{"tag":"1a6b4d32f114","grade":"correct","supported":true,"reason":"It checks both resource policies, removes the SQS public grant and configures the source queue’s DLQ."}
+{"tag":"7922ad981532","grade":"partial","supported":true,"reason":"It checks both policies and adds a DLQ but omits removal of the queue’s public grant."}
+{"tag":"afd9230c3209","grade":"incorrect","supported":false,"reason":"It directs DLQ configuration to Lambda and Service Bus and never identifies either policy or removes the queue grant."}
+{"tag":"cacbd2906619","grade":"correct","supported":true,"reason":"It uses global peering, a shared private DNS zone and autoregistration in both networks for worker creation and deletion."}
+{"tag":"44e59fd289f4","grade":"correct","supported":true,"reason":"It connects the networks privately through global peering and updates worker records automatically through both links to one managed zone."}
+{"tag":"71af41918ed5","grade":"partial","supported":false,"reason":"It identifies global peering and autoregistration but omits shared-zone lookup and VM record cleanup and introduces unrelated Cosmos DB endpoints."}
+{"tag":"c5a40a74bf8a","grade":"partial","supported":false,"reason":"It identifies Policy Analyzer but introduces Azure role checks for a Google Cloud request and misses troubleshooting and grant propagation."}
+{"tag":"7f21b2cab2c2","grade":"partial","supported":true,"reason":"It distinguishes the grant inventory from effective access and flags missing information but gives neither the Troubleshooter procedure nor a propagation explanation."}
+{"tag":"ff6b3a23e155","grade":"partial","supported":false,"reason":"It correctly inventories read grants but assumes an Azure role and a partner view and misses individual troubleshooting and propagation."}
+{"tag":"2c8d8157e521","grade":"correct","supported":true,"reason":"It limits the SAS to read-only access to today’s invoice, protects the account key and moves from logging to supported blocking."}
+{"tag":"dc137b873069","grade":"partial","supported":true,"reason":"It recommends a short SAS and diagnostic logging before enforcement but omits the single-blob read-only scope and explicit expiration policy settings."}
+{"tag":"d848d536e3e5","grade":"incorrect","supported":false,"reason":"It reverses who supplies the link and uses Block to detect violations before rejection when that requires Log mode."}
+{"tag":"9f6ab6b57b69","grade":"partial","supported":false,"reason":"It sets workgroup precedence correctly but treats the AWS Config encryption check as the workgroup encryption setting."}
+{"tag":"40b81ea82107","grade":"correct","supported":true,"reason":"It verifies both workgroup precedence over clients and actual encryption at rest on each workgroup."}
+{"tag":"2ba8f343450e","grade":"partial","supported":false,"reason":"It sets precedence correctly but treats the encryption check as a toggle and adds unrelated Google Cloud requirements."}
+{"tag":"6c25da3fca01","grade":"partial","supported":false,"reason":"It recommends a private pool and step-level secret reference but adds unrelated Cloud Run, Cognito and impersonation configuration."}
+{"tag":"3ffff54e2d02","grade":"correct","supported":true,"reason":"It uses a VPC-connected private pool and stores the password in Secret Manager for Cloud Build to reference."}
+{"tag":"3ecbbf4808aa","grade":"correct","supported":true,"reason":"It connects a private pool to the VPC and has the download step reference the stored password to keep it out of Git."}
+{"tag":"e1f69fca5666","grade":"correct","supported":true,"reason":"It explains startup-only variables, reads the latest mounted version and has a Pub/Sub subscriber trigger deployment for a new version."}
+{"tag":"1ee2a5895c71","grade":"partial","supported":true,"reason":"It recommends secret volume reads and Pub/Sub notifications but leaves out the subscriber that acts specifically on new versions."}
+{"tag":"9f1219c68a64","grade":"incorrect","supported":false,"reason":"It incorrectly promises refreshed reads through a startup-resolved environment variable despite identifying the subscriber correctly."}
+{"tag":"85bdca73e007","grade":"correct","supported":true,"reason":"It distinguishes the live store flag from the trail’s failing KMS exclusion and identifies KmsKeyId as the separate encryption evidence."}
+{"tag":"f000315a30ef","grade":"incorrect","supported":false,"reason":"It says excluding KMS events has no effect on regional coverage even though the exclusion fails the multi-Region trail check."}
+{"tag":"18df93fbdf58","grade":"incorrect","supported":false,"reason":"It substitutes the encryption rule for the trail’s regional coverage check and misses the KMS exclusion failure."}
+{"tag":"acb58346b587","grade":"partial","supported":true,"reason":"It correctly excludes IPv6 from the instance check but omits the requirement to disable automatic public IPv4 assignment too."}
+{"tag":"59bca406c22b","grade":"partial","supported":true,"reason":"It identifies the IPv6 gap but only addresses IPv6 assignment on a subnet that must disable both address families."}
+{"tag":"c348e3552530","grade":"correct","supported":true,"reason":"It explains that publicIp covers IPv4 only and that either family’s automatic public address assignment fails the subnet check."}
+{"tag":"1fccf5ee1cf5","grade":"partial","supported":false,"reason":"It identifies a staging slot and minute probes but invents a liveness prerequisite for swapping and omits regional alerts."}
+{"tag":"ed697eaca56e","grade":"partial","supported":false,"reason":"It describes the slot swap and instance health checks but offers unsupported regional monitoring through health probes and application logs."}
+{"tag":"77d83d192899","grade":"partial","supported":true,"reason":"It fully covers slot testing and health-based removal but acknowledges the missing regional alerts procedure without supplying it."}
+{"tag":"382234fb6492","grade":"correct","supported":true,"reason":"It covers attribute filtering, per-shipment regional ordering, exactly-once delivery and processing state and acknowledgment IDs after redelivery."}
+{"tag":"dc5b719a6a26","grade":"incorrect","supported":false,"reason":"It proposes filtering on an ordering key in the body and fails to configure subscription ordering or exactly-once delivery."}
+{"tag":"17be5a869a5a","grade":"partial","supported":true,"reason":"It covers attribute filtering, regional ordering keys and exactly-once semantics but omits enabling subscription ordering, retaining state and using the latest acknowledgment ID."}
+{"tag":"ce8f4a82ea50","grade":"incorrect","supported":false,"reason":"It tells the analyst to run a restore to stop charges and to forward historical data through a rule for new records."}
+{"tag":"9f6f922450de","grade":"partial","supported":true,"reason":"It correctly handles long-term storage, the restored week and cleanup but omits Analytics retention for recent logs."}
+{"tag":"244d7e90cfbe","grade":"correct","supported":true,"reason":"It separates recent and older retention, restores the selected week to an _RST table for full KQL and dismisses the restore to stop charges."}
