@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CloudSecRAG · Retrieval lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f42;--light:#506779;--paper:#f3f6f6;--rule:#d9e3e6;--green:#007562;--red:#a84224}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1090px;margin:auto;padding:0 28px}
+header{background:#112f41;color:white;border-bottom:4px solid #61d9b4}
+header>div{padding-top:24px;padding-bottom:27px}
+nav,.row,.stats,.filters,.smallrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{color:#c7d8df;font-size:13px}
+.brand{font-size:17px;font-weight:650;color:white;letter-spacing:-.3px}
+.brand b{color:#73e1be}
+h1{font-size:clamp(30px,5vw,44px);margin:26px 0 4px;letter-spacing:-1.7px;line-height:1.12}
+h2{font-size:22px;margin:0;letter-spacing:-.65px}
+header p{color:#d3e2e8;margin:8px 0 0}
+p{margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0}
+.stat{border-left:1px solid #c8d6da;padding-left:23px}
+.stat:first-child{padding-left:0;border:0}
+.stat span,.label{display:block;color:var(--light);font-size:12px;font-weight:600}
+.stat b{font-size:30px;letter-spacing:-1px;font-weight:640;font-variant-numeric:tabular-nums}
+section{background:white;border:1px solid var(--rule);border-radius:12px;padding:22px 24px;margin:18px 0}
+.filters{gap:10px;justify-content:start}
+button,select,input{font:inherit;font-size:14px;color:inherit;cursor:pointer}
+select,input{background:white;padding:8px 10px;border:1px solid #bdcdd2;border-radius:6px;max-width:100%}
+input{cursor:text}
+button{border:0;background:none;text-align:left;padding:0;font-weight:600}
+button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #db8a31;outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:17px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--rule)}
+th{text-transform:uppercase;letter-spacing:.55px;font-size:11px;color:var(--light)}
+th:first-child,td:first-child{text-align:left;width:28%}
+tr.selected{background:#edf8f4;color:#05624e}
+tr.selected button:before{content:'✓ ';font-weight:700}
+.bar{display:flex;align-items:center;gap:12px}
+.bar>span{background:#e8eeef;flex:1;border-radius:4px;overflow:hidden;height:10px}
+.bar i{display:block;height:100%;background:#718da1}
+.selected .bar i{background:#00866e}
+.bar b{min-width:59px}
+.note,footer{font-size:13px;color:var(--light)}
+.note{margin-top:14px}
+#explain{margin-top:16px;padding:12px 15px;background:#eff5f6;border-left:3px solid #347482;font-size:14px}
+#cases{padding:0;list-style:none;margin:12px 0}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:520}
+summary>span{display:block;margin-left:18px;font-size:13px;font-weight:500;color:var(--light)}
+.fail{color:var(--red)}.pass{color:var(--green)}
+.inner{padding:0 16px 15px;font-size:14px}
+.inner ol{padding-left:22px}
+.inner li{padding:3px 0}
+a{color:#126471;text-decoration:underline;text-underline-offset:2px}
+blockquote{margin:5px 0 10px;border-left:2px solid #cedbdf;padding:2px 10px;color:#435769}
+#next{padding:8px 14px;border:1px solid var(--rule);border-radius:6px}
+#which{color:var(--green);font-weight:600;font-size:14px}
+footer{padding-bottom:36px;overflow-wrap:anywhere}
+footer details{border:none}footer summary{padding:0 0 8px}
+code{font-size:12px}
+@media(max-width:680px){
+main,header>div{padding-left:14px;padding-right:14px}
+section{padding:16px 12px}.stat{padding-left:14px}.stat b{font-size:25px}
+.stats{grid-template-columns:repeat(2,1fr);row-gap:14px}.stat:nth-child(3){padding:0;border:0}
+h2{font-size:20px}th,td{font-size:12px;padding:10px 4px}th{font-size:9px;letter-spacing:0}
+td button{font-size:12px}.bar{display:block}.bar>span{display:block;height:5px;margin-bottom:5px}
+th:first-child,td:first-child{width:30%}
+.filters{gap:7px}select,input{font-size:13px;padding:8px 5px}
+.inner{padding:0 2px 12px}nav{font-size:11px}.brand{font-size:15px}
+}
+</style>
+<header><div>
+<nav><span class="brand">CloudSec<b>RAG</b> &nbsp; / &nbsp; <span id="build">V2</span></span><span>OFFLINE &nbsp;·&nbsp; <span id="badge"></span></span></nav>
+<h1>Retrieval lab</h1>
+<p>Does the system find every source a question needs? Compare methods and inspect missing evidence.</p>
+</div></header>
+<main>
+<div class="stats">
+<div class="stat"><span>Source notes</span><b id="notes"></b></div>
+<div class="stat"><span>Questions in view</span><b id="count"></b></div>
+<div class="stat"><span>Complete results</span><b id="hits"></b></div>
+<div class="stat"><span>Missing evidence</span><b id="miss" class="fail"></b></div>
+</div>
+<section>
+<div class="row"><h2>Method comparison</h2><div class="filters">
+<select aria-label="Dataset" id="split"></select>
+<select aria-label="Question group" id="group"></select>
+<select aria-label="Retrieval depth" id="depth"></select>
+</div></div>
+<table><thead><tr><th>Method</th><th>All sources found</th><th>Recall</th><th>nDCG</th></tr></thead>
+<tbody id="methods"></tbody></table>
+<div id="explain" aria-live="polite"></div>
+<p class="note">Select a method to explore its results. Recall gives partial credit for finding some required notes. nDCG rewards finding those notes earlier in the ranking.</p>
+</section>
+<section id="audit" hidden>
+<div class="row"><h2>Answer quality</h2><span class="label">All challenge tickets · Tuned network · Top 5</span></div>
+<div id="auditStats" class="stats"></div>
+<p class="note" id="auditText"></p>
+<div class="filters"><button id="errors" class="fail">Inspect incomplete answers ↓</button></div>
+</section>
+<section id="inspect">
+<div class="row"><h2>Evidence review</h2><span id="which"></span></div>
+<div class="filters" style="margin-top:12px">
+<select id="status" aria-label="Filter by completeness"><option value="miss">Missing sources</option><option value="hit">Complete</option><option value="all">All results</option></select>
+<input id="search" type="search" placeholder="Search questions or IDs" aria-label="Search questions or IDs">
+<span id="total" class="note" style="margin:0" aria-live="polite"></span>
+</div>
+<div id="cases"></div>
+<button id="next" hidden>Show more questions</button>
+</section>
+<footer>
+<details><summary>Methods and limitations</summary>
+<p>The benchmark ranks complete notes using their titles and bodies. A result is complete only if the top results contain all labeled sources. Other notes may also be relevant. A complete retrieval does not establish answer quality.</p>
+<p id="methodsNote">BM25 and two TF-IDF models use lexical matches. Reciprocal rank fusion combines their rankings. Where enabled, the learned model combines four lexical scores using logistic regression. The development results use five folds grouped by identical sets of required source IDs. The separate challenge, when included, uses a model trained on development prompts after excluding any matching source combinations. Both sets share source notes and topics.</p>
+<p id="limits">These synthetic questions and paraphrased notes are public development material. The evidence quotes come from the local notes. Follow each link to review the underlying publication. No generated answers, production latency or API costs are measured.</p>
+</details>
+<code id="version"></code>
+</footer></main>
+<script type="application/json" id="raw">__BENCHMARK_DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), reports=JSON.parse(el('raw').textContent);
+let data=reports[0];
+const names={bm25:'BM25',word:'Word TF-IDF',char:'Character TF-IDF',rrf:'Rank fusion',learned:'Logistic regression',dense:'MiniLM',hybrid:'Hybrid',warm:'Neural · initial',tuned:'Neural · tuned'};
+const labels={all:'All questions',aws:'AWS',azure:'Azure',gcp:'Google Cloud',nist:'NIST',mixed:'Mixed sources'};
+
+const v21=data.schema.endsWith('v2.1');
+let method=v21?'tuned':'rrf', shown=10, cases=[];
+const text=(id,t)=>el(id).textContent=t, pct=x=>(100*x).toFixed(1)+'%';
+function node(tag,t,cls){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e}
+function link(id){const n=data.notes[id], a=node('a',n.title);a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function missed(r){return Object.keys(r.evidence).filter(id=>!r.rankings[method].slice(0,+el('depth').value).includes(id))}
+function showAudit(){
+ const a=data.answer_audit, timing=data.timing;
+ el('audit').hidden=!a;
+ const option=el('status').querySelector('[value=review]');
+ if(option)option.remove();
+ if(!a)return;
+ el('status').add(new Option('Answer needs review','review'));
+ const cards=el('auditStats');
+ cards.replaceChildren();
+ for(const [label,value] of [['Correct',a.correct+'/'+a.n],['Partial',a.partial],['Incorrect',a.incorrect],['Abstained',a.abstained]]){
+  const card=node('div',undefined,'stat');card.append(node('span',label),node('b',value));cards.append(card);
+ }
+ const speed=timing?' Local search and sentence extraction took '+timing.p50_ms+' ms at p50 and '+timing.p95_ms+' ms at p95. Timing excludes answer writing and grading.':'';
+ text('auditText','Separate AI agents answered from retrieved notes and graded the saved responses. '+a.supported+' of '+a.cited+' cited responses had support for all claims. These judgments still need human review.'+speed);
+}
+function draw(){
+ const group=el('group').value, k=+el('depth').value;
+ if(el('status').value==='review' && (method!=='tuned'||k!==5))el('status').value='all';
+ const rows=data.metrics.filter(m=>m.k===k && m.group===group).sort((a,b)=>b.complete-a.complete || b.recall-a.recall);
+ const selected=rows.find(m=>m.method===method);
+ cases=data.results.filter(r=>group==='all'||r.scope===group||'need_'+Object.keys(r.evidence).length===group);
+ text('count',selected.count);text('hits',selected.complete);text('miss',selected.count-selected.complete);
+ text('which',names[method]+' · Top '+k);
+ text('explain',names[method]+' found all required sources for '+selected.complete+' of '+selected.count+' questions at depth '+k+'. '+(selected.count-selected.complete)+' lacked at least one required note.');
+ if(v21&&method!=='rrf'){
+  const complete=(r,m)=>Object.keys(r.evidence).every(id=>r.rankings[m].slice(0,k).includes(id));
+  const gains=cases.filter(r=>complete(r,method)&&!complete(r,'rrf')).length;
+  const losses=cases.filter(r=>!complete(r,method)&&complete(r,'rrf')).length;
+  el('explain').append(node('p','Compared with rank fusion, '+gains+' became complete and '+losses+' lost required evidence.'));
+ }
+ const selector=el('status');
+ for(const filter of ['gain','loss']){
+   const item=selector.querySelector('[value='+filter+']');
+   if(item)item.disabled=method==='rrf';
+ }
+ if(method==='rrf'&&['gain','loss'].includes(selector.value))selector.value='all';
+ el('methods').replaceChildren();
+ for(const r of rows){
+  const tr=node('tr'),td=node('td'),button=node('button',names[r.method]);
+  button.setAttribute('aria-pressed',r.method===method);
+  button.onclick=()=>{method=r.method;draw();el('methods').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+  if(r.method===method)tr.className='selected';
+  td.append(button);
+  const cell=node('td'), bar=node('div',undefined,'bar'),track=node('span'),inner=node('i');
+  inner.style.width=pct(r.complete/r.count);track.append(inner);bar.append(track,node('b',pct(r.complete/r.count)));cell.append(bar);
+  tr.append(td,cell,node('td',pct(r.recall)),node('td',r.ndcg.toFixed(3)));el('methods').append(tr);
+ }
+ reset();
+}
+function renderCases(){
+ const search=el('search').value.toLowerCase().trim(), kind=el('status').value;
+ const matches=cases.filter(r=>{
+  if(!(r.id+' '+r.question).toLowerCase().includes(search))return false;
+  if(kind==='review')return r.review?.grade!=='correct';
+  if(kind==='all')return true;
+  const incomplete=missed(r).length>0;
+  if(kind==='gain'||kind==='loss'){
+   const baseline=Object.keys(r.evidence).every(id=>r.rankings.rrf.slice(0,+el('depth').value).includes(id));
+   return kind==='gain'?!baseline&&!incomplete:baseline&&incomplete;
+  }
+  return incomplete===(kind==='miss');
+ });
+ text('total',matches.length+' results');el('cases').replaceChildren();
+ if(!matches.length)text('cases','No questions match these filters.');
+ for(const r of matches.slice(0,shown)){
+  const d=node('details'),s=node('summary',r.question),missing=missed(r);
+  s.append(node('span',r.id+'  ·  '+(missing.length?missing.length+' missing':'Complete')+'  ·  '+Object.keys(r.evidence).length+' required',missing.length?'fail':'pass'));
+  const body=node('div',undefined,'inner'), list=node('ol');
+  if(r.review&&method==='tuned'&&+el('depth').value===5){
+   const a=r.review;
+   s.append(node('span','Answer · '+a.grade,a.grade==='correct'?'pass':'fail'));
+   body.append(node('strong','Answer from the retrieved notes'),node('p',a.answer));
+   const refs=node('p',undefined,'note');
+   for(const key of a.citations){refs.append(link(key),document.createTextNode('  '))}
+   body.append(refs,node('strong','Independent AI grade · '+a.grade),node('p',a.reason));
+  }
+  body.append(node('strong','Reference answer'),node('p',r.answer),node('strong','Retrieved notes'));
+  for(const id of r.rankings[method].slice(0,+el('depth').value)){
+   const li=node('li');li.append(link(id),node('span',r.evidence[id]?' · Required':' · Unlisted',r.evidence[id]?'pass':'note'));list.append(li);
+  }
+  body.append(list,node('strong','Required evidence from the notes'));
+  for(const [id,span] of Object.entries(r.evidence)){
+   const p=node('p');p.append(node('b',missing.includes(id)?'Missing · ':'Found · ',missing.includes(id)?'fail':'pass'),link(id));
+   body.append(p,node('blockquote',span));
+  }
+  d.append(s,body);el('cases').append(d);
+ }
+ el('next').hidden=matches.length<=shown;
+}
+function reset(){shown=10;renderCases()}
+function loadSplit(){
+data=reports[+el('split').value];
+const groups=[...new Set(data.metrics.map(r=>r.group))].sort();
+el('group').replaceChildren();el('depth').replaceChildren();el('search').value='';el('status').value='miss';
+text('badge',data.split.toUpperCase());
+if(v21){
+ text('build','V2.1');
+ text('methodsNote','The comparison combines lexical retrieval, MiniLM vectors, score fusion, logistic regression and a two-stage neural network. The network reranks 20 hybrid candidates. Development scores use five folds grouped by required source sets. For the challenge, training excludes questions with matching source combinations, any shared pair of required notes or high textual similarity.');
+ text('limits','The prompts are synthetic. Development and challenge share the same source notes. Each quote comes from a local summary linked to the original documentation. Retrieval completeness requires every reference note. Answer reviews, when shown, apply only to the saved challenge answers from the tuned top five.');
+}
+showAudit();
+for(const g of groups)el('group').add(new Option(labels[g]||'Sources needed · '+g.slice(5),g));
+for(const k of data.cutoffs)el('depth').add(new Option('Top '+k,k));
+el('depth').value=data.cutoffs.at(-1);el('depth').onchange=el('group').onchange=draw;
+el('status').onchange=el('search').oninput=reset;
+el('errors').onclick=()=>{
+ method='tuned';el('depth').value='5';el('group').value='all';el('status').value='review';
+ el('search').value='';draw();el('inspect').scrollIntoView();
+};
+el('next').onclick=()=>{shown+=20;renderCases()};
+text('notes',Object.keys(data.notes).length);
+text('version','Dataset '+data.dataset.slice(0,12)+'  /  scikit-learn '+data.versions.sklearn+'  /  NumPy '+data.versions.numpy);
+draw();
+}
+if(v21){
+ el('status').add(new Option('Gained vs. fusion','gain'));
+ el('status').add(new Option('Lost vs. fusion','loss'));
+}
+reports.forEach((r,i)=>el('split').add(new Option(i?'Challenge':'Development',i)));
+el('split').hidden=reports.length===1;
+if(reports[1]?.answer_audit)el('split').value=1;
+el('split').onchange=loadSplit;
+loadSplit();
+</script>
+</html>
