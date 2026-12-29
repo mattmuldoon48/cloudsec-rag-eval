@@ -1,0 +1,36 @@
+{"tag": "67797535417f", "grade": "partial", "supported": true, "reason": "It explains Admin Activity and Data Access but omits a log alert with a minimum notification interval."}
+{"tag": "bd3d5f9673e7", "grade": "correct", "supported": true, "reason": "It covers the 128 KiB threshold, the 24-hour lifecycle delay and the unchanged recovery deadline."}
+{"tag": "67162929d512", "grade": "partial", "supported": true, "reason": "It identifies account-level Block Public Access but omits S3 Batch Replication for older builds."}
+{"tag": "94eee27bfe9b", "grade": "correct", "supported": true, "reason": "It assigns creation and rollout to the subscriber and explains keyless federation through a pool and trusted provider."}
+{"tag": "ed984f45aab7", "grade": "correct", "supported": true, "reason": "It specifies the Ops Agent, a multi-location HTTPS uptime check with alerts and a recorded maintenance snooze."}
+{"tag": "cd400f2386b8", "grade": "correct", "supported": true, "reason": "It gives the ten-day history requirement, eight-to-twelve-hour budget cadence and size-based PITR pricing."}
+{"tag": "47db338c5763", "grade": "partial", "supported": true, "reason": "It explains lock permanence and continuing fees but omits the AWS Budgets forecast notification."}
+{"tag": "444972b9c8e8", "grade": "correct", "supported": true, "reason": "It limits the six-month Cold transition to current reports/ blobs and sets 30 days of blob soft delete."}
+{"tag": "738afb039a62", "grade": "correct", "supported": true, "reason": "It requires all features and an SCP for member root and rules out member deletion of the organization trail."}
+{"tag": "df0086e63a45", "grade": "correct", "supported": true, "reason": "It covers the parent management group initiative, audit before deny and case-sensitive tag values."}
+{"tag": "523329ebea0b", "grade": "correct", "supported": true, "reason": "It maps regional filtering, dynamic masking and an authorized view to the three audiences."}
+{"tag": "09b113e46851", "grade": "correct", "supported": true, "reason": "It distinguishes reversible unlocked immutability, fixed Key Vault recovery and a continuing legal hold."}
+{"tag": "eabf632b2e85", "grade": "correct", "supported": true, "reason": "It specifies two diagnostic settings per database and a KQL log search alert."}
+{"tag": "f1969dda0ceb", "grade": "correct", "supported": true, "reason": "It explains successful acknowledgment with duplicate discard and the need to retrieve and complete dead letters."}
+{"tag": "48894c873cb3", "grade": "correct", "supported": true, "reason": "It states the seven-day default and two-to-seven-day range, then explains querying and restoring the snapshot for editing."}
+{"tag": "0b0ae3b782a5", "grade": "correct", "supported": true, "reason": "It grants the resource role to the federated principal and explains why the inherited deny defeats another grant."}
+{"tag": "6b14f9ac2df7", "grade": "correct", "supported": true, "reason": "It specifies egress rules, dry-run logging without blocking and bidirectional bridge access."}
+{"tag": "82fbc75754a3", "grade": "correct", "supported": true, "reason": "It identifies cloudformationRoleArn for drift detection and SNS topics with optional ARN restrictions for events."}
+{"tag": "8656b1d20e44", "grade": "correct", "supported": true, "reason": "It covers seven-year retention within the ten-year limit, transparent encryption and auditing to Event Hubs."}
+{"tag": "aaeea0cd9686", "grade": "correct", "supported": true, "reason": "It adds Decrypt to the boundary alongside GenerateDataKey and explains the two-policy requirement and deny precedence."}
+{"tag": "6ad5d0513424", "grade": "correct", "supported": true, "reason": "It explains why the visible grant is ineffective and why locked retention and soft delete prevent early cleanup."}
+{"tag": "b405cbaaa8ce", "grade": "correct", "supported": true, "reason": "It uses IP flow verify for the matching rule and Next hop for the appliance address, type and route table."}
+{"tag": "0f90dc9bba97", "grade": "correct", "supported": true, "reason": "It explains the fixed region, redirecting sinks to a new bucket and copying retained logs separately to Cloud Storage."}
+{"tag": "a494ffe209be", "grade": "correct", "supported": true, "reason": "It covers office and egress IPs, local account removal with certificate rotation and pod network policies with an engine."}
+{"tag": "eaf4292aba4f", "grade": "correct", "supported": true, "reason": "It replaces the user key with temporary role credentials and uses Access Analyzer to draft a policy from CloudTrail."}
+{"tag": "82c038f8a276", "grade": "correct", "supported": true, "reason": "It selects Premium for managed and custom WAF rules and requires the origin owner to approve the private endpoint."}
+{"tag": "c572bf3fc59e", "grade": "correct", "supported": true, "reason": "It chooses RA-GZRS and customer-managed planned failover and confirms VM replication can continue during drills."}
+{"tag": "17b0b3057555", "grade": "correct", "supported": true, "reason": "It explains that management group policies flow to descendants while subscription tags require separate propagation."}
+{"tag": "7bc70b1e7416", "grade": "correct", "supported": true, "reason": "It covers terminating network rule precedence, shared DNS via the proxy and forced tunneling with either default route source."}
+{"tag": "372029646dcb", "grade": "correct", "supported": true, "reason": "It requires SSL, PubliclyAccessible set to false and a Multi-AZ DMS replication instance."}
+{"tag": "d7c09cbf9ed4", "grade": "correct", "supported": true, "reason": "It combines keyless GKE workload federation with enforced NetworkPolicies isolating frontend and billing Pods."}
+{"tag": "1a789338f497", "grade": "correct", "supported": true, "reason": "It specifies JSON logs, AWS X-Ray tracing and SQS queue or SNS topic ARNs for dead letters."}
+{"tag": "60c38c3d9aa9", "grade": "correct", "supported": true, "reason": "It validates 48 hours against the 72-hour limit and requires automatic minor upgrades across the cluster and every member."}
+{"tag": "f5a7c99879b7", "grade": "correct", "supported": true, "reason": "It covers primary-only final backup, asynchronous replica lag and both bounds of the recovery window."}
+{"tag": "5fb6349c689f", "grade": "correct", "supported": true, "reason": "It identifies both failures and explains how HTTPS across cache behaviors permits retaining match-viewer."}
+{"tag": "ad2871657fa1", "grade": "correct", "supported": true, "reason": "It explains the Macie administrator scope and why the two-day GuardDuty finding exceeds the one-day default."}
