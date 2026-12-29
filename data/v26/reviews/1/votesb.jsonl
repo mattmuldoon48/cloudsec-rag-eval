@@ -1,0 +1,36 @@
+{"tag": "dec527868ba2", "grade": "correct", "supported": true, "reason": "It identifies cloudformationRoleArn, the drift permission, and SNS routing with optional topic restrictions."}
+{"tag": "c3d0398cd5b9", "grade": "correct", "supported": true, "reason": "It gives the seven-day default, two-to-seven-day range, and read-only snapshot restoration procedure."}
+{"tag": "6c6e80d2d7cb", "grade": "correct", "supported": true, "reason": "It requires all organization features for an SCP limiting member root and explains the trail deletion restriction."}
+{"tag": "16d23796f930", "grade": "correct", "supported": true, "reason": "It specifies JSON logging, X-Ray tracing, and both SQS queue and SNS topic ARNs."}
+{"tag": "6861baf19eff", "grade": "correct", "supported": true, "reason": "It selects Premium for managed rules and assigns private endpoint approval to the origin owner."}
+{"tag": "e5dda82ebe7e", "grade": "correct", "supported": true, "reason": "It explains the acknowledged but discarded retry and the need to retrieve and complete dead letters."}
+{"tag": "6f6b0ec01325", "grade": "correct", "supported": true, "reason": "It covers authorized office and egress IPs, disabling local access, rotating certificates and enforcing pod policies."}
+{"tag": "7aeb57e66f8a", "grade": "correct", "supported": true, "reason": "It supplies the ten-day history requirement, eight-to-twelve-hour budget cadence and size-based PITR pricing."}
+{"tag": "a6a5bb9002ed", "grade": "correct", "supported": true, "reason": "It identifies egress rules, nonblocking dry run logs and bidirectional bridge access."}
+{"tag": "992c3c43683e", "grade": "correct", "supported": true, "reason": "It explains the visible but overridden grant, immutable retention minimum and prohibition on early permanent erasure."}
+{"tag": "b7d62c689284", "grade": "correct", "supported": true, "reason": "It prescribes two diagnostic settings per database and a KQL log search alert."}
+{"tag": "b92243989d08", "grade": "correct", "supported": true, "reason": "It gives the terminating rule order, client DNS proxy setup and forced tunneling route options."}
+{"tag": "ec258e334d75", "grade": "correct", "supported": true, "reason": "It assigns regional row filters, analyst masking and a partner view authorized against the source dataset."}
+{"tag": "248a119a3c6c", "grade": "correct", "supported": true, "reason": "It selects RA-GZRS and planned failover and confirms continued VM replication during drills."}
+{"tag": "1be9af4d12ac", "grade": "correct", "supported": true, "reason": "It assigns replacement and rollout to the subscriber and describes keyless federation through a pool and trusted provider."}
+{"tag": "92b9b2560ed9", "grade": "correct", "supported": true, "reason": "It explains why management group policy flows to descendants while subscription tags do not propagate automatically."}
+{"tag": "e0cbc749a97b", "grade": "correct", "supported": true, "reason": "It requires endpoint SSL, PubliclyAccessible set to false and a Multi-AZ replication instance."}
+{"tag": "da6a75c9aeb3", "grade": "correct", "supported": true, "reason": "It explains reversible unlocked immutability, the fixed Key Vault window and the need to clear the legal hold."}
+{"tag": "b08879be6d35", "grade": "correct", "supported": true, "reason": "It identifies the 128 KiB cutoff, 24-hour lifecycle delay and unchanged recovery deadline for earlier deletions."}
+{"tag": "ef2c32aa8e2e", "grade": "correct", "supported": true, "reason": "It covers seven-year retention within the ten-year limit, transparent data encryption and auditing to Event Hubs."}
+{"tag": "a08cce33d846", "grade": "partial", "supported": true, "reason": "It explains the continuing compliance lock and charges but omits the AWS Budgets forecast notification."}
+{"tag": "b068034aa302", "grade": "correct", "supported": true, "reason": "It assigns the initiative at the parent management group, stages audit before deny and distinguishes tag value case."}
+{"tag": "2899e779ad64", "grade": "partial", "supported": true, "reason": "It explains stricter account-level Block Public Access but omits S3 Batch Replication for older builds."}
+{"tag": "7bcde0fe0ae7", "grade": "correct", "supported": true, "reason": "It names Ops Agent, the multi-location HTTPS uptime check with alerts and a recorded maintenance snooze."}
+{"tag": "8dbfc3f904e9", "grade": "correct", "supported": true, "reason": "It identifies primary-only final backups, asynchronous replica lag and both ends of the recovery window."}
+{"tag": "1493ab320ef5", "grade": "correct", "supported": true, "reason": "It uses IP flow verify for the matching decision and Next hop for the appliance address, type and route table."}
+{"tag": "26c1a9ff1199", "grade": "correct", "supported": true, "reason": "It replaces the key with temporary role credentials and drafts permissions from CloudTrail through IAM Access Analyzer."}
+{"tag": "5bcda4382052", "grade": "correct", "supported": true, "reason": "It grants the resource role to the federated principal and explains why the inherited deny defeats both grants."}
+{"tag": "4cdd40ed6b47", "grade": "correct", "supported": true, "reason": "It targets current reports/ blobs after six months without modification, selects Cold and enables 30-day soft delete."}
+{"tag": "79430be2e085", "grade": "correct", "supported": true, "reason": "It identifies both failing CloudFront checks and fixes the pairing by requiring or redirecting HTTPS across behaviors."}
+{"tag": "3fc2619e4822", "grade": "correct", "supported": true, "reason": "It gives the Macie administrator scope and applies the one-day GuardDuty limit to the two-day finding."}
+{"tag": "1de260efc2ab", "grade": "correct", "supported": true, "reason": "It adds kms:Decrypt alongside kms:GenerateDataKey in the boundary and explains explicit deny precedence."}
+{"tag": "b7ad7e373408", "grade": "correct", "supported": true, "reason": "It explains fixed log bucket regions, routing future entries to a new bucket and copying history separately to Cloud Storage."}
+{"tag": "b248326cb1f4", "grade": "partial", "supported": true, "reason": "It distinguishes Admin Activity from Data Access but omits the log-based alert and minimum notification interval."}
+{"tag": "876e59ce898a", "grade": "correct", "supported": true, "reason": "It combines separate federated workload permissions with enforced NetworkPolicies blocking frontend access to billing."}
+{"tag": "849a7adb6602", "grade": "correct", "supported": true, "reason": "It confirms 48 hours fits under the 72-hour maximum and requires minor upgrades on the cluster and every member."}

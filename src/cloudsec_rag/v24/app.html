@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CloudSecRAG · Search cloud security guidance</title>
+<meta name="description" content="Explore cloud security documentation and inspect how AI answers perform against reference answers and cited sources.">
+<style>
+:root {
+  color-scheme: light;
+  --ink:#132e3e; --text:#284553; --muted:#526976; --teal:#006958; --tealDark:#00574a;
+  --mint:#e3f5ed; --line:#d9e4e6; --bg:#f5f8f9; --focus:#2870cb;
+  --shadow:0 2px 5px rgba(18,61,68,.04),0 10px 30px rgba(18,61,68,.035);
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body:has(dialog[open]) {overflow:hidden}
+body>svg {position:absolute}
+button,input,textarea {font:inherit;color:inherit}
+button {display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:14px}
+button:hover {background:#e8f0f2}
+button:disabled {opacity:.5;cursor:default}
+a {color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover {color:#004539}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(29px,4.3vw,42px);letter-spacing:-1.7px;line-height:1.15;font-weight:700}
+h2 {font-size:21px;letter-spacing:-.5px;line-height:1.25}
+h3 {font-size:16px;letter-spacing:-.2px;line-height:1.4}
+p {color:var(--text)}
+svg {display:block}
+.icon {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap {max-width:1170px;padding:0 36px;margin:0 auto}
+.row {display:flex;align-items:center;gap:10px}
+.between {justify-content:space-between}
+.muted {color:var(--muted)}
+.small {font-size:13px;line-height:1.5}
+header {background:white;border-bottom:1px solid var(--line)}
+.head {min-height:68px;gap:32px}
+.brand {gap:9px;font-size:20px;letter-spacing:-.7px;font-weight:740;line-height:1.2}
+.brand em {color:var(--teal);font-style:normal}
+.version {border:1px solid var(--line);font-size:11px;letter-spacing:0;color:#45626f;padding:3px 6px;border-radius:5px;white-space:nowrap}
+nav {gap:23px!important;align-self:stretch}
+nav button {border-radius:0;border-bottom:3px solid transparent;padding:4px 2px 1px;color:var(--muted);height:100%}
+nav button[aria-pressed=true] {color:var(--teal);border-bottom-color:var(--teal)}
+nav button:hover {color:var(--teal);background:none}
+nav .icon {width:16px;height:16px}
+.status {margin-left:auto;gap:14px;font-size:13px;color:var(--muted)}
+#mode {gap:7px}
+#mode:before {content:"";height:7px;width:7px;border-radius:50%;background:#159377;box-shadow:0 0 0 3px #e1f5ec}
+#how {padding:7px 9px;font-size:13px;border:1px solid var(--line);color:var(--text)}
+#how .icon {width:16px;height:16px}
+.hero {position:relative;isolation:isolate;padding:38px 0 23px}
+.hero p {margin-top:9px;max-width:calc(100% - 210px);color:#47616e}
+.hero .drawing {position:absolute;right:0;bottom:0;width:240px;z-index:-1}
+.box {border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow)}
+#queryForm {position:relative;border-color:#bfd6d5;box-shadow:0 2px 4px #164e5005,0 10px 25px #23575b09}
+#queryForm:has(textarea:focus-visible) {outline:3px solid #6bbbae;outline-offset:2px}
+.input {display:grid;grid-template-columns:24px 1fr auto;align-items:start;gap:12px;padding:21px 21px 17px}
+.input>.icon {width:22px;height:22px;color:var(--teal);margin-top:2px}
+textarea {background:none;resize:none;border:0;outline:0;padding:0;width:100%;min-width:0;line-height:1.48;font-size:17px;letter-spacing:-.1px;display:block;min-height:51px;max-height:174px;overflow-y:auto}
+textarea::placeholder {color:#69838e}
+#clear {margin-top:-3px;padding:7px;color:var(--muted)}
+.actions {padding:12px 17px 12px 20px;border-top:1px solid #e7eeef;gap:16px;flex-wrap:wrap}
+.group {display:flex;background:#edf3f4;gap:2px;border-radius:9px;padding:4px}
+.group button {font-weight:550;color:#4a616d;padding:6px 12px;font-size:13px;gap:6px;white-space:nowrap}
+.group button[aria-pressed=true] {background:white;color:var(--teal);box-shadow:0 1px 4px #0d35381b;outline:1px solid #d3e0e0}
+.group .icon {width:15px;height:15px}
+#examples {color:#395866;gap:7px;font-size:13px}
+#examples .icon {width:16px;height:16px}
+#submit {margin-left:auto;min-width:124px;background:var(--teal);color:white;padding:11px 20px;border-radius:9px}
+#submit:enabled:hover {background:var(--tealDark)}
+#feedback {padding:13px 18px;border-radius:10px;background:#e4f1f2;color:var(--text);margin-top:19px}
+#feedback.error {background:#fff0e5;color:#8f3c18}
+#runInfo {margin:21px 1px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#4b6673}
+#runInfo .icon {width:16px;height:16px}
+#runMode {color:var(--teal);font-weight:650}
+#runInfo.lexical #runMode {color:#7e4b1f}
+.dot {width:3px;height:3px;border-radius:50%;background:#8399a3;margin:0 2px;display:inline-block}
+.results {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:21px;align-items:start}
+.left {padding:24px 25px}
+.left .heading {gap:12px;flex-wrap:wrap}
+.left .heading h2 {font-size:20px}
+.left .heading.withTabs {justify-content:space-between}
+.left .heading.withTabs .tileIcon {display:none}
+#answerToggle {max-width:100%}
+#answerToggle button {padding:7px 12px}
+#answerToggle button:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#savedAnswer {margin:15px 0 20px;overflow-wrap:anywhere}
+#savedAnswer p {white-space:pre-wrap;line-height:1.7;font-size:16px;color:var(--ink)}
+#savedAnswer .fromModel {display:flex;align-items:center;gap:8px;background:#e5f4ef;border-radius:8px;color:var(--teal);padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:16px}
+#savedAnswer .fromModel .icon {flex-shrink:0;width:16px}
+#savedAnswer .blocked {background:#fff3e7;color:#8a481d}
+#savedAnswer .warning {font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:12px;line-height:1.55}
+.answerCite {vertical-align:middle;margin:0 1px 2px;line-height:1.4;padding:3px 5px;border:1px solid #badbcf;background:var(--mint);color:var(--teal);font-size:13px;border-radius:6px;font-weight:650}
+.answerCite:hover {background:#c6ebdb}
+.return {display:block;padding:6px 0 0;color:var(--teal);font-size:13px}
+.return:hover {background:transparent;text-decoration:underline}
+.tileIcon {padding:8px;background:var(--mint);color:var(--teal);border-radius:9px}
+.tileIcon .icon {width:20px;height:20px}
+.left .desc {margin:15px 0 0;color:var(--muted);font-size:13px}
+#passages {margin-top:15px;overflow-wrap:anywhere}
+.quote {padding:17px 0;border-top:1px solid #e2ebed}
+.quote p {font-size:16px;line-height:1.62;color:var(--ink)}
+.citation {margin-top:9px;max-width:100%;padding:4px 8px 4px 5px;border:1px solid #d9e5e7;color:#345764;font-size:12px;border-radius:7px;text-align:left;font-weight:550}
+.citation:hover {background:#e7f6ef;color:var(--teal)}
+.citation span:nth-child(2) {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citation .icon {width:13px;height:13px}
+.rank {font-size:12px;display:inline-grid;place-items:center;font-weight:690;border-radius:6px;background:#eef3f5;color:#476371;width:27px;height:27px;flex:none}
+.citation .rank {width:20px;height:20px;font-size:11px}
+.citation .rank,.cited .rank {background:#e0f4ea;color:#006853}
+.reason {padding:14px 16px;background:#f1f6f7;border-radius:10px;margin-top:4px}
+.reason b {font-size:13px;color:#274d5b}
+.reason p {color:#435f6b;margin-top:5px;overflow-wrap:anywhere}
+.reason .icon {width:16px;height:16px;color:#517683}
+.right {overflow:hidden}
+.right .heading {padding:23px 21px 18px}
+.right h2 {font-size:19px}
+#total {font-size:12px;border-radius:7px;background:#eef3f5;color:#38596a;padding:3px 10px}
+details {border-top:1px solid #e1e9eb;scroll-margin:14px}
+summary {display:flex;cursor:pointer;list-style:none;align-items:center;gap:13px;padding:16px 19px;overflow-wrap:anywhere}
+summary::-webkit-details-marker {display:none}
+summary:hover {background:#f4f9f9}
+summary:focus-visible {outline-offset:-3px}
+summary .title {font-size:14px;font-weight:620;line-height:1.4;display:block}
+summary .icon {width:15px;height:15px;margin-left:auto;color:#476371}
+summary .vendor {font-size:11px;font-weight:620;color:#59707d;display:block;letter-spacing:.25px;margin-bottom:3px}
+details[open] {background:#f6fbfa;box-shadow:inset 3px 0 0 #19816e}
+details[open]>summary .icon {transform:rotate(180deg)}
+.detail {padding:0 21px 18px 59px;overflow-wrap:anywhere;font-size:14px}
+.detail a {font-size:13px;font-weight:600;margin-top:12px;display:inline-flex;align-items:center;gap:5px}
+.detail a .icon {width:14px;height:14px}
+mark {background:#d7f2df;color:#153a37}
+#sampleCards {margin-top:25px}
+#sampleCards h2 {font-size:18px}
+.samples {margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sample {flex-direction:column;text-align:left;align-items:stretch;justify-content:flex-start;font-weight:500;padding:17px;background:white;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.sample:hover {border-color:#8cc9b7;background:#f4fbf9}
+.sample .tag {color:var(--teal);font-size:12px;font-weight:640}
+.sample .icon {width:15px;height:15px}
+dialog {border:none;width:min(640px,95vw);padding:24px;max-height:90vh;max-height:90dvh;border-radius:17px;box-shadow:0 22px 80px #032f3c2f;color:var(--ink)}
+dialog::backdrop {background:#0f263e68}
+dialog h3 {margin:20px 0 7px;color:var(--teal)}
+dialog p {font-size:14px}
+dialog .dialogHead {margin-bottom:13px}
+#exampleList {margin-top:15px;display:grid;gap:10px}
+#exampleDialog .dialogHead {position:sticky;top:-24px;background:white;padding:16px 0 8px;margin-top:-16px}
+#exampleList .sample {padding:15px}
+#benchmark .box {padding:24px 26px}
+#benchmark .hero p {max-width:850px}
+#experimentPicker {width:fit-content;max-width:100%;margin:0 0 20px;padding:5px;border:1px solid #d9e5e7}
+#experimentPicker button {padding:8px 17px;font-size:14px;font-weight:610}
+#experimentPicker button:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#experiment h2 {font-size:23px}
+#experimentDescription {margin:6px 0 17px;color:#496470}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow-wrap:anywhere}
+.pair.triple {grid-template-columns:repeat(3,minmax(0,1fr))}
+.score {background:#fff;border:1px solid #d7e3e5;border-radius:12px;overflow:hidden;--accent:#665089;--light:#f4f0fb}
+.score:nth-child(2) {--accent:#006958;--light:#ebf8f3;border-color:#bddfd3}
+.score:first-child {--accent:#32567f;--light:#eff5fc;border-color:#cfdeee}
+.scoreBanner {background:var(--light);padding:15px 20px 16px}
+.scoreBanner h3 {font-size:16px;color:var(--accent)}
+.score .meter {display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;margin-top:8px}
+.score .meter strong {font-size:28px;letter-spacing:-1px;line-height:1.2}
+.score .meter span {font-size:14px;color:var(--text);font-weight:560}
+.score .bar {display:flex;gap:4px}
+.score .bar i {background:#fff;border:1px solid #cbdade;height:17px;border-radius:4px;flex:1}
+.score .bar i.filled {background:var(--accent);border-color:var(--accent)}
+.score dl {margin:8px 20px;font-size:14px}
+.score dl div {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0}
+.score dl div+div {border-top:1px solid #e7edef}
+.score dt {color:var(--text)}
+.score dd {margin:0;color:var(--ink);font-weight:650}
+.explain {margin:16px 0 0;padding:12px 14px;background:#f1f6f7;border-radius:9px;font-size:14px}
+.expandable {border-top:none}
+.expandable[open] {box-shadow:none;background:none}
+.expandable summary {padding:11px 4px 9px;color:var(--teal);font-size:14px;font-weight:620}
+.expandable[open] summary {border-bottom:1px solid var(--line)}
+.expandable summary:hover {background:#f5f9f8}
+.expandable .explanation {font-size:14px;padding:12px 4px 2px}
+.explanation p+p {margin-top:7px}
+#inspector {margin-top:21px;overflow-wrap:anywhere}
+#inspector .row {flex-wrap:wrap}
+.stepper {display:flex;align-items:center;gap:10px}
+.stepper button {border:1px solid var(--line);padding:7px;color:var(--teal)}
+.stepper button:first-child .icon {transform:rotate(180deg)}
+.stepper .small {font-weight:550;color:var(--text)}
+#experimentSelect {min-width:0;width:100%;color:var(--text);font:inherit;font-size:14px;background:#f6f9fa;border:1px solid #cfdddf;border-radius:8px;padding:10px 12px;text-overflow:ellipsis;margin:12px 0 17px}
+#experimentSelect:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#experimentQuestion {font-size:18px;line-height:1.45;letter-spacing:-.3px;margin-bottom:13px}
+#experimentReference {font-size:15px;white-space:pre-wrap}
+#experimentNotes {padding:0 5px}
+#experimentNotes p {padding:10px 12px 11px;font-size:14px;color:var(--text);scroll-margin:12px}
+#experimentNotes p+p {border-top:1px solid var(--line)}
+#experimentNotes p:focus {outline:1px solid #88b3a6;border-radius:6px;background:#f1fbf6}
+#experimentAnswers {margin-top:12px}
+#experimentAnswers+p {margin-top:14px}
+#experimentAnswers article {border:1px solid var(--line);border-radius:10px;min-width:0;padding:18px 19px}
+#experimentAnswers article h3 {font-size:16px}
+.badge {background:#fff0e5;color:#874416;font-size:12px;padding:4px 9px;border-radius:6px}
+.badge.pass {background:var(--mint);color:var(--teal)}
+.generated {font-size:15px;white-space:pre-wrap;margin:13px 0}
+.format {font-size:13px;font-weight:560;color:var(--muted)}
+.format.flagged {color:#8a481d}
+#experimentAnswers .review {font-size:14px;border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.review b {font-size:13px;font-weight:640;display:block;margin-bottom:4px}
+#archive {margin:20px 0 0}
+#archive>summary {font-weight:640;font-size:16px;padding:17px 7px}
+#archive>.box {margin-top:12px}
+#archive>section>p:first-of-type {margin-top:7px}
+#methodPicker {display:flex;width:fit-content;margin:18px 0 9px;max-width:100%}
+#groupPicker {width:fit-content;margin:15px 0 9px;max-width:100%}
+#groupPicker button {white-space:normal}
+#comparison {margin:0 0 6px}
+.matrix {display:grid;grid-template-columns:minmax(120px,1fr) 2fr 1.6fr;gap:30px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.matrix:first-child {font-size:12px;color:#526976;font-weight:620;border:0;padding-bottom:10px}
+.matrix .track {height:8px;background:#eaf0f2;border-radius:6px;overflow:hidden;margin-top:6px}
+.matrix .track i {display:block;background:#829aa6;height:100%;border-radius:inherit}
+.matrix .featured .track i {background:#08755f}
+.matrix .featured {color:#006953}
+.matrix .percent {font-size:14px;font-weight:640}
+.matrix small {font-size:12px;color:var(--muted);font-weight:400}
+#chartCaption {background:#f1f6f7;padding:16px;border-radius:9px;max-width:none}
+#budgetNote {margin-top:10px}
+#pilot {margin-top:22px;overflow-wrap:anywhere}
+#pilot p {margin-top:8px}
+#pilot table {width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0 8px;font-size:14px}
+#pilot th,#pilot td {padding:10px 5px;border-bottom:1px solid var(--line);text-align:center}
+#pilot th:first-child {width:35%;text-align:left}
+#pilot thead {background:var(--bg);color:var(--muted);font-size:13px}
+#pilot td:first-of-type {background:#effaf5;color:var(--teal);font-weight:650}
+#pilot label {display:block;margin:20px 0 7px;font-weight:630}
+#pilotSelect {width:100%;color:var(--ink);font:inherit;background:white;border:1px solid #aec6cc;border-radius:8px;padding:10px;text-overflow:ellipsis}
+#pilotSelect:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#caseQuestion {margin:14px 0 10px}
+#pilot .reason p,#pilot article p,#caseNotes p {white-space:pre-wrap;font-size:14px}
+#pilot details {border-bottom:1px solid var(--line);margin:12px 0}
+#pilot summary {color:var(--teal);font-size:14px;font-weight:620;padding:12px}
+#caseNotes {padding:0 14px 15px}
+#caseAnswers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:14px;margin-top:10px}
+#pilot article {padding:16px;border:1px solid var(--line);border-radius:10px;min-width:0}
+#pilot article .row {flex-wrap:wrap}
+#pilot article strong {background:#fff0e5;color:#874416;font-size:12px;padding:3px 8px;border-radius:6px}
+#pilot article .pass {background:var(--mint);color:var(--teal)}
+#pilot article .review {border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px}
+#pilot article .review b {display:block;color:var(--muted)}
+#back {color:var(--teal);padding-left:0;gap:8px;font-size:14px;margin:18px 0}
+footer {padding:26px 0 35px;margin-top:4px;color:#536e7b;font-size:12px}
+@media(max-width:950px) {
+  .pair.triple {grid-template-columns:minmax(0,1fr);gap:12px}
+  .wrap {padding:0 24px}.head {gap:26px}#how span {display:none}.hero h1 {font-size:35px}.hero .drawing {width:195px}
+  .results {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px}.left {padding:18px 20px}
+  summary {padding:14px 15px;gap:10px}.detail {padding-left:51px}.actions {gap:8px}
+}
+@media(max-width:785px) {
+  .pair {grid-template-columns:minmax(0,1fr);gap:12px}
+  .score .meter {gap:12px}
+  .score .bar {gap:3px}
+  .score .bar i {height:14px;border-radius:3px}
+  .score .meter strong {font-size:24px}
+  .wrap {padding:0 18px}.head {gap:18px}.head nav {gap:16px!important}.head nav .icon {display:none}
+  .brand {font-size:18px}.brand>svg {width:28px}.status {gap:10px}#mode{font-size:12px}
+  .hero .drawing {display:none}.hero p {max-width:none;font-size:14px}.hero {padding:26px 0 19px}
+  .results {grid-template-columns:minmax(0,1fr)}.samples {grid-template-columns:1fr}
+  .actions {padding:12px}.actions .group button {padding:6px 10px}
+  #examples {font-size:12px;padding:6px}#submit {min-width:0;padding:10px 16px}
+  .matrix {gap:14px}
+}
+@media(max-width:635px) {
+  #experiment h2 {font-size:20px}
+  #experimentPicker {width:100%;margin-bottom:16px;padding:4px}
+  #experimentPicker button {flex:1;white-space:normal;padding:7px 4px;font-size:13px}
+  #experimentDescription {font-size:14px}
+  .scoreBanner {padding:12px 14px}
+  .score dl {margin:6px 14px;font-size:13px}
+  .score dl div {padding:5px 0}
+  .score .bar {gap:2px}
+  .score .bar i {height:12px}
+  .score .meter span {display:block;font-size:12px}
+  .score .meter {grid-template-columns:minmax(62px,auto) 1fr}
+  .score .meter strong {font-size:22px}
+  #experimentQuestion {font-size:16px}
+  #experimentAnswers article {padding:14px}
+  #experimentSelect {font-size:16px}
+  #experimentReference,.generated {font-size:14px}
+  .stepper {gap:8px}
+  .stepper button {padding:6px}
+  .stepper .small {font-size:12px}
+  #archive>summary {font-size:14px}
+  .head {display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:0}
+  .head nav {grid-column:1/-1;grid-row:2;gap:26px!important}.head nav .icon {display:block}
+  nav button {font-size:13px}.hero h1 {font-size:30px;letter-spacing:-1px}
+  .brand {gap:6px}.version {font-size:10px}
+  #how {padding:6px}.hero {padding:23px 0 18px}.hero p {margin-top:8px}
+  .input {grid-template-columns:1fr auto;gap:8px;padding:15px 12px 12px 15px}
+  .input>.icon {display:none}textarea {font-size:16px;line-height:1.45;min-height:48px}
+  #clear {padding:6px}.actions {display:grid;grid-template-columns:1fr auto;gap:7px 4px;padding:11px 12px}
+  .group {grid-column:1/-1;justify-content:stretch}
+  .actions .group button {padding:7px 4px;flex:1;font-size:12px}
+  #examples {justify-self:start}#submit {padding:10px 16px;font-size:13px}
+  #runInfo {margin:16px 1px 12px;gap:7px;font-size:12px}
+  .left {padding:17px}.quote p {font-size:15px}.left .desc {margin-top:11px}
+  #answerToggle {width:100%}
+  #answerToggle button {flex:1;font-size:13px;padding:8px 6px}
+  .left .heading.withTabs h2 {font-size:18px}
+  #savedAnswer p {font-size:15px}
+  .right .heading {padding:18px 16px}h2 {font-size:19px}
+  #benchmark .box {padding:16px}.matrix {grid-template-columns:1fr 1.3fr 1fr;gap:10px;font-size:13px}
+  .matrix .row {display:block}.matrix .percent {font-size:13px;line-height:1.3}
+  .matrix small {display:block;font-size:11px}
+  #groupPicker button {font-size:12px;padding:8px}
+  #pilot table,#pilot thead {font-size:12px}
+  #pilot th,#pilot td {padding:8px 3px}
+  #pilot th:first-child {width:26%}
+  #pilot th:nth-child(3) {width:28%}
+  #pilot article {padding:12px}
+  dialog {padding:17px}#exampleDialog .dialogHead {top:-17px}
+}
+@media(max-width:365px) {
+  .wrap {padding:0 12px}.version {display:none}
+  .hero h1 {font-size:28px}.actions .group button {font-size:12px}
+  #examples {padding:3px}
+}
+#stability {padding:13px 16px;border-radius:10px;background:#fff6e3;color:#70460a;font-size:14px;margin-top:16px}
+#stability button {color:inherit;border:1px solid #dbb774;font-size:13px;padding:4px 9px;margin:6px 6px 0 0}
+#stability button:hover {background:#ffebbf}
+#experimentAnswers .prior {border-top:1px solid #dfbd80;margin-top:10px;padding:10px 0 4px;color:#70460a;font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="s-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5M12 7h.01"/></symbol>
+  <symbol id="s-graph" viewBox="0 0 24 24"><path d="M4 20v-6h3v6zM10.5 20V5h3v15zM17 20V9h3v11z"/></symbol>
+  <symbol id="s-sliders" viewBox="0 0 24 24"><path d="M3 6h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="s-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="s-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="s-out" viewBox="0 0 24 24"><path d="M6 18 19 5M8 5h11v11"/></symbol>
+  <symbol id="s-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 12h6m-6 4h4"/></symbol>
+  <symbol id="s-chat" viewBox="0 0 24 24"><path d="M7 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-6 5ZM7 8h10M7 12h7"/></symbol>
+  <symbol id="s-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="s-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></symbol>
+</svg>
+<header>
+  <div class="wrap head row">
+    <div class="brand row">
+      <svg width="34" height="38" viewBox="0 0 36 40" aria-hidden="true"><path d="M18 1 34 7v12c0 10-10 17-16 20C10 35 2 29 2 19V7Z" fill="#006958"/><path d="M18 5 30 10v9c0 7-7 13-12 16Z" fill="#14967a"/><path d="m9 19 6 6 12-13" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>CloudSec<em>RAG</em></span><span class="version">V2.4</span>
+    </div>
+    <nav class="row" aria-label="Views">
+      <button id="searchTab" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#s-search"/></svg>Search</button>
+      <button id="benchmarkTab" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#s-graph"/></svg>Benchmark</button>
+    </nav>
+    <div class="row status"><span id="mode" class="row"></span>
+      <button id="how" aria-label="How it works"><svg class="icon" aria-hidden="true"><use href="#s-info"/></svg><span>How it works</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="searchView" aria-labelledby="searchTitle">
+    <div class="hero">
+      <h1 id="searchTitle">Search cloud security guidance</h1>
+      <p>Explore <b id="noteCount"></b> notes from AWS, Azure, Google Cloud and NIST. Follow each passage to its source.</p>
+      <svg class="drawing" viewBox="0 0 240 124" aria-hidden="true">
+        <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a9c9c6"/></pattern></defs>
+        <rect x="5" y="16" width="230" height="102" fill="url(#dots)" opacity=".6"/>
+        <g fill="none" stroke="#77aba2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 45h37l10 10h37m-75 37h28l12-12h76m73-41h-27l-13 14h-23m64 40h-29l-14-15h-38" stroke-dasharray="3 4"/>
+          <path d="M88 90a20 20 0 0 1 0-40 32 32 0 0 1 62-6 23 23 0 1 1 9 46Z" stroke="#6a9d99" fill="#e2f2ee"/>
+          <path d="M99 53c1-13 13-23 26-21" stroke="#a5cdc5"/>
+          <circle cx="19" cy="45" r="4" fill="#f5f8f9"/><circle cx="218" cy="93" r="4" fill="#f5f8f9"/>
+          <circle cx="28" cy="92" r="4" fill="#75cdb1"/><circle cx="217" cy="39" r="4" fill="#75cdb1"/>
+          <path d="m125 48 23 8v14c0 16-12 25-23 30-10-5-23-14-23-30V56Z" fill="#fff" stroke="#23806e" stroke-width="2"/>
+          <path d="m114 72 8 8 15-17" stroke="#08775f" stroke-width="3.5"/>
+        </g>
+      </svg>
+    </div>
+    <form class="box" id="queryForm">
+      <div class="input">
+        <svg class="icon" aria-hidden="true"><use href="#s-search"/></svg>
+        <textarea id="question" aria-label="Cloud security question" rows="2" maxlength="1000" placeholder="Ask a cloud security question…" required></textarea>
+        <button id="clear" type="button" aria-label="Clear question"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button>
+      </div>
+      <div class="row actions">
+        <div class="group" role="group" aria-label="How many notes to retrieve">
+          <button type="button" data-depth="adaptive" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#s-sliders"/></svg>Adaptive</button>
+          <button type="button" data-depth="5" aria-pressed="false">5 notes</button>
+          <button type="button" data-depth="10" aria-pressed="false">10 notes</button>
+        </div>
+        <button type="button" id="examples"><svg class="icon" aria-hidden="true"><use href="#s-book"/></svg>Example questions</button>
+        <button id="submit" type="submit">Search <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+      </div>
+    </form>
+    <p id="feedback" role="status" hidden></p>
+    <div id="sampleCards" hidden><h2>Try an example</h2><div class="samples" id="suggestions"></div></div>
+    <div id="result" hidden>
+      <div id="runInfo" role="status" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#s-stack"/></svg>
+        <span id="runMode"></span><span class="dot"></span><span id="depthInfo"></span><span class="dot"></span><span id="words"></span>
+      </div>
+      <div class="results">
+        <section class="left box" aria-labelledby="passageTitle">
+          <div class="row heading" id="answerHeading">
+            <span class="tileIcon"><svg class="icon" aria-hidden="true"><use href="#s-file"/></svg></span>
+            <h2 id="passageTitle">Search results</h2>
+            <div class="group" id="answerToggle" role="group" aria-label="View results as" hidden>
+              <button id="showExcerpts" aria-controls="passages" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#s-file"/></svg>Excerpts</button>
+              <button id="showAnswer" aria-controls="savedAnswer" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#s-chat"/></svg>Saved AI answer</button>
+            </div>
+          </div>
+          <p class="desc" id="excerptHelp">Select a citation to see the excerpt in its full source note.</p>
+          <div id="passages"></div>
+          <div id="savedAnswer" hidden></div>
+          <div class="reason">
+            <div class="row"><svg class="icon" aria-hidden="true"><use href="#s-sliders"/></svg><b id="whyTitle"></b></div>
+            <p id="reason" class="small"></p>
+          </div>
+        </section>
+        <section class="right box" aria-labelledby="sourceTitle">
+          <div class="row heading between"><h2 id="sourceTitle">Ranked sources</h2><span id="total"></span></div>
+          <div id="sources"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="benchmark" hidden aria-labelledby="benchTitle">
+    <div class="hero">
+      <h1 id="benchTitle">How accurate are the answers?</h1>
+      <p id="benchmarkIntro">Compare responses to synthetic support tickets. Inspect the five notes, the reference answer and the reasons behind each grade.</p>
+    </div>
+    <section class="box" id="experiment" aria-labelledby="experimentTitle" hidden>
+      <div class="group" id="experimentPicker" role="group" aria-label="Answer experiment"></div>
+      <h2 id="experimentTitle" aria-live="polite"></h2>
+      <p id="experimentDescription"></p>
+      <div class="pair" id="experimentScores"></div>
+      <div id="stability" hidden></div>
+      <p class="explain">A response passed when <b>both AI reviewers</b> judged it fully correct and supported by the supplied notes. Reviewers saw anonymous answers. No human review has been recorded.</p>
+      <details class="expandable">
+        <summary>How to read these scores <svg class="icon" aria-hidden="true"><use href="#s-down"/></svg></summary>
+        <div class="explanation">
+          <p><b>Supported</b> counts responses whose claims both reviewers could verify in the five notes. A supported answer may still omit something the question asks for.</p>
+          <p><b>Passed with citations</b> counts passing answers that cited every required note and no out-of-range numbers.</p>
+          <p><b>Format check</b> looks for complete output with valid note numbers on every nonempty line. It checks the structure of the citations. Review the cited notes to see if they support the claim.</p>
+          <p>The two comparisons use different sets of synthetic tickets. Compare results within each set. The search examples are excluded from these scores.</p>
+        </div>
+      </details>
+    </section>
+    <section class="box" id="inspector" aria-labelledby="inspectorTitle" hidden>
+      <div class="row between">
+        <h2 id="inspectorTitle"><label for="experimentSelect">Inspect a ticket</label></h2>
+        <div class="stepper">
+          <button id="previousCase" aria-label="Previous ticket"><svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+          <span id="ticketPosition" class="small"></span>
+          <button id="nextCase" aria-label="Next ticket"><svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+        </div>
+      </div>
+      <select id="experimentSelect"></select>
+      <h3 id="experimentQuestion" aria-live="polite"></h3>
+      <div class="reason"><b>Reference answer</b><p id="experimentReference"></p></div>
+      <details class="expandable" id="ticketEvidence">
+        <summary>Five notes used for this ticket <svg class="icon" aria-hidden="true"><use href="#s-down"/></svg></summary>
+        <div id="experimentNotes"></div>
+      </details>
+      <div class="pair" id="experimentAnswers"></div>
+      <p class="small muted">AI-generated responses are shown for evaluation. Some include incorrect advice. Select a numbered citation to inspect the corresponding note.</p>
+    </section>
+    <details class="expandable" id="archive">
+      <summary>Search benchmark and earlier model comparison <svg class="icon" aria-hidden="true"><use href="#s-down"/></svg></summary>
+    <section class="box">
+      <h2>How often did search find every required note?</h2>
+      <p>Compare search settings on <b id="ticketCount"></b> synthetic tickets using the same <span id="corpusSize"></span> source notes.</p>
+      <div class="group" id="methodPicker" role="group" aria-label="Retrieval method">
+        <button id="hybridMode" aria-pressed="true">Hybrid</button>
+        <button id="browserMode" aria-pressed="false">Browser keywords</button>
+      </div>
+      <div class="group" id="groupPicker" role="group" aria-label="Retrieval test set"></div>
+      <p id="groupDescription" class="small muted" aria-live="polite"></p>
+      <div id="comparison"></div>
+      <p id="chartCaption" class="small">A ticket counts as complete if hybrid search retrieved every required note. Mean words measures the average amount of text retrieved per ticket.</p>
+      <p id="budgetNote" class="small muted">The fixed budget of 11 notes is an exploratory comparison.</p>
+    </section>
+    <section class="box" id="pilot" aria-labelledby="pilotTitle" hidden>
+      <h2 id="pilotTitle">V2.3 model comparison</h2>
+      <p>On 12 deliberately selected V2.2 tickets, each model received the same five notes per ticket from hybrid search. Three tickets lacked at least one required note.</p>
+      <p class="small muted">Two blinded AI judges reviewed each answer. These results have no human sign-off. The models ran separately from the search tool.</p>
+      <table aria-label="Answers meeting each criterion out of 12 tickets">
+        <thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Supported</th><th scope="col">Passed with citations</th></tr></thead>
+        <tbody id="modelRows"></tbody>
+      </table>
+      <p class="small muted">Both judges had to agree that the notes supported the answer. Passing also required both to judge it correct. The last column counts passes that cited every required note and no out-of-range notes.</p>
+      <label for="pilotSelect">Inspect a ticket</label>
+      <select id="pilotSelect"></select>
+      <h3 id="caseQuestion" aria-live="polite"></h3>
+      <div class="reason"><b>Reference answer</b><p id="caseReference"></p></div>
+      <details><summary>Notes supplied to all models <svg class="icon" aria-hidden="true"><use href="#s-down"/></svg></summary><div id="caseNotes"></div></details>
+      <h3>AI-generated answers for review only</h3>
+      <div id="caseAnswers"></div>
+    </section>
+    </details>
+    <button id="back">Return to search <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+  </section>
+  <footer>Source notes summarize official documentation. Check the linked publications before making changes.</footer>
+</main>
+<dialog id="exampleDialog" aria-labelledby="exampleTitle">
+  <div class="row between dialogHead"><h2 id="exampleTitle">Example questions</h2><button aria-label="Close examples" data-close><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+  <p>Choose a saved hybrid search. Compare its excerpts with a model’s response under <b>Saved AI answer</b>.</p>
+  <div id="exampleList"></div>
+</dialog>
+<dialog id="infoDialog" aria-labelledby="aboutTitle">
+  <div class="row between dialogHead"><h2 id="aboutTitle">How it works</h2><button aria-label="Close help" data-close><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+  <h3>Find the evidence</h3>
+  <p id="aboutMode"></p>
+  <h3>Choose a depth</h3>
+  <p>In hybrid search, Adaptive chooses between 5, 8, 10 and 15 notes. The two fixed settings always request the same number. The word count covers all ranked notes, including their titles.</p>
+  <h3>Read the original source</h3>
+  <p>Select a citation to open its note, then follow the documentation link for context. Search can miss a necessary fact or return unrelated material.</p>
+  <h3>Inspect a saved AI answer</h3>
+  <p>All six examples show saved assistant responses that passed two AI reviews. The local Qwen3 4B responses to these questions fell short of the review criteria. Each response names its source model or assistant. Changing the search depth returns you to excerpts. Custom questions show only excerpts.</p>
+  <p>Saved examples went through length and citation checks and an AI review of the evidence. The demo withholds responses when support is missing. Accepted answers can still be wrong.</p>
+  <h3>Check the benchmark</h3>
+  <p>A ticket counts as complete when all required notes appear in the search results. The separate answer evaluation covers only the saved examples in that section.</p>
+</dialog>
+<script type="application/json" id="payload">__APP_DATA__</script>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('payload').textContent);
+const server = data.mode === 'server';
+const notes = new Map(data.notes.map(note => [note.id,note]));
+const names = {aws:'AWS',azure:'Microsoft Azure',gcp:'Google Cloud',nist:'NIST'};
+const provider = id => names[id.split('_')[0]] || 'Source';
+const hosts = new Set(['docs.aws.amazon.com','learn.microsoft.com','docs.cloud.google.com','cloud.google.com',
+  'www.nist.gov','csrc.nist.gov','nvlpubs.nist.gov']);
+const node = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(ns,'use');
+  use.setAttribute('href','#s-'+name);
+  svg.append(use);
+  return svg;
+}
+function sourceLink(url) {
+  let u;
+  try { u = new URL(url); } catch { return null; }
+  if (u.protocol !== 'https:' || !hosts.has(u.host) || u.username || u.password) return null;
+  const a = node('a','','Open documentation');
+  a.append(icon('out'));
+  a.href = u.href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+function count(n,unit) {
+  return n.toLocaleString('en-US')+' '+unit+(n===1?'':'s');
+}
+
+__KEYWORD_SOURCE__
+const localResult=createKeywordSearch(data.notes);
+
+function showNote(id,origin) {
+  const target = $('source-'+id);
+  document.querySelectorAll('#sources .return').forEach(el=>el.remove());
+  if(origin) {
+    const back=node('button','return','Back to citation');
+    back.onclick=()=>{ origin.focus({preventScroll:true}); origin.scrollIntoView({block:'center'}); };
+    target.querySelector('.detail').append(back);
+  }
+  target.open = true;
+  target.querySelector('summary').focus({preventScroll:true});
+  target.scrollIntoView({block:'center'});
+}
+function noteCard(n,i,fragments) {
+  const box=node('details',fragments.length?'cited':'');
+  box.id='source-'+n.id;
+  const head=node('summary'), title=node('span');
+  title.append(node('span','vendor',provider(n.id)),node('span','title',n.title));
+  head.append(node('span','rank',i+1),title,icon('down'));
+  const detail=node('div','detail'), text=node('p');
+  const parts=fragments.filter(t=>t && n.text.includes(t)).sort((a,b)=>n.text.indexOf(a)-n.text.indexOf(b));
+  let start=0;
+  for(const part of parts) {
+    const index=n.text.indexOf(part,start);
+    if(index<0) continue;
+    text.append(n.text.slice(start,index),node('mark','',part));
+    start=index+part.length;
+  }
+  text.append(n.text.slice(start));
+  detail.append(text);
+  const url=sourceLink(n.url);
+  if(url) detail.append(url);
+  box.append(head,detail);
+  return box;
+}
+function render(r,mode,keyword,example) {
+  if (!Array.isArray(r.ranked) || !r.ranked.length || r.ranked.some(id=>!notes.has(id)) ||
+      new Set(r.ranked).size!==r.ranked.length || !Array.isArray(r.extracts) ||
+      r.extracts.some(x=>!r.ranked.includes(x.id)||typeof x.text!=='string') ||
+      !Number.isFinite(r.words)) throw new Error('Search returned incomplete source data.');
+  $('runInfo').classList.toggle('lexical',keyword);
+  $('passages').replaceChildren();
+  if(!r.extracts.length) $('passages').append(node('p','quote','No excerpt was selected. Review the ranked notes below.'));
+  for(const x of r.extracts) {
+    const block=node('div','quote');
+    const cite=node('button','citation');
+    const rank=r.ranked.indexOf(x.id)+1;
+    const n=notes.get(x.id);
+    cite.setAttribute('aria-label','Read source '+rank+' · '+n.title);
+    cite.setAttribute('aria-controls','source-'+x.id);
+    cite.append(node('span','rank',rank),node('span','',n.title),icon('arrow'));
+    cite.onclick=()=>showNote(x.id,cite);
+    block.append(node('p','',x.text),cite);
+    $('passages').append(block);
+  }
+  const saved=example?.answer;
+  const hasAnswer=!!saved && Array.isArray(saved.ranked) && saved.ranked.length===5 &&
+    new Set(saved.ranked).size===5 && saved.ranked.every(id=>notes.has(id));
+  $('answerToggle').hidden=!hasAnswer;
+  $('answerHeading').classList.toggle('withTabs',hasAnswer);
+  $('savedAnswer').replaceChildren();
+
+  function switchAnswer(ai) {
+    if(ai && !hasAnswer) return;
+    $('showExcerpts').setAttribute('aria-pressed',String(!ai));
+    $('showAnswer').setAttribute('aria-pressed',String(ai));
+    $('excerptHelp').hidden=ai;
+    $('passages').hidden=ai;
+    $('savedAnswer').hidden=!ai;
+    $('passageTitle').textContent=hasAnswer?'Search results':'Source excerpts';
+    $('sourceTitle').textContent=ai?'Notes supplied to the model':'Ranked sources';
+    $('runMode').textContent=ai?'Saved model input':mode;
+    $('whyTitle').textContent=ai?'Why five notes?':
+      choice==='adaptive'?'Why this many notes?':'Fixed search depth';
+    $('reason').textContent=ai?
+      'This example used the first five hybrid search results. Return to Excerpts to see the current depth setting.':
+      r.reason;
+    const ranked=ai?saved.ranked:r.ranked;
+    const words=ai?ranked.reduce((n,id)=>{
+      const note=notes.get(id);
+      return n+(note.title+' '+note.text).trim().split(/\s+/).length;
+    },0):r.words;
+    $('words').textContent=count(words,'word');
+    $('depthInfo').textContent=$('total').textContent=count(ranked.length,'note');
+    $('sources').replaceChildren(...ranked.map((id,i)=>
+      noteCard(notes.get(id),i,ai?[]:r.extracts.filter(x=>x.id===id).map(x=>x.text))));
+    if(ai) renderSaved(saved);
+  }
+
+  $('showAnswer').onclick=()=>switchAnswer(true);
+  $('showExcerpts').onclick=()=>switchAnswer(false);
+  switchAnswer(false);
+  $('result').hidden=false;
+}
+function renderSaved(answer) {
+  const pane=$('savedAnswer'), badge=node('div','fromModel');
+  const model=answer.model || 'Qwen3 4B';
+  pane.replaceChildren(badge);
+  if(answer.visible!==true || typeof answer.text!=='string' || !answer.text.trim()) {
+    badge.classList.add('blocked');
+    badge.append(icon('info'),model+' · Response withheld');
+    pane.append(node('p','',answer.reason || 'The saved response did not pass the review checks.'),
+      node('p','warning','Review the five notes or switch to Excerpts for passages from the ranked results.'));
+    return;
+  }
+  badge.append(icon('chat'),model+' · Saved response');
+  const body=node('p','');
+  const pieces=answer.text.split(/(\[\d+\])/g);
+  for(const piece of pieces) {
+    const match=piece.match(/^\[(\d+)\]$/);
+    const index=match?Number(match[1])-1:-1;
+    if(index<0 || index>=answer.ranked.length) { body.append(piece); continue; }
+    const id=answer.ranked[index], cite=node('button','answerCite',piece);
+    $('source-'+id).classList.add('cited');
+    cite.setAttribute('aria-label','Read source '+(index+1)+' · '+notes.get(id).title);
+    cite.setAttribute('aria-controls','source-'+id);
+    cite.title=notes.get(id).title;
+    cite.onclick=()=>showNote(id,cite);
+    body.append(cite);
+  }
+  pane.append(body,node('p','warning','Select a number to inspect the cited note. Two AI reviewers checked the evidence. The answer may still contain mistakes. Verify the advice against the original documentation.'));
+}
+
+let choice='adaptive', current=null, version=0, activeQuestion='';
+function sizeQuestion() {
+  $('question').style.height='auto';
+  $('question').style.height=$('question').scrollHeight+'px';
+}
+function feedback(message='', error=false) {
+  $('feedback').hidden=!message;
+  $('feedback').textContent=message;
+  $('feedback').classList.toggle('error',error);
+}
+function reset() {
+  ++version;
+  if(current) current.abort();
+  current=null;
+  const el=$('question');
+  feedback();
+  activeQuestion='';
+  $('sampleCards').hidden=!!el.value.trim()||!data.examples.length;
+  $('result').hidden=true;
+  $('submit').disabled=!el.value.trim();
+  $('clear').disabled=!el.value.length;
+  sizeQuestion();
+}
+async function search(useSaved=false) {
+  reset();
+  const question=$('question').value.trim();
+  if(!question) return;
+  const run=version;
+  activeQuestion=question;
+  const example=data.examples.find(s=>s.question.trim()===question);
+  try {
+    if((!server||useSaved) && example?.results?.[choice]) {
+      render(example.results[choice],'Saved hybrid search',false,example);
+    } else if(server) {
+      current=new AbortController();
+      feedback('Searching the notes…');
+      $('submit').disabled=true;
+      const res=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question,depth:choice}),signal:current.signal});
+      const r=await res.json();
+      if(version!==run) return;
+      if(!res.ok || r.error) throw new Error(r.error||'The local search service returned an error.');
+      feedback();
+      render(r,'Live hybrid search',false,example);
+    } else {
+      const r=localResult(question,choice);
+      if(r) render(r,'In-browser keyword search',true);
+      else {
+        feedback('No specific topic matched. Try a service or control such as “S3 bucket encryption”, or choose an example below.');
+        $('sampleCards').hidden=!data.examples.length;
+      }
+    }
+  } catch(e) {
+    if(version===run) feedback(e instanceof TypeError||e instanceof SyntaxError ?
+      'Could not reach the local search service. Check that it is running and try again.' : e.message,true);
+  } finally {
+    if(version===run) { current=null; $('submit').disabled=false; }
+  }
+}
+function loadExample(sample) {
+  if($('exampleDialog').open) $('exampleDialog').close();
+  $('question').value=sample.question;
+  search(true);
+}
+function sampleButton(sample,i) {
+  const button=node('button','sample');
+  const label=node('span','tag row between','Example '+(i+1));
+  label.append(icon('arrow'));
+  button.append(label,node('span','',sample.question));
+  button.onclick=()=>loadExample(sample);
+  return button;
+}
+function tab(bench) {
+  $('benchmark').hidden=!bench;
+  $('searchView').hidden=bench;
+  $('searchTab').setAttribute('aria-pressed',String(!bench));
+  $('benchmarkTab').setAttribute('aria-pressed',String(bench));
+  if(!bench) sizeQuestion();
+}
+
+function compareGroup(m,index) {
+  const local=$('browserMode').getAttribute('aria-pressed')==='true';
+  m=local?data.browser[index]:m;
+  $('chartCaption').textContent=(local?
+    'Custom questions in the standalone app run this keyword search. Adaptive depth here uses relative keyword scores.' :
+    'The local server combines semantic and keyword search. Adaptive depth here uses a learned rule.')+
+    ' A ticket counts as complete when the result contains every required note. Mean words measures the amount of text retrieved.';
+  Array.from($('groupPicker').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  $('ticketCount').textContent=m.n;
+  $('corpusSize').textContent=data.notes.length;
+  $('groupDescription').textContent=index ?
+    'These '+m.n+' new tickets were written after training and use a separate set of required notes.' :
+    'The original set combines '+m.n+' tickets from V2 and V2.2.';
+  $('budgetNote').hidden=!m.rows.some(row=>row.label==='11 notes');
+  const headings=node('div','matrix');
+  for(const label of ['Setting','Complete tickets','Mean words']) headings.append(node('span','',label));
+  $('comparison').replaceChildren(headings);
+  const maxWords=Math.max(...m.rows.map(row=>row.words),1);
+  function metric(text,detail,percent,cls) {
+    const cell=node('div',cls);
+    const label=node('div','row between percent');
+    label.append(node('span','',text),node('small','',detail));
+    const bar=node('div','track');
+    const fill=node('i');
+    fill.style.width=percent+'%';
+    bar.append(fill);
+    cell.append(label,bar);
+    return cell;
+  }
+  for(const {label,complete,words} of m.rows) {
+    const row=node('div','matrix'), cls=label==='Adaptive'?'featured':'';
+    const percent=100*complete/m.n;
+    row.append(node('strong',cls,label),metric(complete+'/'+m.n,percent.toFixed(1)+'%',percent,cls),
+      metric(Math.round(words).toLocaleString('en-US'),'words',100*words/maxWords,cls));
+    $('comparison').append(row);
+  }
+}
+function showCase(ticket) {
+  $('caseQuestion').textContent=ticket.question;
+  $('caseReference').textContent=ticket.reference;
+  $('caseNotes').replaceChildren(...ticket.notes.map(text=>node('p','',text)));
+  $('caseAnswers').replaceChildren();
+  for(const answer of ticket.answers) {
+    const card=node('article'), title=node('div','row between');
+    title.append(node('h3','',answer.name),node('strong',answer.passed?'pass':'',answer.passed?'Passed':'Did not pass'));
+    card.append(title,node('p','',answer.text));
+    answer.reviews.forEach((text,i)=>{
+      const review=node('p','review');
+      review.append(node('b','','AI judge '+(i+1)),text);
+      card.append(review);
+    });
+    $('caseAnswers').append(card);
+  }
+}
+function scoreCard(model,total) {
+  const card=node('article','score'), banner=node('div','scoreBanner');
+  const meter=node('div','meter'), label=node('div','');
+  label.append(node('strong','',model.passes+'/'+total),node('span','',' passed'));
+  const bar=node('div','bar');
+  bar.setAttribute('aria-hidden','true');
+  for(let i=0;i<total;i++) bar.append(node('i',i<model.passes?'filled':''));
+  meter.append(label,bar);
+  banner.append(node('h3','',model.name),meter);
+  const metrics=node('dl','');
+  for(const [name,n] of [['Supported',model.supported],['Passed with citations',model.cited],['Format check passed',model.formatted]]) {
+    const row=node('div','');
+    row.append(node('dt','',name),node('dd','',n+'/'+total));
+    metrics.append(row);
+  }
+  card.append(banner,metrics);
+  return card;
+}
+
+// Keep every character of the model output in plain text. Only a numbered
+// reference with a matching supplied note becomes a button.
+function ticketAnswer(answer,notes) {
+  const card=node('article',''), header=node('div','row between');
+  const status=node('strong',answer.passed?'badge pass':'badge',answer.passed?'Passed':'Did not pass');
+  header.append(node('h3','',answer.name),status);
+  const body=node('p','generated');
+  if(!answer.text) body.append(node('em','muted','Empty response'));
+  for(const piece of answer.text.split(/(\[\d+\])/g)) {
+    const match=piece.match(/^\[([1-9]\d*)\]$/);
+    const i=match?Number(match[1])-1:-1;
+    if(i<0 || i>=notes.length) { body.append(piece); continue; }
+    const btn=node('button','answerCite',piece);
+    btn.setAttribute('aria-label','Inspect note '+(i+1));
+    btn.setAttribute('aria-controls','experimentNote-'+i);
+    btn.onclick=()=>{
+      const target=$('experimentNote-'+i);
+      $('ticketEvidence').open=true;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'center'});
+    };
+    body.append(btn);
+  }
+  card.append(header,body,node('p',answer.formatted?'format':'format flagged',
+    answer.formatted?'Format check passed':'Format check failed'));
+  answer.reviews.forEach((text,i)=>{
+    const review=node('p','review');
+    review.append(node('b','','AI reviewer '+(i+1)),text);
+    card.append(review);
+  });
+  if(answer.earlier) {
+    card.append(node('h4','prior','V2.3 review · '+(answer.earlier.passed?'Passed':'Did not pass')));
+    for(const reason of answer.earlier.reasons) card.append(node('p','review earlier',reason));
+  }
+  return card;
+}
+function showExperiment(group,index) {
+  Array.from($('experimentPicker').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  $('experimentTitle').textContent=group.title;
+  $('experimentDescription').textContent=group.description;
+  const total=group.cases.length;
+  $('experimentScores').classList.toggle('triple',group.models.length===3);
+  $('experimentScores').replaceChildren(...group.models.map(m=>scoreCard(m,total)));
+  const select=$('experimentSelect');
+  select.replaceChildren(...group.cases.map((ticket,i)=>{
+    const option=node('option','',(i+1)+' · '+ticket.question);
+    option.value=String(i);
+    return option;
+  }));
+  function showTicket(i) {
+    select.selectedIndex=i;
+    const t=group.cases[i];
+    $('ticketPosition').textContent=(i+1)+' of '+total;
+    $('previousCase').disabled=i===0;
+    $('nextCase').disabled=i===total-1;
+    $('experimentQuestion').textContent=t.question;
+    $('experimentReference').textContent=t.reference;
+    $('ticketEvidence').open=false;
+    $('experimentNotes').replaceChildren(...t.notes.map((text,j)=>{
+      const p=node('p','',text);
+      p.id='experimentNote-'+j;
+      p.tabIndex=-1;
+      return p;
+    }));
+    $('experimentAnswers').classList.toggle('triple',t.answers.length===3);
+    $('experimentAnswers').replaceChildren(...t.answers.map(a=>ticketAnswer(a,t.notes)));
+  }
+  const change=$('stability'), audit=group.stability;
+  change.hidden=!audit;
+  change.replaceChildren();
+  if(audit) {
+    change.append(node('b','','Same answers, different grades. '),
+      'The original 4B answers passed on '+audit.first+'/'+total+' tickets in V2.3 and '+audit.second+'/'+total+' in this review. Both reviewer pairs saw the same notes and rubric. Inspect the changed decisions below.',
+      node('br',''));
+    for(const i of audit.changed) {
+      const b=node('button','','Ticket '+(i+1));
+      b.onclick=()=>{
+        showTicket(i);
+        select.focus({preventScroll:true});
+        select.scrollIntoView({block:'start'});
+      };
+      change.append(b);
+    }
+  }
+  $('previousCase').onclick=()=>showTicket(select.selectedIndex-1);
+  $('nextCase').onclick=()=>showTicket(select.selectedIndex+1);
+  select.onchange=()=>showTicket(select.selectedIndex);
+  showTicket(0);
+}
+function benchmark() {
+  const experiments=data.experiment?.groups;
+  if(experiments?.length) {
+    $('experiment').hidden=false;
+    $('inspector').hidden=false;
+    experiments.forEach((group,i)=>{
+      const button=node('button','',i?'Compare models':'Compare prompts');
+      button.onclick=()=>showExperiment(group,i);
+      $('experimentPicker').append(button);
+    });
+    showExperiment(experiments[0],0);
+  } else {
+    $('archive').open=true;
+    $('benchTitle').textContent='Search and model evaluation';
+    $('benchmarkIntro').textContent='Explore retrieval quality and the V2.3 model comparison.';
+  }
+  const m=data.metrics;
+  const groups=data.groups || [{n:m.n,rows:[
+    {label:'Adaptive',complete:m.adaptive_complete,words:m.adaptive_words},
+    {label:'5 notes',complete:m.fixed5_complete,words:m.words5},
+    {label:'10 notes',complete:m.fixed10_complete,words:m.words10}
+  ]}];
+  groups.forEach((group,i)=>{
+    const button=node('button','',group.n+(i?' new tickets':' original tickets'));
+    button.onclick=()=>compareGroup(group,i);
+    $('groupPicker').append(button);
+  });
+  $('groupPicker').hidden=groups.length<2;
+  function changeMode(local) {
+    $('hybridMode').setAttribute('aria-pressed',String(!local));
+    $('browserMode').setAttribute('aria-pressed',String(local));
+    const index=Array.from($('groupPicker').children).findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    compareGroup(groups[index],index);
+  }
+  $('hybridMode').onclick=()=>changeMode(false);
+  $('browserMode').onclick=()=>changeMode(true);
+  compareGroup(groups[0],0);
+  if(!data.pilot?.cases.length) return;
+  const {models,cases}=data.pilot;
+  $('pilot').hidden=false;
+  for(const model of models) {
+    const row=node('tr'), name=node('th','',model.name);
+    name.scope='row';
+    row.append(name);
+    for(const count of [model.passes,model.supported,model.cited]) row.append(node('td','',count+'/'+cases.length));
+    $('modelRows').append(row);
+  }
+  cases.forEach((ticket,i)=>{
+    const option=node('option','',(i+1)+' · '+ticket.question);
+    option.value=String(i);
+    $('pilotSelect').append(option);
+  });
+  $('pilotSelect').onchange=()=>showCase(cases[$('pilotSelect').selectedIndex]);
+  showCase(cases[0]);
+}
+$('queryForm').onsubmit=e=>{e.preventDefault();search();};
+$('question').oninput=reset;
+$('question').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing) { e.preventDefault();search(); }
+};
+$('clear').onclick=()=>{ $('question').value='';reset();$('question').focus(); };
+for(const b of document.querySelectorAll('[data-depth]')) {
+  b.onclick=()=>{
+    if(choice===b.dataset.depth) return;
+    choice=b.dataset.depth;
+    for(const el of document.querySelectorAll('[data-depth]')) el.setAttribute('aria-pressed',String(el===b));
+    if(activeQuestion) search();
+  };
+}
+$('exampleList').append(...data.examples.map(sampleButton));
+$('suggestions').append(...data.examples.slice(0,3).map(sampleButton));
+$('examples').hidden=!data.examples.length;
+$('examples').onclick=()=>{ $('exampleDialog').showModal();$('exampleDialog').scrollTop=0; };
+$('how').onclick=()=>$('infoDialog').showModal();
+for(const b of document.querySelectorAll('[data-close]')) b.onclick=()=>b.closest('dialog').close();
+$('searchTab').onclick=()=>tab(false);
+$('back').onclick=()=>{tab(false);$('searchTab').focus();};
+$('benchmarkTab').onclick=()=>tab(true);
+$('mode').textContent=server?'Local server':'Offline';
+$('noteCount').textContent=data.notes.length;
+$('aboutMode').textContent=server ?
+  'The local search service combines keyword matching and semantic similarity. Choosing an example loads saved hybrid results. Search runs the question again on the server.' :
+  'Example questions use saved hybrid results that combine keyword and semantic matching. Other questions use a keyword search in your browser. Adaptive mode for those questions uses a separate keyword rule. The file sends no queries to a server.';
+benchmark();
+if(data.examples.length) loadExample(data.examples[0]);
+else reset();
+window.addEventListener('resize',()=>{ if(!$('searchView').hidden) sizeQuestion(); });
+</script>
+</body>
+</html>

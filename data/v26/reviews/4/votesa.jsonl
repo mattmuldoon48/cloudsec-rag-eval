@@ -1,0 +1,36 @@
+{"tag": "3f5e20b8dc39", "grade": "correct", "supported": true, "reason": "S3 Versioning preserves overwritten invoices and CloudTrail S3 data events capture PutObject calls."}
+{"tag": "6014fbd0e6d8", "grade": "correct", "supported": true, "reason": "The rule correctly limits Cold tiering to current reports unchanged for six months and sets 30 days of blob soft delete."}
+{"tag": "8b2971895c0c", "grade": "partial", "supported": true, "reason": "It explains the size threshold and daily prefix inventory but leaves expiration of existing thumbnails unresolved."}
+{"tag": "92c40bf45f67", "grade": "correct", "supported": true, "reason": "It covers continuous backup recovery into the existing account, a Key Vault customer key and a private DNS zone group."}
+{"tag": "9685fa29f6fc", "grade": "correct", "supported": true, "reason": "It grants the role directly to the federated principal and explains why the inherited deny prevails."}
+{"tag": "a241eedc87c8", "grade": "correct", "supported": true, "reason": "It covers Autokey provisioning of keys, key rings, accounts and grants, plus separate KMS administration and key-use roles."}
+{"tag": "3803622a71c4", "grade": "correct", "supported": true, "reason": "Both inspections fail because the Region only blocks new shares and the snapshot permits public restores."}
+{"tag": "ee509b0eb391", "grade": "partial", "supported": true, "reason": "It correctly spreads instances across zones but does not identify Azure Resource Health for the individual VM."}
+{"tag": "f21fb9176b04", "grade": "correct", "supported": true, "reason": "It assigns rollout to the subscriber, gates version changes on validation and identifies Private Logs Viewer."}
+{"tag": "c4cc6ead0c00", "grade": "correct", "supported": true, "reason": "It covers Stable, a temporary exclusion with repair exceptions, Pub/Sub delivery and continued upgrades outside channels."}
+{"tag": "c313ac9e1dc0", "grade": "correct", "supported": true, "reason": "It restores RBAC assignments and Event Grid subscriptions and places the change outside the 90-day default log window."}
+{"tag": "454b3a2f77b4", "grade": "correct", "supported": true, "reason": "It correctly requires UP status and CloudWatch logging on each tunnel and explains both current failures."}
+{"tag": "3ca41c1ca4f2", "grade": "correct", "supported": true, "reason": "It enables network isolation on the model and disables root and direct internet access on the notebook."}
+{"tag": "16e8e18ba937", "grade": "correct", "supported": true, "reason": "It explains uniform bucket-level access, migration of ACL-only partners to IAM and the signed URL exception."}
+{"tag": "67cd789fe5e3", "grade": "correct", "supported": true, "reason": "It pairs dual-region turbo replication with a locked retention policy that administrators can only lengthen."}
+{"tag": "fad7ab6eacbc", "grade": "correct", "supported": true, "reason": "It distinguishes outbound VNet integration from a private inbound endpoint and covers its address and IPv6 restrictions."}
+{"tag": "84df3e949cd6", "grade": "correct", "supported": true, "reason": "It combines random validated AWS Backup restores with nondisruptive Elastic Disaster Recovery failback drills."}
+{"tag": "f78fc4b62be2", "grade": "correct", "supported": true, "reason": "It distinguishes synchronous HA commits from asynchronous read replica updates and directs corrections to the primary."}
+{"tag": "7da7acc96db2", "grade": "correct", "supported": true, "reason": "It specifies the default seven-day minimum, private manual snapshots and audit export to CloudWatch Logs."}
+{"tag": "4742932e31d1", "grade": "correct", "supported": true, "reason": "It combines Arc and Update Manager with weekly Sunday patching and scheduled action group suppression while alerts still fire."}
+{"tag": "b76c7842f20f", "grade": "correct", "supported": true, "reason": "It explains why a standard snapshot survives teardown and a final primary backup supports restoring into an existing instance."}
+{"tag": "27de96fe9b9d", "grade": "correct", "supported": true, "reason": "It covers variable arrival times, daily overwrites, the 8–24 hour data delay and 24-hour budget checks."}
+{"tag": "4701f2ab7b0a", "grade": "correct", "supported": true, "reason": "It removes the field with KQL before ingestion, exports new rows to Event Hubs and searches retained records via a _SRCH table."}
+{"tag": "ea186d1f71f1", "grade": "correct", "supported": true, "reason": "It combines an activity log alert with the shared webhook action group and diagnostic export before the 90-day deadline."}
+{"tag": "a0a7b6786d7c", "grade": "correct", "supported": true, "reason": "It explains the 128 KiB threshold, 24-hour lifecycle delay and unchanged recovery deadline for prior deletions."}
+{"tag": "bae030d21192", "grade": "correct", "supported": true, "reason": "It identifies both allowed scan schedules, tag immutability and the requirement for a repository lifecycle policy."}
+{"tag": "120e06577e2c", "grade": "correct", "supported": true, "reason": "It confirms the 48-hour window fits the 72-hour cap and requires upgrades on the cluster and all members."}
+{"tag": "1de44881c029", "grade": "correct", "supported": true, "reason": "It explains why usage continues, distinguishes both optional threshold fields and selects the detailed BigQuery export."}
+{"tag": "804147b9d9e6", "grade": "correct", "supported": true, "reason": "It uses IP flow verify for the deciding rule and checks the Next hop type, address and route table against the appliance route."}
+{"tag": "1427b3ec2e7b", "grade": "correct", "supported": true, "reason": "It identifies the regional 90-day CloudTrail history and read-only Config aggregation with Config enabled at each source."}
+{"tag": "635efc6973f8", "grade": "correct", "supported": true, "reason": "It explains RDS backup retention, one-second DynamoDB recovery and why the single standby cannot serve reports."}
+{"tag": "66414ef88c04", "grade": "correct", "supported": true, "reason": "It covers the quarterly project email warning at 80% forecast without disruption and a folder policy conditional on production tags."}
+{"tag": "5d4af2246bff", "grade": "correct", "supported": true, "reason": "It distinguishes Secrets User from Contributor and explains the backup requires restoration in the original subscription and geography."}
+{"tag": "c3f432a33358", "grade": "correct", "supported": true, "reason": "It uses subscription backoff, a dead-letter topic and a publishing topic schema for the three requested controls."}
+{"tag": "ed92a3cf8ab6", "grade": "correct", "supported": true, "reason": "It explains the lock’s control plane scope and recommends enabling both blob and container soft delete in advance."}
+{"tag": "db9793e2ccd9", "grade": "correct", "supported": true, "reason": "It explains both failures and how redirecting the path resolves them when all other behaviors enforce HTTPS."}

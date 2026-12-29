@@ -1,0 +1,36 @@
+{"tag": "a51ca602983e", "grade": "correct", "supported": true, "reason": "It assigns regional row filters, identifier masking and a source-authorized subset view to the appropriate groups."}
+{"tag": "a850b68f1f79", "grade": "correct", "supported": true, "reason": "It distinguishes control and data planes, specifies a legal hold until release and gives both portal and container reader roles."}
+{"tag": "e34585979217", "grade": "correct", "supported": true, "reason": "It combines Pub/Sub object notifications, generation checks on writes and Requester Pays with each group’s billing project."}
+{"tag": "974b7883edc3", "grade": "correct", "supported": true, "reason": "It distinguishes Secrets User from Contributor and requires restoring the encrypted backup within the original subscription and geography."}
+{"tag": "bd360dd28986", "grade": "correct", "supported": true, "reason": "It describes OIDC federation of projected service account tokens and the Key Vault CSI certificate mount."}
+{"tag": "a775b1605dec", "grade": "correct", "supported": true, "reason": "It enables model isolation and disables both root privileges and direct internet access on the notebook."}
+{"tag": "31af18bfb6d2", "grade": "correct", "supported": true, "reason": "It uses Arc for shared compliance, schedules Sunday maintenance and suppresses action groups while alerts still fire."}
+{"tag": "58692a0001a3", "grade": "correct", "supported": true, "reason": "It explains why budgets leave VMs running, selects both Advisor filters and identifies the plain text tag exposure."}
+{"tag": "87eacaab6723", "grade": "correct", "supported": true, "reason": "It specifies the delivery age and KMS key parameters and rejects 180 days against the 365-day minimum."}
+{"tag": "adbce587c7ae", "grade": "correct", "supported": true, "reason": "It pairs priority failover routing with endpoint web tests in the Application Insights Availability view."}
+{"tag": "f6c39d83093e", "grade": "correct", "supported": true, "reason": "It assigns secret replacement and deployment to the subscriber and describes keyless federation through a pool and trusted provider."}
+{"tag": "4de0f93f323c", "grade": "correct", "supported": true, "reason": "It restricts DELETE with denyAction and explains that the expiresOn exemption remains on record after it lapses."}
+{"tag": "f2037c23aa02", "grade": "correct", "supported": true, "reason": "It specifies Resilience Hub fault injection, recovery from before the release and EBS restoration in another zone of the same Region."}
+{"tag": "c7ee234e69fa", "grade": "correct", "supported": true, "reason": "It pairs restart alerts with the shared webhook action group and exports events before 90 days for yearlong retention."}
+{"tag": "9012a55ad196", "grade": "correct", "supported": true, "reason": "It covers both selectable storage regions, local scheduling for remote snapshots and replacement of a fixed-region log bucket with redirected sinks."}
+{"tag": "7aab6e57ab59", "grade": "correct", "supported": true, "reason": "It grants Invoker on invoicing to the checkout runtime identity and requires a Google-signed OIDC ID token for HTTP calls."}
+{"tag": "5eb8625ae5d3", "grade": "correct", "supported": true, "reason": "It identifies the drift role parameter, required permission and SNS event routing with optional topic ARN restrictions."}
+{"tag": "ba2ef3e99457", "grade": "correct", "supported": true, "reason": "It explains the immediate traffic shift violation and the separate requirement for attached alarms with monitoring enabled."}
+{"tag": "a21c38f716cd", "grade": "correct", "supported": true, "reason": "It selects an editable-metadata object hold for the investigation and locks the second object’s individual retention date."}
+{"tag": "867063861243", "grade": "correct", "supported": true, "reason": "It assigns rollout to the subscriber, gates a numbered secret version on validation and names Private Logs Viewer for _Default."}
+{"tag": "d3c753e7d0c7", "grade": "correct", "supported": true, "reason": "It specifies a version-specific legal hold until removal and separate AWS CLI validation of signed CloudTrail digests."}
+{"tag": "554070318275", "grade": "correct", "supported": true, "reason": "It includes issuer and audience checks, caller-specific rate limits, HTTP 429 and managed identity access to the vault."}
+{"tag": "8cf289d8444d", "grade": "correct", "supported": true, "reason": "It explains why a standard snapshot suits recovery after deletion and how a final primary backup restores to an existing instance."}
+{"tag": "af2105fd4818", "grade": "correct", "supported": true, "reason": "It explains the recoverable versions behind the delete marker, additional kms:Decrypt permission and separate CLI validation."}
+{"tag": "e89803e1e051", "grade": "correct", "supported": true, "reason": "It requires SSL on DMS connections and a private replication instance spanning multiple Availability Zones."}
+{"tag": "42c63063fdb9", "grade": "correct", "supported": true, "reason": "It confirms GZRS excludes Archive and recommends online cold storage for infrequent immediate reads."}
+{"tag": "db3c8410132f", "grade": "correct", "supported": true, "reason": "It identifies both qualifying scan schedules, immutable tags and the minimum of one repository lifecycle policy."}
+{"tag": "0807f1a4026b", "grade": "correct", "supported": true, "reason": "It covers HTTPS enforcement, the TLS allowlist, node encryption and approved CloudWatch log group ARNs for audit events."}
+{"tag": "e145884276a2", "grade": "correct", "supported": true, "reason": "It covers office and egress IP ranges, local account removal with certificate rotation and pod restrictions through NetworkPolicy and its engine."}
+{"tag": "9325fd29dc30", "grade": "correct", "supported": true, "reason": "It specifies a non-intercepting folder sink, service name labels and how blocked probes can trigger false autohealing replacements."}
+{"tag": "d36e19d44a46", "grade": "correct", "supported": true, "reason": "It restricts payroll DNS to two VPCs and explains DNSSEC, parent DS publication and continued query name visibility."}
+{"tag": "d6cb9101323f", "grade": "correct", "supported": true, "reason": "It connects dual-region turbo replication to the 15-minute target and locks the minimum replacement age against reductions."}
+{"tag": "fecf583b4577", "grade": "correct", "supported": true, "reason": "It pairs random restore points and result validation with nondisruptive Elastic Disaster Recovery and failback drills."}
+{"tag": "de4441709c95", "grade": "correct", "supported": true, "reason": "It specifies seven-year retention, transparent encryption for all three data types without code changes and audit streaming to Event Hubs."}
+{"tag": "96b3e6b7081d", "grade": "correct", "supported": true, "reason": "It specifies explicit non-root Linux users, read-only container root filesystems and transit encryption for every EFS volume."}
+{"tag": "e207ff98cd23", "grade": "correct", "supported": true, "reason": "It recommends standard snapshots scheduled in the disk’s region and explains why PostgreSQL point-in-time recovery creates a separate instance."}

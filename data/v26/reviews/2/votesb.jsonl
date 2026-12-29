@@ -1,0 +1,36 @@
+{"tag": "a9a695552035", "grade": "correct", "supported": true, "reason": "It covers RDS retention, one-second DynamoDB recovery and the standby’s inability to serve reads."}
+{"tag": "b5132264d053", "grade": "partial", "supported": true, "reason": "It explains manual snapshot exclusion and incremental blocks but lacks AWS cost allocation tag activation."}
+{"tag": "19cfb94aec89", "grade": "correct", "supported": true, "reason": "It limits private DNS to both VPCs and explains DNSSEC, registrar DS publication and visible queries."}
+{"tag": "b3e44639142c", "grade": "correct", "supported": true, "reason": "It selects private-only Premium at creation and saves RDP recordings in Blob storage on session end or disconnect."}
+{"tag": "b5c709e0534f", "grade": "correct", "supported": true, "reason": "It covers scoped Repository Reader access, Premium Private Link and the risk of deleting digest-pinned manifests."}
+{"tag": "71ff86d4d786", "grade": "correct", "supported": true, "reason": "It explains the control-plane limitation, indefinite legal hold and both reviewer roles at the required scopes."}
+{"tag": "040f54dc0e42", "grade": "correct", "supported": true, "reason": "It removes the field with ingestion-time KQL, exports new records to Event Hubs and queries asynchronous _SRCH results."}
+{"tag": "c7ae9ea14c6a", "grade": "correct", "supported": true, "reason": "It covers terminating rule order, client use of the DNS proxy and forced tunneling with either default route source."}
+{"tag": "8a693c6bf0ec", "grade": "correct", "supported": true, "reason": "It distinguishes reversible unlocked immutability, the fixed Key Vault window and the continuing legal hold."}
+{"tag": "bdbe63d8fc62", "grade": "correct", "supported": true, "reason": "It requires all organization features and an SCP for member root limits and rules out member deletion of the trail."}
+{"tag": "3cea66eac6b2", "grade": "correct", "supported": true, "reason": "It places signoff on the trigger, links source to digest with validated provenance and checks signatures at deployment."}
+{"tag": "ff4798080f03", "grade": "correct", "supported": true, "reason": "It assigns backoff and dead-letter handling to the subscription and payload validation to the publishing topic."}
+{"tag": "1815918be41e", "grade": "partial", "supported": true, "reason": "It locates the noncurrent generation but omits the need for both tests in one lifecycle Delete rule."}
+{"tag": "293a62c72d6d", "grade": "correct", "supported": true, "reason": "It uses Resilience Hub fault injection, a pre-release Elastic Disaster Recovery point and a same-Region cross-zone EBS restore."}
+{"tag": "f75cb5d3e75d", "grade": "correct", "supported": true, "reason": "It identifies the missing attached alarm monitoring and separately explains why the immediate Lambda traffic shift fails."}
+{"tag": "ee23bef737e1", "grade": "correct", "supported": true, "reason": "It identifies subnet Private Google Access and regional Public NAT, which accepts replies and rejects unsolicited connections."}
+{"tag": "5a43c29360ef", "grade": "partial", "supported": true, "reason": "It covers target checks and database-first startup groups but omits Application Map for finding dependencies."}
+{"tag": "069888d91835", "grade": "correct", "supported": true, "reason": "It sets an organization trust boundary, identifies the aggregator as read-only and explains S3 Block Public Access."}
+{"tag": "4619aa4c2c23", "grade": "correct", "supported": true, "reason": "It adds Decrypt to the boundary, retains GenerateDataKey and explains joint permission requirements and explicit denies."}
+{"tag": "3a5261e02444", "grade": "correct", "supported": true, "reason": "It uses workload federation for keyless per-application IAM and enforced NetworkPolicies to isolate billing Pods."}
+{"tag": "bec33947c9c9", "grade": "partial", "supported": true, "reason": "It advises spreading instances across regional availability zones but omits Resource Health for the individual VM."}
+{"tag": "9e5f79a77fa1", "grade": "correct", "supported": true, "reason": "It identifies the launch Region’s 90-day CloudTrail history and read-only Config aggregation with source accounts enabled."}
+{"tag": "37dfe1ff4ca8", "grade": "correct", "supported": true, "reason": "It specifies a project’s quarterly 80% forecast email alert and a folder constraint conditional on production tags."}
+{"tag": "f026de505c4a", "grade": "correct", "supported": true, "reason": "It gives the ten-day usage requirement, eight-to-twelve-hour update interval and size-based DynamoDB recovery pricing."}
+{"tag": "c6f02e208888", "grade": "correct", "supported": true, "reason": "It gives the time travel default and range and explains retaining a read-only snapshot and restoring it for edits."}
+{"tag": "ddad4090912b", "grade": "correct", "supported": true, "reason": "It combines Ops Agent, a public multi-location HTTPS uptime check with alerting and a recorded maintenance snooze."}
+{"tag": "06d2635f4e61", "grade": "correct", "supported": true, "reason": "It explains why VMs keep running, identifies both Advisor cost filters and warns of plain text tag exposure."}
+{"tag": "3f25115f28f8", "grade": "correct", "supported": true, "reason": "It identifies RA-GZRS, customer-managed planned failover and continued VM replication during drills."}
+{"tag": "f6d490ea37bf", "grade": "correct", "supported": true, "reason": "It selects Traffic Manager Priority routing and the Application Insights Availability view for endpoint tests."}
+{"tag": "1e4edb81a9e8", "grade": "correct", "supported": true, "reason": "It preserves local routing with a non-intercepting sink, extracts the service label and links blocked probes to autohealing replacements."}
+{"tag": "6aea040bea2b", "grade": "correct", "supported": true, "reason": "It ties the cost spike to recorded compliance items after rule deletion and points to anomaly rankings by dollar impact."}
+{"tag": "70f74549c77c", "grade": "correct", "supported": true, "reason": "It explains delete markers, recovery of earlier versions, required KMS and S3 access and separate CLI digest validation."}
+{"tag": "821ebf4c8ca3", "grade": "correct", "supported": true, "reason": "It distinguishes dual-region choice, local scheduling with remote snapshots and redirection to a new regional log bucket."}
+{"tag": "8264a3423688", "grade": "correct", "supported": true, "reason": "It explains that host deletion removes the identity and leaves orphaned storage RBAC assignments to clean up."}
+{"tag": "b579444e633f", "grade": "correct", "supported": true, "reason": "It sizes surviving zones for full load, separates conservative autohealing from traffic checks and describes standby promotion and redirection."}
+{"tag": "df59dcc56dc0", "grade": "correct", "supported": true, "reason": "It maps the team subdirectory to approvedDirectories and PosixUser to approvedUids and approvedGids."}

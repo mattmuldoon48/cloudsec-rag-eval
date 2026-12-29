@@ -1,0 +1,12 @@
+{"tag":"105faeb90a86","grade":"partial","supported":false,"reason":"It blocks anonymous reads but omits read-only access to one blob and misreads [1] as requiring endpoints per object instead of per service."}
+{"tag":"4e9b6a7db208","grade":"correct","supported":true,"reason":"It combines the account-wide block in [4] with a scoped, expiring read link in [3] and the Shared Key exception in [2]."}
+{"tag":"273f3a051ad0","grade":"incorrect","supported":false,"reason":"It treats the read permission in [2] as proof of passwordless authentication and overlooks that [1] explicitly allows passwords as strings."}
+{"tag":"12e11555188a","grade":"correct","supported":true,"reason":"It states the authentication gap and accurately explains both the RBAC read role in [2] and the App Service reference in [4]."}
+{"tag":"e1e406b4032d","grade":"correct","supported":true,"reason":"It recommends a project lien and correctly identifies who must remove it before deletion under [1]."}
+{"tag":"8b154d4bbb48","grade":"partial","supported":false,"reason":"It explains an existing lien but omits placing one and turns [1]'s dependency check before lien removal into advice to avoid cross-project attachments."}
+{"tag":"758b02279df6","grade":"correct","supported":true,"reason":"It covers recurring tests and optional validation from [4] plus regular snapshots and same-Region recovery through EC2 from [1]."}
+{"tag":"1f6055171014","grade":"partial","supported":false,"reason":"It gives the correct zone boundary but [1] supports neither the claimed AWS Backup limitation nor the stated manual or policy requirement."}
+{"tag":"34768d08c582","grade":"partial","supported":false,"reason":"It identifies Block Public Access but the AWS Config checks in [2] and [3] cover ACL use and TLS, leaving its broader monitoring advice unsupported."}
+{"tag":"3584a88b3a96","grade":"correct","supported":true,"reason":"It explains how to block public grants on the bucket and how stricter settings prevail under [1]."}
+{"tag":"18061dd1b051","grade":"correct","supported":true,"reason":"It uses always-recorded Admin Activity from [3] and covers query testing, notification channels and repeat limits from [4]."}
+{"tag":"938274310d00","grade":"partial","supported":false,"reason":"The alert query follows [4] but [3] says Admin Activity is always recorded and discusses Private Logs Viewer for Data Access entries."}

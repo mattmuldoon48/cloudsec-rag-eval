@@ -1,0 +1,36 @@
+{"tag":"ec35774b2c4a","grade":"correct","supported":true,"reason":"It distinguishes the store flag from the trail failure for excluded KMS events and identifies the trail’s KmsKeyId."}
+{"tag":"c29e6a309279","grade":"incorrect","supported":false,"reason":"It wrongly uses the encryption check to assess trail coverage and misses the failure caused by excluding KMS events."}
+{"tag":"acde2d145fb2","grade":"incorrect","supported":false,"reason":"It explicitly denies that excluding KMS management events affects the trail’s regional coverage assessment."}
+{"tag":"3e831d745e10","grade":"incorrect","supported":false,"reason":"It reverses who provides the SAS and starts with Block when the requested observation phase requires Log."}
+{"tag":"ba126079409b","grade":"correct","supported":true,"reason":"It limits read access to today’s invoice download, keeps the key private and stages the lifetime policy through Log, review and supported blocking."}
+{"tag":"31119d651505","grade":"partial","supported":true,"reason":"It recommends a short SAS and reviewing logs before enforcement but omits the single-blob read scope, key privacy and explicit expiration policy with Block mode."}
+{"tag":"d3168ad7d15f","grade":"partial","supported":false,"reason":"It gives the slot swap and health check approach but omits probe details and suggests unsupported regional monitoring through probes and logs."}
+{"tag":"233b586f2bd3","grade":"partial","supported":false,"reason":"It identifies the staging slot and minute probes but invents a liveness prerequisite for swapping and omits regional alerts."}
+{"tag":"b3ba49e15a24","grade":"partial","supported":true,"reason":"It covers the slot hostname, swap and health-based removal and accurately notes the missing regional alert guidance."}
+{"tag":"f866b3ad08f2","grade":"partial","supported":false,"reason":"It gives the correct override flag but treats enabling an AWS Config check as ensuring workgroup encryption."}
+{"tag":"15064219b77f","grade":"correct","supported":true,"reason":"It verifies the override flag and encryption on every workgroup and explains that disabled encryption fails the check."}
+{"tag":"43715d181fbb","grade":"partial","supported":false,"reason":"It gets the override flag right but mistakes the encryption check for a Boolean setting and introduces unrelated Google Cloud requirements."}
+{"tag":"de4ede4e13ce","grade":"correct","supported":true,"reason":"It specifies private global peering, a shared private zone and automatic creation and removal of VM records through both links."}
+{"tag":"1734238aba96","grade":"correct","supported":true,"reason":"It combines private backbone peering with a single managed zone and autoregistration on both links for worker creation and deletion."}
+{"tag":"7dbaef2cf97c","grade":"partial","supported":false,"reason":"It identifies global peering and autoregistration but fails to specify a shared zone and introduces Cosmos DB endpoints without evidence they apply."}
+{"tag":"c25355793aec","grade":"partial","supported":true,"reason":"It explains the grants inventory and conditional bindings but lacks the individual troubleshooting procedure and possible propagation delay."}
+{"tag":"705d0360560d","grade":"partial","supported":false,"reason":"It identifies Policy Analyzer and conditional grants but introduces Azure conditions without evidence of applicability and omits troubleshooting and propagation."}
+{"tag":"a015adbab0b9","grade":"partial","supported":false,"reason":"It identifies the grants inventory but assumes a BigQuery view and a partner while omitting Policy Troubleshooter and propagation."}
+{"tag":"c44dd845b699","grade":"incorrect","supported":false,"reason":"It wrongly promises that an environment variable pointing to the latest version will refresh on reads despite startup-only resolution."}
+{"tag":"9dbfedaba3dd","grade":"partial","supported":false,"reason":"It identifies secret volumes and Pub/Sub but omits the subscriber’s role and claims exclusivity beyond the notes."}
+{"tag":"e848f73174f7","grade":"correct","supported":true,"reason":"It distinguishes startup environment variables from latest-version volume reads and assigns new-version deployment to a Pub/Sub subscriber."}
+{"tag":"440d7ce9fca5","grade":"partial","supported":true,"reason":"It covers attributes, ordering keys, regional publishing and exactly-once delivery but omits enabling subscription ordering, retaining state and using the latest acknowledgment ID."}
+{"tag":"3f83ec672021","grade":"correct","supported":true,"reason":"It covers attribute filtering, ordered regional publishing by shipment, subscription ordering, exactly-once delivery and acknowledgment state and ID handling."}
+{"tag":"c6e9af9e233d","grade":"incorrect","supported":false,"reason":"It incorrectly filters on an ordering key placed in the body and gives no exactly-once or subscription ordering instructions."}
+{"tag":"9f4d71b70f73","grade":"partial","supported":true,"reason":"It locates both access policies and specifies an SQS dead-letter queue but omits removing the queue’s public grant."}
+{"tag":"a674197fc962","grade":"incorrect","supported":false,"reason":"It directs dead-letter configuration to Lambda and Service Bus while missing both resource policies and the SQS fixes."}
+{"tag":"b46b325c52e3","grade":"correct","supported":true,"reason":"It checks the SNS policy separately, removes public access from the SQS policy and configures a dead-letter queue on the source queue."}
+{"tag":"fb2833fa4dd9","grade":"partial","supported":true,"reason":"It identifies the IPv6 coverage gap and disables IPv6 assignment but omits the requirement to disable IPv4 assignment too."}
+{"tag":"d5e6645489cb","grade":"correct","supported":true,"reason":"It explains the IPv4-only publicIp check and that either automatic address family causes the subnet finding."}
+{"tag":"cc07816a2a2d","grade":"partial","supported":true,"reason":"It correctly rejects IPv6 coverage and disables automatic IPv6 assignment but omits the subnet’s IPv4 requirement."}
+{"tag":"1b6a863df97f","grade":"correct","supported":true,"reason":"It specifies a VPC-connected private worker pool and directs the download step to reference the password in Secret Manager."}
+{"tag":"64d3cf5cda46","grade":"partial","supported":false,"reason":"It gives the private pool and secret reference but adds unrelated requirements including an unsupported eight-character Cognito minimum for this job."}
+{"tag":"43d45d28a868","grade":"correct","supported":true,"reason":"It addresses private connectivity with a Cloud Build private pool and keeps the password out of the build configuration through a Secret Manager reference."}
+{"tag":"184cae63420e","grade":"partial","supported":true,"reason":"It covers long-term retention, the hot _RST table and dismissal but omits Analytics retention for recent logs."}
+{"tag":"26f25b3e054a","grade":"incorrect","supported":false,"reason":"It wrongly says running the restore stops billing and suggests continuous export for historical records."}
+{"tag":"cfd294a8ec12","grade":"correct","supported":true,"reason":"It gives both retention tiers, the week-specific hot _RST table for full KQL and dismissal to stop billing."}

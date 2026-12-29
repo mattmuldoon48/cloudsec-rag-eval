@@ -1,0 +1,36 @@
+{"tag": "bffa22bdded9", "grade": "correct", "supported": true, "reason": "It covers governance removal, scheduled restore tests and both protections on one version in a versioned bucket."}
+{"tag": "fc9658cb0970", "grade": "partial", "supported": true, "reason": "It gives the target checks and startup groups but omits Application Map, which the notes do not name."}
+{"tag": "7d56fb581ce1", "grade": "correct", "supported": true, "reason": "It specifies EnforceHTTPS, approved TLS policies, node encryption and the audit destination ARN list."}
+{"tag": "16c5f6055181", "grade": "correct", "supported": true, "reason": "It assigns one diagnostic setting per workspace per database and selects a KQL log search alert."}
+{"tag": "1dba0bdab6d5", "grade": "correct", "supported": true, "reason": "It recommends a metadata-friendly hold for the first record and locked individual retention for the second."}
+{"tag": "29fbfcb29f2b", "grade": "correct", "supported": true, "reason": "It explains immutable replica locations at creation and the recovery window provided by a destruction delay."}
+{"tag": "175df9d21cf1", "grade": "correct", "supported": true, "reason": "It covers the management group initiative, audit before deny and case-sensitive tag values."}
+{"tag": "996531f323ac", "grade": "correct", "supported": true, "reason": "It explains Macie’s administrator scope and compares the two-day finding to GuardDuty’s one-day limit."}
+{"tag": "6f574355806c", "grade": "correct", "supported": true, "reason": "It replaces the embedded key with temporary role credentials and drafts the policy from CloudTrail using Access Analyzer."}
+{"tag": "4b6836776061", "grade": "correct", "supported": true, "reason": "It explains how the inherited folder grant persists independently of both project bindings."}
+{"tag": "b2ac820e790f", "grade": "correct", "supported": true, "reason": "It identifies both failures and explains why blocking only new shares leaves the regional safeguard insufficient."}
+{"tag": "ca90a04a2eb7", "grade": "correct", "supported": true, "reason": "It specifies Stable, continued upgrades, exclusion limits and Pub/Sub notifications."}
+{"tag": "c8426db1892f", "grade": "correct", "supported": true, "reason": "It specifies JSON, X-Ray and both SQS and SNS dead-letter target ARNs."}
+{"tag": "6a01a3a52d58", "grade": "correct", "supported": true, "reason": "It gives the seven-day floor, removes public snapshot sharing and directs audit exports to CloudWatch Logs."}
+{"tag": "d6f4a9fcc3e8", "grade": "correct", "supported": true, "reason": "It matches regional maintenance, bottleneck analysis and low-latency routing to the correct Azure features."}
+{"tag": "ec5e3d59a78f", "grade": "correct", "supported": true, "reason": "It confirms GZRS lacks Archive and identifies Cold for rare but immediate reads."}
+{"tag": "6944a3ed6e1b", "grade": "correct", "supported": true, "reason": "It uses scoped denyAction for DELETE and explains why the expired exemption remains as a record."}
+{"tag": "848494c40a0b", "grade": "correct", "supported": true, "reason": "It specifies Pub/Sub notifications, generation matching and Requester Pays with each group’s billing project."}
+{"tag": "4b2e32121e4d", "grade": "correct", "supported": true, "reason": "It identifies the private endpoint IP and distinguishes stateful replies from new inbound callback evaluation."}
+{"tag": "54b34cf5c86f", "grade": "correct", "supported": true, "reason": "It covers egress, dry run violation logs and bidirectional bridge access."}
+{"tag": "c94c790db28f", "grade": "correct", "supported": true, "reason": "It explains the history gap, identifies authorized organization trail creators and selects S3 data events for GetObject."}
+{"tag": "37e60e8a82e9", "grade": "correct", "supported": true, "reason": "It explains both inherited management group policy and the lack of automatic subscription tag inheritance."}
+{"tag": "15f893477a1d", "grade": "correct", "supported": true, "reason": "It assigns Private Google Access and regional Public NAT to the correct paths and rejects unsolicited inbound traffic."}
+{"tag": "34ca153db71d", "grade": "correct", "supported": true, "reason": "It specifies private-only Premium at deployment and Blob storage for recordings after session end or disconnection."}
+{"tag": "f722ec0fffc2", "grade": "correct", "supported": true, "reason": "It explains federated Identity Center access, the role boundary and the SCP covering member root."}
+{"tag": "40ac1fb05f12", "grade": "correct", "supported": true, "reason": "It covers uniform access, migration of ACL-only partners to IAM and the signed URL exception."}
+{"tag": "b39b7337743b", "grade": "correct", "supported": true, "reason": "It covers warm instances, startup probes and a service maximum that traffic spikes can briefly exceed."}
+{"tag": "02df75e65ffc", "grade": "correct", "supported": true, "reason": "It identifies both lost configurations and explains that 100 days exceeds the Activity Log’s default retention."}
+{"tag": "bc95c54dfe60", "grade": "correct", "supported": true, "reason": "It specifies an independent version-level legal hold and separate AWS CLI validation of delivered logs."}
+{"tag": "5361f2718a63", "grade": "correct", "supported": true, "reason": "It explains manual snapshot exclusion, changed-block storage and activation of the project cost allocation tag."}
+{"tag": "8f82cb3325fb", "grade": "correct", "supported": true, "reason": "It explains the visible but overridden public grant, locked retention and the ban on early permanent erasure."}
+{"tag": "27fc8d6983ad", "grade": "correct", "supported": true, "reason": "It specifies a team subdirectory and PosixUser along with all three approval lists."}
+{"tag": "6fc490e4eb07", "grade": "correct", "supported": true, "reason": "It distinguishes outbound integration from inbound Private Link and covers the required IP and IPv6-only restriction."}
+{"tag": "1f835b8689c3", "grade": "correct", "supported": true, "reason": "It places approval on the trigger, validates source and image provenance and enforces signatures at deployment."}
+{"tag": "7f134cf42983", "grade": "partial", "supported": true, "reason": "It explains separate public access controls but omits the shared user-assigned identity and storage-account role scope."}
+{"tag": "868f602473e9", "grade": "correct", "supported": true, "reason": "It explains the fixed region, new bucket, future-only sink routing and separate copy of retained logs."}

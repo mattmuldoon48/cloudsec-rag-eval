@@ -34,3 +34,38 @@ jobs:
             tests/fixtures/eval_runs/baseline.json \
             tests/fixtures/eval_runs/candidate_top5.json \
             --max-latency-increase-ms 2500
+
+  retrieval-v23:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned CPU dependencies
+        run: python -m pip install -c constraints-v21.txt -e .
+      - name: Replay the frozen retrieval benchmark
+        run: python scripts/benchmark_v23.py --out reports/runs/ci23
+      - name: Check both groups for lost tickets, mean recall and context size
+        run: |
+          python scripts/gate_v23.py data/v23/baseline.json reports/runs/ci23/adaptive.json --max-mean-words 510
+          python scripts/gate_v23.py data/v23/transfer-baseline.json reports/runs/ci23/transfer-adaptive.json --max-mean-words 420
+      - name: Verify generation records and blinded reviews
+        run: python scripts/evaluate_v23.py --out reports/runs/ci23/generation.json
+      - name: Verify V2.4 answer evaluations
+        run: python scripts/evaluate_v24.py --out reports/runs/ci24
+      - name: Replay the browser search and verify the static demo
+        run: |
+          python scripts/benchmark_browser_v24.py --out reports/runs/ci24/browser --check
+          python scripts/app_v24.py --export reports/runs/ci24/app.html
+          python scripts/bundle_v24.py --input reports/runs/ci24/app.html --out reports/runs/ci24/site
+      - name: Replay V2.5 reviews and validate the static AWS plan offline
+        run: |
+          python scripts/evaluate_v25.py --out reports/runs/ci25
+          python scripts/app_v25.py --export reports/runs/ci25/app.html
+          python scripts/bundle_v25.py --input reports/runs/ci25/app.html --out reports/runs/ci25/site
+          python scripts/plan_aws_v25.py --site reports/runs/ci25/site
+      - name: Verify V2.6 paired answers and build the offline portfolio demo
+        run: |
+          python scripts/evaluate_v26.py --out reports/runs/ci26
+          python scripts/release_v26.py --site reports/runs/ci26/site

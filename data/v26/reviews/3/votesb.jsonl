@@ -1,0 +1,36 @@
+{"tag":"a427d7e33590","grade":"correct","supported":true,"reason":"It identifies both the forbidden immediate traffic shift and the missing alarm monitoring despite rollback being enabled."}
+{"tag":"28c47ac4d3ac","grade":"correct","supported":true,"reason":"It distinguishes dual-region selection, snapshot storage outside the schedule’s region and the need to redirect sinks to a new log bucket."}
+{"tag":"b0f5b919c387","grade":"correct","supported":true,"reason":"It names both required check parameters and explains why 180 days fails the 365-day retention minimum."}
+{"tag":"ff1a36e0615d","grade":"correct","supported":true,"reason":"It pairs dual-region turbo replication with a locked retention policy that administrators can only extend."}
+{"tag":"dff4523deaeb","grade":"correct","supported":true,"reason":"It explains why GZRS excludes Archive and recommends Cold for immediate access to rarely used records."}
+{"tag":"3992621c66fe","grade":"correct","supported":true,"reason":"It selects a restart activity log alert with the shared webhook action group and exports management events before 90 days for yearlong retention."}
+{"tag":"c09926d86c25","grade":"correct","supported":true,"reason":"It explains delete marker recovery, the additional kms:Decrypt permission and separate CLI validation against signed digests."}
+{"tag":"4e45fad0fb22","grade":"correct","supported":true,"reason":"It enables model network isolation and disables both root privileges and direct internet connectivity on the notebook."}
+{"tag":"7468ea751e29","grade":"correct","supported":true,"reason":"It specifies cloudformationRoleArn for drift detection and an SNS topic with optional topic restrictions for stack notifications."}
+{"tag":"b884d36137b6","grade":"correct","supported":true,"reason":"It specifies a version-specific legal hold until removal and separate CLI validation because digest delivery alone does not verify logs."}
+{"tag":"46f204f1acab","grade":"correct","supported":true,"reason":"It identifies the Resilience Hub integration, pre-release recovery point and different zone within the EBS snapshot’s region."}
+{"tag":"7305fbbf776d","grade":"correct","supported":true,"reason":"It covers office and egress IP ranges, local account retirement with certificate rotation and pod restrictions using a policy engine and NetworkPolicy resources."}
+{"tag":"037c2d210868","grade":"correct","supported":true,"reason":"It assigns version creation and rollout to the subscriber and explains keyless access through a federation pool and trusted provider."}
+{"tag":"6fd13e1a670f","grade":"correct","supported":true,"reason":"It names both qualifying scan schedules, immutable release tags and the minimum of one lifecycle policy."}
+{"tag":"ddcb6f7a8e99","grade":"correct","supported":true,"reason":"It explains why Secrets User is needed and why the encrypted backup requires a vault in the original subscription and geography."}
+{"tag":"5d22e773ee82","grade":"correct","supported":true,"reason":"It covers HTTPS with a listed TLS policy, node encryption and approved CloudWatch audit destinations using the correct ARN parameter."}
+{"tag":"46d5599693fd","grade":"correct","supported":true,"reason":"It explains non-intercepting folder routing, service name labels and how failed probes can trigger unnecessary VM recreation."}
+{"tag":"f99d799127a9","grade":"correct","supported":true,"reason":"It uses denyAction for targeted deletion prevention and explains that an expired exemption remains on record."}
+{"tag":"22c2b608235d","grade":"correct","supported":true,"reason":"It distinguishes management locks from legal holds and assigns both portal Reader and container-scoped Blob Data Reader permissions."}
+{"tag":"1cce4c8d5584","grade":"correct","supported":true,"reason":"It correctly assigns a metadata-compatible hold to the first object and a locked individual retention deadline to the second."}
+{"tag":"d97e0c4f470f","grade":"correct","supported":true,"reason":"It combines Arc enrollment in Update Manager, Sunday maintenance scheduling and action group suppression while alerts still fire."}
+{"tag":"4d289e0e5aaf","grade":"correct","supported":true,"reason":"It selects Traffic Manager Priority for failover and the Application Insights Availability view for testing each endpoint."}
+{"tag":"b132051ba3cd","grade":"correct","supported":true,"reason":"It covers creation notifications via Pub/Sub, generation checks to reject stale writes and Requester Pays with each group’s billing project."}
+{"tag":"368ca42cde49","grade":"correct","supported":true,"reason":"It describes OIDC federation of a projected service account token and a Key Vault CSI volume for the certificate."}
+{"tag":"4fb8ac0f1813","grade":"correct","supported":true,"reason":"It gives the seven-year retention setting, confirms automatic encryption of all three data types and routes audit events to Event Hubs."}
+{"tag":"eadf98fe94e8","grade":"correct","supported":true,"reason":"It pairs issuer and audience validation with caller-specific rate limits, HTTP 429 and managed identity permissions for vault access."}
+{"tag":"e87d811bfa01","grade":"correct","supported":true,"reason":"It requires SSL on DMS connections and a nonpublic replication instance spanning multiple Availability Zones."}
+{"tag":"4861aaf7818c","grade":"correct","supported":true,"reason":"It grants checkout’s runtime identity Invoker on invoicing and specifies a Google-signed OIDC ID token for each request."}
+{"tag":"f9d5dcafe48a","grade":"correct","supported":true,"reason":"It explains why budget alerts leave VMs running, how to filter Advisor costs and why plain text tags risk disclosing billing details."}
+{"tag":"76a0d7134248","grade":"correct","supported":true,"reason":"It requires explicit non-root Linux users, read-only root filesystems per container and encryption in transit on every EFS volume."}
+{"tag":"adf499fb1947","grade":"correct","supported":true,"reason":"It recommends faster, durable standard snapshots with a same-region schedule and explains why point-in-time recovery cannot overwrite the test instance."}
+{"tag":"097278694cfb","grade":"correct","supported":true,"reason":"It assigns rollout to the subscriber, pins production to a tested numbered version and identifies Private Logs Viewer for Data Access entries."}
+{"tag":"a974ff851e4d","grade":"correct","supported":true,"reason":"It distinguishes standard snapshots from dependent instant snapshots and selects a final primary backup for restoring to an existing instance."}
+{"tag":"8818ce5352bf","grade":"correct","supported":true,"reason":"It maps each audience to the appropriate control through regional row filters, masked identifiers and a partner-only authorized view."}
+{"tag":"962ec94f4a84","grade":"correct","supported":true,"reason":"It limits the private zone to two VPCs and explains DS publication for public DNSSEC and the continued visibility of queried names."}
+{"tag":"d707ee0add95","grade":"correct","supported":true,"reason":"It combines random restore tests with result validation and Elastic Disaster Recovery drills for nondisruptive recovery and failback."}

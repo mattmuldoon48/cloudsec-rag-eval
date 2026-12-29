@@ -1,0 +1,24 @@
+{"tag":"40db15501c93","grade":"partial","supported":false,"reason":"It identifies the delegation SAS and account control but applies Google Cloud signed URL reasoning to Azure and implies cold tier reads can require rehydration."}
+{"tag":"c1c06f5bbe0a","grade":"partial","supported":true,"reason":"It identifies user delegation SAS and confirms public reads can stop but omits Entra backing and the account-level override."}
+{"tag":"acb58346b587","grade":"partial","supported":true,"reason":"It rules out IPv6 coverage and addresses subnet IPv6 assignment but omits the requirement to disable automatic public IPv4 assignment too."}
+{"tag":"a68abff3763b","grade":"partial","supported":true,"reason":"It correctly limits the instance check to IPv4 but overlooks the subnet requirement to disable both address families."}
+{"tag":"dc137b873069","grade":"partial","supported":true,"reason":"It recommends a short SAS and diagnostic logging but omits single-blob read permissions, the expiration policy maximum and the switch to Block."}
+{"tag":"ebb314a35e57","grade":"partial","supported":true,"reason":"It covers the single-blob read link and Log-to-Block rollout but omits limiting the link to today and setting a policy maximum."}
+{"tag":"4e06e1c46c56","grade":"correct","supported":true,"reason":"It pairs partner sign-in through Workforce Identity Federation with an entitlement for temporary roles requiring manager approval."}
+{"tag":"1d16c910c4ae","grade":"partial","supported":false,"reason":"It identifies federation and temporary PAM grants but treats justification or approvers as mandatory and omits configuring the manager as approver."}
+{"tag":"d135ea729c8e","grade":"partial","supported":false,"reason":"It gives the private pool and Secret Manager steps but falsely claims the notes lack Cognito and impersonation details."}
+{"tag":"3ffff54e2d02","grade":"correct","supported":true,"reason":"It uses a private worker pool for VPC access and a Secret Manager reference to keep the password out of Git."}
+{"tag":"d7a05dd8b640","grade":"partial","supported":true,"reason":"It flags the overdue IAM key and excludes root from rotation but misses the separate finding for any root access key."}
+{"tag":"5dcf9ef70772","grade":"incorrect","supported":false,"reason":"It wrongly calls the root key valid even though its existence fails the root credential check regardless of age."}
+{"tag":"24d72ca571ee","grade":"correct","supported":true,"reason":"It flags the unencrypted secondary output and plaintext AWS credentials and identifies exemptedProjects for the privileged build."}
+{"tag":"3f580e84dc25","grade":"correct","supported":true,"reason":"It flags the secondary artifact and plaintext credentials and directs the team to put the privileged project name in exemptedProjects."}
+{"tag":"b849252650b6","grade":"partial","supported":true,"reason":"It matches all three effects but omits remediation using the assignment identity and the specific HTTP 403 response."}
+{"tag":"fce6a9bedcbe","grade":"incorrect","supported":false,"reason":"It gives the right effects but invents HTTP 400 with compliance details for a denial that returns HTTP 403 Forbidden."}
+{"tag":"3cb8db1bc9f1","grade":"correct","supported":true,"reason":"It covers folder association, binding decisions, goto_next delegation, deny-rule logging and Firewall Insights."}
+{"tag":"94c92190a6e9","grade":"partial","supported":true,"reason":"It explains that creation alone has no effect but gives no steps for association, delegation, logging or reviewing overly permissive rules."}
+{"tag":"17be5a869a5a","grade":"partial","supported":true,"reason":"It covers attribute filters, regional publishing, ordering keys and exactly-once delivery but omits enabling subscription ordering and handling acknowledgment retries."}
+{"tag":"ab47be915652","grade":"incorrect","supported":false,"reason":"It contradicts its own exactly-once recommendation by claiming Pub/Sub already guarantees the requested delivery behavior without changes."}
+{"tag":"1e6268f73cf6","grade":"partial","supported":false,"reason":"It identifies both policies and the source queue DLQ but omits removing the public queue grant and wrongly says Lambda DLQ guidance is absent."}
+{"tag":"7922ad981532","grade":"partial","supported":true,"reason":"It identifies both access policies and the DLQ requirement but omits removing the known public SQS grant."}
+{"tag":"dad695d646da","grade":"partial","supported":true,"reason":"It covers slot validation, swapping and health checks and accurately notes that the supplied material lacks regional alert setup."}
+{"tag":"ed697eaca56e","grade":"partial","supported":false,"reason":"It covers slot deployment and health checks but substitutes unsupported probe and log monitoring for regional web tests and alerts."}

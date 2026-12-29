@@ -1,0 +1,63 @@
+{
+  "version": "2.4",
+  "groups": {
+    "paired": [
+      "fresh_aws_001",
+      "fresh_aws_002",
+      "fresh_aws_011",
+      "fresh_aws_012",
+      "fresh_azure_001",
+      "fresh_azure_002",
+      "fresh_azure_011",
+      "fresh_azure_012",
+      "fresh_gcp_001",
+      "fresh_gcp_002",
+      "fresh_gcp_011",
+      "fresh_gcp_012"
+    ],
+    "transfer": [
+      "transfer_aws_001",
+      "transfer_aws_002",
+      "transfer_aws_011",
+      "transfer_aws_012",
+      "transfer_azure_001",
+      "transfer_azure_002",
+      "transfer_azure_011",
+      "transfer_azure_012",
+      "transfer_gcp_001",
+      "transfer_gcp_002",
+      "transfer_gcp_011",
+      "transfer_gcp_012"
+    ],
+    "examples": [
+      "demo_001",
+      "demo_002",
+      "demo_003",
+      "demo_004",
+      "demo_005",
+      "demo_006"
+    ]
+  },
+  "runs": {
+    "qwen4": [
+      "paired",
+      "transfer",
+      "examples"
+    ],
+    "qwen15": [
+      "transfer"
+    ]
+  },
+  "weights": {
+    "qwen15": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "qwen4": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  },
+  "packets_sha256": "3798dc94e517401ff529572ff93f88a1be8957919c3e8dee8a4c4707953f4c42",
+  "rubric_sha256": "9d7bc3615d04c2f4811936a6e520b0ad7b59e314b0dd36ac538df2b2684db94b",
+  "instruction": "Resolve the user's exact situation using only the supplied notes. Address every requested decision separately, including any conditions, limits or exceptions that change the result. Apply the rules to the facts given. Keep the precise names and numbers from the evidence. Omit unrelated controls. Write 1 to 4 short lines, one finding per line, with the supporting note number(s) like [2] on every line. No headings or introduction. If a requested detail is absent, say what is missing without guessing. If nothing answers the question, reply only INSUFFICIENT EVIDENCE. Stay under 85 words.",
+  "seed": 410,
+  "temperature": 0,
+  "max_tokens": 160,
+  "design": "Paired compares frozen V2.3 Qwen3 4B with revised prompt on identical top five. Transfer compares two sizes on IDs 001, 002, 011, 012 for each provider with revised prompt. Six demo questions excluded from all scores.",
+  "score": "Both independent blinded AI reviewers must grade correct and supported. Record citation coverage and format separately. No held-out or human accuracy claim."
+}

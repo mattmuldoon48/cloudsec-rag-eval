@@ -1,0 +1,58 @@
+{
+  "js_sha256": "375cfbe24e570df1b62a001895057bd1b37fb9a399d210bfb2d91e3acc32e897",
+  "corpus": "82f62533ebae77e490f9ba72f6365f63a811598487cab22bbd9919fc23f3f70f",
+  "groups": {
+    "existing": {
+      "5": {
+        "count": 120,
+        "complete": 84,
+        "mean_words": 230.60833333333332,
+        "recall": 0.8625,
+        "empty": 0,
+        "ranked_sha256": "68662eead7f8f1c08920d2985ec9baa24a1532fd54d08184ba50b7f4e7f38ee6"
+      },
+      "10": {
+        "count": 120,
+        "complete": 101,
+        "mean_words": 454.80833333333334,
+        "recall": 0.926388888888889,
+        "empty": 0,
+        "ranked_sha256": "92196a05cb43781162ad6f4a9f3133762f626710a2c75af2c9b7b153337b78d1"
+      },
+      "adaptive": {
+        "count": 120,
+        "complete": 101,
+        "mean_words": 361.9166666666667,
+        "recall": 0.9305555555555556,
+        "empty": 0,
+        "ranked_sha256": "285fd7ddbc4ba5d5636ff58588859c2ed1b2ddf5d837f5d9bc28e8e5e18b7b93"
+      }
+    },
+    "transfer": {
+      "5": {
+        "count": 36,
+        "complete": 29,
+        "mean_words": 203.25,
+        "recall": 0.925925925925926,
+        "empty": 0,
+        "ranked_sha256": "88313dcf1f0eb0d5d056071f4bf36ac185a6e00d9f62055928c63df331d5fa18"
+      },
+      "10": {
+        "count": 36,
+        "complete": 32,
+        "mean_words": 405.1388888888889,
+        "recall": 0.9537037037037037,
+        "empty": 0,
+        "ranked_sha256": "2c2a373641bc4f5989ee028f052c05e6271611ca2975d15432e8f0d87c3e71d8"
+      },
+      "adaptive": {
+        "count": 36,
+        "complete": 32,
+        "mean_words": 348.27777777777777,
+        "recall": 0.9537037037037036,
+        "empty": 0,
+        "ranked_sha256": "556530ca7c1ebd167fbbccbcf36e93cd85122b5ce432592d88f5fb91197853df"
+      }
+    }
+  }
+}

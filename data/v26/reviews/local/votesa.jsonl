@@ -1,0 +1,24 @@
+{"tag":"e1278b8c9b86","grade":"partial","supported":false,"reason":"It identifies the Entra user delegation SAS but applies Cloud Storage public access prevention to Azure containers."}
+{"tag":"50d35e521464","grade":"partial","supported":false,"reason":"It covers both Azure controls but incorrectly explains signed links using another service's public access policy and confuses cold and archive retrieval."}
+{"tag":"eda10739bb68","grade":"partial","supported":true,"reason":"It covers single-blob read access and staged enforcement but omits today's validity window and setting the expiration policy maximum."}
+{"tag":"bb54385aa0f4","grade":"partial","supported":true,"reason":"It gives the scoped SAS and Log-to-Block sequence but omits today's expiry, the policy maximum and the limits on enforcement."}
+{"tag":"2bfd0d1143be","grade":"partial","supported":false,"reason":"It identifies federation and temporary PAM access but treats justification or approval as mandatory without specifying a manager-approved entitlement."}
+{"tag":"1ca0d319ac8a","grade":"correct","supported":true,"reason":"It combines partner federation with an auditor PAM entitlement requiring manager approval for time-limited elevation."}
+{"tag":"5ad39c348a5f","grade":"partial","supported":false,"reason":"It checks both policies and adds the source DLQ but omits removing the queue grant and falsely denies the Lambda guidance."}
+{"tag":"c983b3291c43","grade":"partial","supported":false,"reason":"It identifies the queue finding and DLQ fix but tells the reader to confirm a public SNS grant and omits removing the public SQS grant."}
+{"tag":"ef390d371108","grade":"partial","supported":false,"reason":"It covers slot validation and health checks but substitutes Cloud Run startup guidance for regional availability alerts."}
+{"tag":"4d13b0b144fb","grade":"partial","supported":true,"reason":"It gives the slot swap and health check path but omits the probe timing and correctly identifies the missing regional alert guidance."}
+{"tag":"4e27edc14252","grade":"correct","supported":true,"reason":"It covers folder association, binding decisions, goto_next delegation, rule logging for the deny and Firewall Insights."}
+{"tag":"378c4bc25f8a","grade":"correct","supported":true,"reason":"It specifies folder association, inherited enforcement, goto_next, logging on the deny rule and Firewall Insights."}
+{"tag":"0bdeecacc393","grade":"correct","supported":true,"reason":"It pairs private pool connectivity with a Secret Manager reference that keeps the dependency password out of Git."}
+{"tag":"e6bf5a5cf888","grade":"partial","supported":false,"reason":"It gives the private pool and secret reference but falsely claims the notes lack Cognito and impersonation details."}
+{"tag":"e39d3050dc12","grade":"partial","supported":true,"reason":"It flags the 96-day key and excludes root from rotation but misses the separate failure for any existing root key."}
+{"tag":"86a868c77f78","grade":"incorrect","supported":false,"reason":"It correctly flags the IAM key but wrongly passes the root key, which fails the separate existence check regardless of age."}
+{"tag":"f95e4875c355","grade":"partial","supported":true,"reason":"It flags both problems and names exemptedProjects but omits the project-name entry and the steps to encrypt the output and remove plaintext keys."}
+{"tag":"d8654d62943f","grade":"correct","supported":true,"reason":"It identifies both the plaintext credential and secondary artifact findings and records the exception by project name in exemptedProjects."}
+{"tag":"b80d7a45a2db","grade":"correct","supported":true,"reason":"It distinguishes the IPv4-only instance check from the subnet finding and disables automatic public addressing for both families."}
+{"tag":"4803dd393783","grade":"partial","supported":true,"reason":"It explains the instance check's IPv6 blind spot but omits the requirement to disable automatic public IPv4 assignment too."}
+{"tag":"1a3ad6a977f5","grade":"partial","supported":false,"reason":"It gives the three effects but omits the remediation identity and HTTP 403 and assumes details about the ARM response absent from the notes."}
+{"tag":"bd5b5933f879","grade":"partial","supported":false,"reason":"It selects the effects but omits managed-identity remediation and HTTP 403 while assuming the response identifies the policy violation."}
+{"tag":"143a7377cee7","grade":"partial","supported":true,"reason":"It covers attribute filtering, regional keyed publishing and exactly-once delivery but omits enabling subscription ordering and handling acknowledgment state and IDs."}
+{"tag":"6344f56af2ce","grade":"incorrect","supported":false,"reason":"Its claim that delivery guarantees need no change contradicts the instruction to enable exactly-once delivery, and the ordering setup is incomplete."}

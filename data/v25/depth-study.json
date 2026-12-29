@@ -1,0 +1,6 @@
+{
+  "adaptive_sha256": "931515f0d6cbfb900e5f51055f1b226cff1dc8fee4b7a2b46cc04e978804af51",
+  "treatment": "On each of the 24 additional questions, compare an independent assistant answer with the same prompt at fixed five versus V2.3 learned depth. Rerun both even if k=5. Do not send labels to a generator. Score independently against only the notes available. Each answer gets two blinded AI votes. Number of notes is visible to reviewers.",
+  "shards": 3,
+  "status": "Supplemental design frozen before generating extension answers."
+}

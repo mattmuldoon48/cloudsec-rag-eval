@@ -1,0 +1,36 @@
+{"tag": "cc125848a2f2", "grade": "partial", "supported": true, "reason": "It explains the size threshold and daily prefix inventory but leaves expiry of existing thumbnails unresolved."}
+{"tag": "b10f200a9529", "grade": "partial", "supported": true, "reason": "It identifies account-level Block Public Access but omits S3 Batch Replication for older builds."}
+{"tag": "17d48566ac5b", "grade": "correct", "supported": true, "reason": "It covers on-demand Autokey provisioning and separates key administration from data use."}
+{"tag": "192b9742fdbe", "grade": "partial", "supported": true, "reason": "It distinguishes Admin Activity from Data Access but omits the log alert and minimum notification interval."}
+{"tag": "d3475271270b", "grade": "correct", "supported": true, "reason": "It explains OIDC federation with a projected token and mounting the certificate through the Key Vault CSI provider."}
+{"tag": "3f0f1b190db4", "grade": "correct", "supported": true, "reason": "It identifies primary-only final backups, asynchronous replica lag and both limits of the recovery window."}
+{"tag": "8e7350b38d67", "grade": "partial", "supported": true, "reason": "It locates the noncurrent generation but omits combining both tests in one lifecycle Delete rule."}
+{"tag": "066d84815948", "grade": "correct", "supported": true, "reason": "It explains why both checks fail and requires both tunnels to be up and logged."}
+{"tag": "1ba490824749", "grade": "correct", "supported": true, "reason": "It recommends warm instances, a startup probe and a service maximum with room for temporary spikes."}
+{"tag": "cb7eadd637e3", "grade": "partial", "supported": true, "reason": "It explains the compliance lock and ongoing charges but omits AWS Budgets forecast alerts."}
+{"tag": "6eb3e41e0cbe", "grade": "correct", "supported": true, "reason": "It identifies organization-wide trust, the read-only Config aggregator and S3 Block Public Access."}
+{"tag": "cbfa471d6374", "grade": "correct", "supported": true, "reason": "It gives checkout’s runtime identity Invoker on invoicing and specifies a Google-signed OIDC ID token."}
+{"tag": "96f161824b43", "grade": "correct", "supported": true, "reason": "It accounts for variable delivery, default overwrites, the 8–24 hour data delay and daily budget evaluation."}
+{"tag": "2ca0ef286526", "grade": "correct", "supported": true, "reason": "It distinguishes synchronous HA writes from asynchronous reporting lag and sends corrections to the primary."}
+{"tag": "6d4018863215", "grade": "correct", "supported": true, "reason": "It specifies non-root Linux users, read-only container roots and transit encryption for every EFS volume."}
+{"tag": "bb9a04e8f03a", "grade": "correct", "supported": true, "reason": "It explains alerts-only behavior, both threshold fields and their absence, and detailed VM costs in BigQuery."}
+{"tag": "e54c71f0511a", "grade": "correct", "supported": true, "reason": "It names all three checks, sets the delivery and key parameters and identifies why 180 days fails the 365-day baseline."}
+{"tag": "262fb85dd0bf", "grade": "correct", "supported": true, "reason": "It covers immutable replica locations chosen at creation and the recovery window provided by a destruction delay."}
+{"tag": "14cd7680422b", "grade": "correct", "supported": true, "reason": "It covers continuous backup recovery into the existing account, a Key Vault key and automatic DNS updates through a zone group."}
+{"tag": "e474a2679b21", "grade": "correct", "supported": true, "reason": "It explains history’s exclusion of downloads, who can create the organization trail and how to select S3 data events."}
+{"tag": "5e2a9b109e69", "grade": "correct", "supported": true, "reason": "It explains successful acknowledgment of a discarded duplicate and the consumer’s duty to retrieve and complete dead letters."}
+{"tag": "82ab741010e5", "grade": "partial", "supported": true, "reason": "It explains public endpoint controls but omits the reusable user-assigned identity and storage-account role scope."}
+{"tag": "03ad6cd0095c", "grade": "correct", "supported": true, "reason": "It sizes surviving zones for full load, separates conservative autohealing from traffic checks and explains standby promotion."}
+{"tag": "b6fdc4e4770c", "grade": "correct", "supported": true, "reason": "It explains why the inherited folder role persists independently of either project binding."}
+{"tag": "15f6f6c29045", "grade": "correct", "supported": true, "reason": "It links deletion to billable compliance records and identifies Cost Anomaly Detection for dollar-impact rankings."}
+{"tag": "5aa40064c88a", "grade": "correct", "supported": true, "reason": "It covers temporary federated access through Identity Center, a role boundary and an SCP covering member root."}
+{"tag": "056ba86cf977", "grade": "correct", "supported": true, "reason": "It pairs S3 Versioning for overwritten invoices with explicit CloudTrail data events for PutObject."}
+{"tag": "f70dbdc1157c", "grade": "correct", "supported": true, "reason": "It specifies private endpoint DNS and distinguishes stateful replies from new callbacks requiring inbound evaluation."}
+{"tag": "b35d811ef0da", "grade": "correct", "supported": true, "reason": "It requires Premium for managed WAF rules and origin-owner approval for the private endpoint."}
+{"tag": "be2933c474e5", "grade": "correct", "supported": true, "reason": "It identifies removable governance locks, restore testing plans and simultaneous retention and legal hold on one S3 version."}
+{"tag": "5775d2101f88", "grade": "correct", "supported": true, "reason": "It names validate-jwt, per-caller rate-limit-by-key with HTTP 429 and managed identity access to the vault."}
+{"tag": "8efb1a1b3ccc", "grade": "correct", "supported": true, "reason": "It explains the data plane gap in CanNotDelete and calls for both blob and container soft delete."}
+{"tag": "8fb698c22ceb", "grade": "correct", "supported": true, "reason": "It recommends standard snapshots with a same-region schedule and explains that PostgreSQL recovery creates a new instance."}
+{"tag": "0829dbdcb926", "grade": "correct", "supported": true, "reason": "It distinguishes deletion of the system identity from persistence of its orphaned role assignments and advises cleanup."}
+{"tag": "9dace425b32e", "grade": "correct", "supported": true, "reason": "It covers the conditional Reader grant, Premium Private Link and the risk of losing digest-pinned pulls during cleanup."}
+{"tag": "080dd4f036ea", "grade": "correct", "supported": true, "reason": "It selects Service Health for maintenance, Application Insights Performance for bottlenecks and Traffic Manager Performance for latency."}

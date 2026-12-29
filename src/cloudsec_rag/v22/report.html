@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CloudSecRAG · Evidence at scale</title>
+<style>
+:root{--ink:#162d40;--muted:#52667a;--a:#00745c;--b:#4059ad;--rust:#a84224;--line:#dce4e9;--bg:#f4f7f8;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{max-width:1136px;margin:auto;padding:0 32px}
+header{background:#112f43;color:#fff;position:relative}
+header .wrap{padding-top:20px;padding-bottom:26px}
+.brand,.title,.controls,.hrow,.nav,.pills,.key{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.title,.hrow{justify-content:space-between}
+.brand{font-weight:750;letter-spacing:-.5px;font-size:18px}
+.brand span b{color:#7de2c6}.build{font-size:12px;color:#def4ef;letter-spacing:.5px;margin-left:5px;padding:3px 10px;border:1px solid #487284;border-radius:6px}
+.eyebrow,.metric small,th,.over{font-size:11px;text-transform:uppercase;letter-spacing:1.15px;font-weight:700}
+.eyebrow{color:#c0d7e1}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.7vw,44px);letter-spacing:-1.4px;line-height:1.16;margin:29px 0 8px}
+header p{max-width:750px;color:#d4e3ec;font-size:16px}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav{gap:30px;flex-wrap:nowrap}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+button,.link{border:none;background:none;font-weight:650;color:var(--a)}
+button,select,input{border-radius:7px}
+.nav button{color:var(--muted);padding:16px 0 13px;border-radius:0;border-bottom:3px solid transparent}
+.nav button[aria-pressed=true]{color:var(--a);border-color:var(--a)}
+button:hover,a:hover{filter:brightness(.80);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b94c8;outline-offset:2px}
+select,input{padding:8px 10px;background:white;border:1px solid #bbcad3;max-width:100%;font-size:14px}
+.controls{gap:9px}.controls label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.controls label>*{font-weight:500;color:var(--ink)}
+[hidden]{display:none!important}
+main{padding-top:26px;padding-bottom:42px}
+.panel,.metric{border-radius:14px;border:1px solid var(--line);background:white;min-width:0}
+.panel{padding:24px 26px;margin-bottom:20px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric{padding:17px 20px}
+.metric small,.over,th{color:var(--muted)}.metric b{display:block;font-size:32px;letter-spacing:-1px;line-height:1.3;margin:7px 0 4px}
+.metric p,.small,footer{font-size:13px;color:var(--muted)}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.3}h3{font-size:16px;letter-spacing:-.2px}.lead{margin-top:5px;color:var(--muted);font-size:14px;max-width:800px}
+table{width:100%;border-collapse:collapse;margin-top:16px;line-height:1.38}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid #e4ebee}
+th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.7px}
+td:first-child{font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.bar{display:grid;grid-template-columns:1fr 46px;align-items:center;gap:10px}
+.track{border-radius:4px;background:#eaf0f3;height:9px;overflow:hidden}
+.track i{display:block;background:#7d93a9;height:100%;border-radius:inherit}
+.bar b{font-size:14px;font-weight:620}.top{background:#ebf8f3;color:#006a54}.top .track i{background:var(--a)}
+.down{color:var(--rust)}.good{color:var(--a)}
+.banner{background:#f0f6fa;padding:14px 16px;border-radius:8px;margin:15px 0 0;font-size:14px;line-height:1.55}
+.banner button, .textlink{padding:0;margin:0}
+.pills{gap:3px;padding:4px;background:#edf2f5;border-radius:9px;width:fit-content}
+.pills button{font-size:13px;padding:6px 10px;color:var(--muted);border:1px solid transparent}
+.pills button[aria-pressed=true]{background:white;color:var(--ink);border-color:#d1dce3}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:18px;align-items:center}
+.key{color:#455a6c;font-size:13px;gap:16px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--a)}
+.key span+span:before{background:var(--b)}
+#chart{display:block;width:100%;margin-top:8px;overflow:visible}
+#chart text{font-size:14px;fill:#4e6578;font-family:system-ui,sans-serif}
+#chart .point{font-weight:700;fill:var(--a)}
+.box{padding:18px;border-radius:10px;background:#f2f6f8}
+.box h3{margin:5px 0 5px}.box .big{font-size:29px;font-weight:740;letter-spacing:-1px}
+.note{margin-top:14px}.line{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+details{border:1px solid var(--line);border-radius:10px;background:white;margin-top:11px}
+summary{cursor:pointer;padding:15px 17px;list-style:none;display:flex;align-items:center;gap:14px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;color:var(--a);margin-left:auto}details[open] summary:after{content:"−"}
+summary b{font-weight:600}summary span:first-child{flex-shrink:0}
+.detail{padding:0 17px 17px;overflow-wrap:anywhere}
+.badge{background:#e8f7f0;color:#00624b;font-size:12px;padding:3px 8px;border-radius:5px;font-weight:650;white-space:nowrap;display:inline-block}
+.badge.bad{background:#fff0e8;color:#963f23}.badge.grey{color:#445e76;background:#ebf0f5}
+.snippet{margin-top:12px;padding:12px 14px;background:var(--bg);border-left:3px solid #8a9db1;border-radius:3px 8px 8px 3px}
+.snippet.good{color:var(--ink);border-color:var(--a)}.snippet.miss{border-color:var(--rust)}
+.snippet p,.response p{margin-top:6px}
+a{color:#155683;text-underline-offset:3px}
+.response{border:1px solid var(--line);padding:16px;border-radius:8px;margin-top:14px}
+.response p.raw{white-space:pre-wrap}
+.detail .ref{background:#eaf7f2;border-radius:8px;padding:14px;margin-top:10px}
+.detail h3{margin-top:18px}
+.detail .pills{margin-top:14px}
+.center{display:block;margin:16px auto 4px}
+#cases{margin-top:14px}
+.dim{color:var(--muted)}
+ol{padding-left:18px;margin-bottom:6px}
+footer{padding:12px 0 0}footer b{color:var(--ink)}
+@media(max-width:810px){
+ main,.wrap{padding-left:18px;padding-right:18px}.metrics{grid-template-columns:repeat(2,1fr);gap:10px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:18px}.metric{padding:14px}
+ .nav{gap:24px}.nav button{font-size:14px}.eyebrow{font-size:10px}.bar{display:block}.track{display:none}th,td{padding:11px 6px}th{font-size:10px}
+ .systems{display:block}.systems thead{display:none}.systems tbody{display:grid;gap:11px}.systems tr{display:grid;grid-template-columns:1fr 1fr;gap:9px;border:1px solid var(--line);padding:12px;border-radius:8px}.systems td,.systems td:first-child{display:block;text-align:left;padding:3px;border:0}
+ .systems td:first-child{grid-column:1/-1}.systems td:not(:first-child):before{content:attr(data-title);display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+}
+@media(max-width:540px){
+ .eyebrow{display:none}.nav{gap:18px}header p{font-size:14px}h1{margin-top:20px}.panel{padding:15px 12px}.metric b{font-size:26px}
+ .metric small,.over{font-size:10px;letter-spacing:.6px}.metric p{font-size:12px}.metric{padding:12px}.panel,.metric{border-radius:10px}
+ #retrieval table{font-size:12px;table-layout:fixed}#retrieval th:first-child{width:29%}th,td{padding:10px 3px}.bar b{font-size:12px}th{font-size:9px;letter-spacing:0}#retrieval th:nth-child(4){width:13%}
+ summary{flex-wrap:wrap;padding:12px;gap:8px}summary b{flex-basis:90%;order:2}summary:after{line-height:1}.detail{padding:0 11px 13px}
+ .controls label{flex:1 1 128px;min-width:0}.controls select{width:100%} .controls input{width:100%}
+ #chart text{font-size:18px}.banner{font-size:13px;padding:12px}h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="title"><div class="brand"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 25 6v7q0 8-12 14Q1 21 1 13V6Z" fill="#82e3c5"/><path d="m6 13 5 5 9-10" stroke="#113348" stroke-width="3" fill="none"/></svg><span>CloudSec<b>RAG</b></span><span class="build">V2.2</span></div><span class="eyebrow">OFFLINE BENCHMARK &nbsp; / &nbsp; AWS · AZURE · GOOGLE CLOUD</span></div>
+ <h1>What changes when the corpus grows?</h1>
+ <p>Compare the same 60 support tickets before and after adding 453 notes, then explore a separate set of 60 tickets written for the new material.</p>
+</div></header>
+<nav><div class="wrap nav" id="nav"><button data-tab="retrieval" aria-pressed="true">Retrieval</button><button data-tab="answers" aria-pressed="false">Answers</button><button data-tab="explore" aria-pressed="false">Ticket explorer</button></div></nav>
+<main>
+<section id="retrieval">
+ <div class="metrics" id="stats"></div>
+ <div class="panel"><div class="hrow"><h2>Complete evidence by method</h2><div class="pills" id="whichK"><button data-k="3" aria-pressed="false">Top 3</button><button data-k="5" aria-pressed="true">Top 5</button></div></div>
+ <p class="lead">A ticket counts only when the search returns every required note. Change counts original tickets gained or lost.</p>
+ <div id="table"></div><div class="banner" id="paired"></div>
+ </div>
+ <div class="panel"><div class="hrow"><h2>How many notes are enough?</h2><div class="controls"><select aria-label="Depth experiment cohort" id="depthCohort"><option value="fresh">New tickets · 555 notes</option><option value="expanded">Original · 555 notes</option><option value="base">Original · 102 notes</option></select></div></div>
+ <p class="lead">Each point counts complete tickets out of 60. Select a depth to see the change in context size.</p>
+ <div class="layout"><div><div class="key"><span>Hybrid</span><span>Tuned network</span></div><svg id="chart" viewBox="0 0 540 250" role="img" aria-label="Complete tickets by retrieval depth"></svg></div>
+ <div class="box"><div id="depthOptions" class="pills"></div><div id="depthInfo" aria-live="polite"></div></div></div>
+ <p class="small note">Exploratory follow-up. Word counts include note titles and bodies. Generated answers were tested at five notes only.</p>
+ </div>
+</section>
+<section id="answers" hidden>
+ <div class="panel"><h2>How well did each system use the same evidence?</h2>
+ <p class="lead">Each system received the same 60 new questions and five hybrid search results per question. Two AI reviewers graded each response without model names. No humans graded these answers.</p>
+ <div id="answerTable"></div><div class="banner" id="why"></div><div id="throughput" class="line"></div></div>
+ <div class="panel"><h2>Where did the answers fall short?</h2><div id="bins"></div>
+ <p class="small note">The two reviewers saw the same answers in independently shuffled orders. Both had to mark an answer correct and supported for it to count here. Reviewers can share biases. The assistant comparison used separate agents and the same notes, with a different runtime and no local token cap.</p>
+ <div class="hrow note"><button class="textlink" data-action="seeAnswers">Inspect graded answers →</button><button class="textlink" data-action="alternate">See an alternative valid citation →</button></div></div>
+</section>
+<section id="explore" hidden>
+ <div class="panel"><h2>Ticket explorer</h2><p class="lead" id="guidance">Expand a ticket to check the retrieved sources against its reference.</p>
+ <div class="controls note">
+ <label>Question set<select id="set"><option value="fresh">New · 555 notes</option><option value="expanded">Original · 555 notes</option><option value="base">Original · 102 notes</option></select></label>
+ <label>Method<select id="method"></select></label>
+ <label>Provider<select id="scope"><option value="">All providers</option><option value="aws">AWS</option><option value="azure">Azure</option><option value="gcp">Google Cloud</option></select></label>
+ <label>Filter<select id="filter"><option value="">All tickets</option><option value="miss">Missing evidence</option><option value="hit">Complete evidence</option><option value="lost">Lost after expansion</option><option value="fail">Answer needs review</option></select></label>
+ <label>Find a ticket<input id="search" type="search" placeholder="Term or ticket ID"></label></div>
+ <div class="small note" id="caseCount" aria-live="polite"></div>
+ <div id="cases"></div><button class="center" id="more">Show 10 more ↓</button></div>
+</section>
+<footer><b>Reading the results</b> · The corpus contains short summaries of official documentation. All tickets are synthetic. The ranking network and its training data were frozen before the new evaluation. None of the 150 notes required by the new tickets appeared in training. Model outputs are unverified examples and may contain errors. Consult the linked sources before using any advice.</footer>
+</main>
+<script type="application/json" id="data">__TRANSFER_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('data').textContent);
+const esc=v=>String(v).replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const systems={qwen:'Qwen3 0.6B',tinyllama:'TinyLlama 1.1B',assistant:'Assistant agents'};
+const methods={hybrid:'Hybrid',tuned:'Tuned network',dense:'MiniLM',rrf:'Rank fusion',bm25:'BM25'};
+const cohorts=['base','expanded','fresh'];
+const rate=(x,n=60)=>(100*x/n).toFixed(1)+'%';
+const pct=n=>rate(n,1), tick=(n)=>n>0?'+'+n:String(n);
+const isFull=(r,m,k=5)=>Object.keys(r.evidence).every(n=>r.rankings[m].slice(0,k).includes(n));
+const at=(cohort,m,k=5)=>d.sets[cohort].metrics.find(v=>v.group==='all'&&v.method===m&&v.k===k);
+const stats=(label,v,desc)=>'<div class="metric"><small>'+label+'</small><b>'+v+'</b><p>'+desc+'</p></div>';
+const badge=(s,cl='')=>'<span class="badge '+cl+'">'+esc(s)+'</span>';
+const selected=(el,v)=>el.setAttribute('aria-pressed',!!v);
+function switchTab(name){
+ document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==name);
+ document.querySelectorAll('[data-tab]').forEach(b=>selected(b,b.dataset.tab===name));
+ if(name==='explore')list();
+}
+function methodsTable(k){
+ const vals=cohorts.map(s=>at(s,'hybrid',k).complete), n=vals[2];
+ $('stats').innerHTML=stats('Source notes',Object.keys(d.sources).length,'102 original · '+d.checks.new_notes+' added')+
+  stats('Original tickets',vals[0]+'/60','Hybrid · 102 notes')+
+  stats('After expansion',vals[1]+'/60','Same tickets · 555 notes')+
+  stats('New tickets',n+'/60','Hybrid · '+rate(n)+' complete');
+ const best=cohorts.map(c=>Math.max(...Object.keys(methods).map(m=>at(c,m,k).complete)));
+ const bar=(v,i)=>'<td class="'+(v===best[i]?'top':'')+'"><div class="bar"><div class="track"><i style="width:'+rate(v)+'"></i></div><b>'+v+'/60</b></div></td>';
+ const rows=Object.entries(methods).map(([m,label])=>{
+  const [a,b,c]=cohorts.map(s=>at(s,m,k).complete);
+  return '<tr><td>'+label+'</td>'+bar(a,0)+bar(b,1)+'<td class="'+(b<a?'down':'good')+'">'+tick(b-a)+'</td>'+bar(c,2)+'</tr>';
+ });
+ $('table').innerHTML='<table><thead><tr><th>Method</th><th>Original<br>102 notes</th><th>Original<br>555 notes</th><th>Change</th><th>New<br>555 notes</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+ const diffs=d.sets.base.results.map((r,i)=>+isFull(d.sets.expanded.results[i],'hybrid',k)-isFull(r,'hybrid',k));
+ const lost=diffs.filter(x=>x<0).length, gained=diffs.filter(x=>x>0).length;
+ $('paired').innerHTML='<b>Hybrid search at depth '+k+'</b> lost coverage on '+lost+' original tickets'+(gained?' and gained coverage on '+gained:' without recovering any previous misses')+'. '+
+ (k===5?'An AI reviewer found complete replacement evidence in '+d.substitutions.filter(v=>v.key.endsWith('_hybrid')&&v.recovered).length+' of the '+lost+' losses. <button data-action="loss">Review these tickets →</button>':'The ticket explorer shows the five-note results.');
+ document.querySelectorAll('[data-k]').forEach(el=>selected(el,+el.dataset.k===k));
+}
+let depth=10;
+function plot(){
+ const data=d.depth[$('depthCohort').value].metrics, cuts=d.cutoffs;
+ const find=(m,k)=>data.find(r=>r.k===k&&r.method===m),xx=k=>48+(k-3)*465/17,yy=y=>209-179*y/60;
+ let svg='';
+ for(let n of [0,15,30,45,60])svg+='<line x1="48" x2="513" y1="'+yy(n)+'" y2="'+yy(n)+'" stroke="#dae3e8"/><text x="36" y="'+(yy(n)+5)+'" text-anchor="end">'+n+'</text>';
+ svg+='<line x1="'+xx(depth)+'" x2="'+xx(depth)+'" y1="20" y2="213" stroke="#7897a6" stroke-dasharray="4 4"/>';
+ for(let m of ['tuned','hybrid']){
+  let color=m==='hybrid'?'#00745c':'#4059ad';
+  svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3.5" '+(m==='tuned'?'stroke-dasharray="6 4"':'')+' points="'+cuts.map(k=>xx(k)+','+yy(find(m,k).complete)).join(' ')+'"/>';
+  for(let k of cuts){
+   let n=find(m,k).complete;
+   svg+='<circle cx="'+xx(k)+'" cy="'+yy(n)+'" r="'+(m==='tuned'?6:4)+'" fill="'+color+'"><title>'+methods[m]+' at '+k+' notes · '+n+' of 60</title></circle>';
+  }
+ }
+ for(let k of cuts)svg+='<text x="'+xx(k)+'" y="234" text-anchor="middle">'+k+'</text>';
+ const val=find('hybrid',depth),base=find('hybrid',5),net=find('tuned',depth);
+ svg+='<text class="point" x="'+xx(depth)+'" y="'+(yy(val.complete)-13)+'" text-anchor="middle">'+val.complete+'</text>';
+ $('chart').innerHTML=svg;
+ $('depthOptions').innerHTML=cuts.map(k=>'<button aria-label="'+k+' notes" aria-pressed="'+(depth===k)+'" data-depth="'+k+'">'+k+'</button>').join('');
+ $('depthInfo').innerHTML='<h3>'+depth+' notes per ticket</h3><div class="big">'+val.complete+'/60</div><p>complete with hybrid search</p><p class="note"><b>'+Math.round(val.mean_words)+' words</b> per search on average. '+(depth===5?'This is the main comparison.':'That’s '+(val.mean_words/base.mean_words).toFixed(2)+'× the text at five notes.')+'</p><p class="small line">Tuned network · '+net.complete+'/60 complete · '+Math.round(net.mean_words)+' words on average</p>';
+}
+function grid(labels,rows){
+ return '<table class="systems"><thead><tr>'+labels.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<td data-title="'+labels[i]+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function answers(){
+ const models=Object.keys(systems), scores=d.scores;
+ $('answerTable').innerHTML=grid(['System','Fully correct','All claims supported','Both','Both + citations','Same grade'],models.map(m=>{
+  const s=scores[m];return [systems[m],s.full+'/60',s.supported+'/60','<b>'+s.grounded+'/60</b>',s.with_citations+'/60',rate(s.same)];
+ }));
+ $('why').innerHTML='<b>How to read this table</b> · “Both” requires two votes for a fully correct answer and two votes for evidence supporting every claim. The citations column also requires references to every required note and no out-of-range numbers. Citation matching alone cannot verify a claim.';
+ $('throughput').innerHTML='<h3>Local generation time</h3>'+grid(['Model','Median','95th percentile','Hit 160-token limit','Output tokens'],models.slice(0,2).map(m=>[systems[m],scores[m].p50.toFixed(2)+' s',scores[m].p95.toFixed(2)+' s',scores[m].capped+'/60',scores[m].completion_tokens.toLocaleString('en-US')]))+
+ '<p class="small note">The two CPU runs overlapped. These times include prompt processing and answer generation only. Model loading, retrieval, grading and assistant responses were excluded. No paid model APIs were called.</p>';
+ const rows=d.sets.fresh.results;
+ $('bins').innerHTML=grid(['System','Complete evidence','Missing evidence','All sources cited'],models.map(m=>{
+   const group=complete=>{const all=rows.filter(r=>isFull(r,'hybrid')===complete);return all.filter(r=>r.judgments[m].grounded).length+'/'+all.length;};
+   return [systems[m],group(true),group(false),scores[m].covers+'/60'];
+ }))+'<p class="small note">The first two columns count fully correct and supported answers within each group. The last counts responses that name all required notes, regardless of correctness.</p>';
+}
+function noteLine(id,title,extra,klass){
+ const n=d.sources[id];
+ return '<div class="snippet '+klass+'"><div>'+title+' <a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+' ↗</a></div><p>'+esc(n.text)+'</p>'+extra+'</div>';
+}
+function answerView(row,m){
+ const a=row.judgments[m], v=a.response;
+ const grade=a.grounded?badge('Correct and supported'):badge('Needs review','bad');
+ const refs=a.citations.cited.map(k=>row.rankings.hybrid.indexOf(k)+1);
+ const verdict=a.votes.map((x,i)=>'<p class="small"><b>Reviewer '+(i+1)+' · '+esc(x.grade)+' · '+(x.supported?'supported':'support incomplete')+'</b> &nbsp;'+esc(x.reason)+'</p>').join('');
+ return '<div class="response"><div class="hrow"><b>'+systems[m]+'</b>'+grade+'</div><p class="raw">'+esc(v.answer||'No answer')+'</p><p class="small">Cited notes · '+(refs.length?refs.join(', '):'None')+(a.citations.invalid.length?' · Out of range '+a.citations.invalid.join(', '):'')+(v.stop==='length'?' · Token limit reached':'')+'</p>'+verdict+'</div>';
+}
+function body(row,s,m){
+ const needed=Object.keys(row.evidence),top=row.rankings[m], missed=needed.filter(id=>!top.includes(id));
+ let html='<div class="ref"><b>Reference answer</b><p>'+esc(row.answer)+'</p></div>';
+ const sub=d.substitutions.find(v=>v.key===row.id+'_'+m);
+ if(s==='expanded'&&sub)html+='<p class="banner"><b>Review of replacement evidence</b> · '+esc(sub.reason)+'</p>';
+ if(s==='fresh'&&m==='hybrid'){
+  html+='<h3>Generated answers</h3><p class="small">Unverified experimental responses. The numbers refer to the ranked notes below.</p>'+Object.keys(systems).map(key=>answerView(row,key)).join('');
+ }
+ html+='<h3>Retrieved notes</h3>'+top.map((id,i)=>noteLine(id,'<b>['+(i+1)+']</b> '+(needed.includes(id)?badge('Required'):badge('Unlisted','grey')),'',needed.includes(id)?'good':'')).join('');
+ if(missed.length)html+='<h3>Missing evidence</h3>'+missed.map(id=>noteLine(id,badge('Missing','bad'),'<p class="small">Expected excerpt · '+esc(row.evidence[id])+'</p>','miss')).join('');
+ return html;
+}
+let limit=10;
+function list(reset=true){
+ if(reset)limit=10;
+ const scope=$('scope').value,q=$('search').value.toLowerCase().trim(),kind=$('filter').value;
+ if(kind==='lost')$('set').value='expanded';
+ if(kind==='fail'){$('set').value='fresh';$('method').value='hybrid';}
+ const s=$('set').value, m=$('method').value;
+ $('guidance').textContent=s==='fresh'&&m==='hybrid'?'Expand a question to compare three responses, two independent reviews per answer, and five retrieved notes.':'Expand a question to compare five retrieved notes with the reference. Graded responses are available for hybrid search on new tickets.';
+ const filtered=d.sets[s].results.filter((r,i)=>{
+  if(scope&&r.scope!==scope)return false;
+  if(q&&!(r.id+' '+r.question+' '+r.answer).toLowerCase().includes(q))return false;
+  if(kind==='miss')return !isFull(r,m);
+  if(kind==='hit')return isFull(r,m);
+  if(kind==='lost')return !isFull(r,m)&&isFull(d.sets.base.results[i],m);
+  if(kind==='fail')return Object.values(r.judgments).some(v=>!v.grounded);
+  return true;
+ });
+ $('caseCount').textContent=filtered.length+' tickets · '+filtered.filter(r=>isFull(r,m)).length+' complete at five notes · '+methods[m];
+ $('cases').replaceChildren();
+ for(let r of filtered.slice(0,limit)){
+  const node=document.createElement('details'),missing=Object.keys(r.evidence).filter(n=>!r.rankings[m].includes(n));
+  node.innerHTML='<summary>'+badge(r.id.split('_').slice(1).join(' ').toUpperCase(),'grey')+'<b>'+esc(r.question)+'</b>'+badge(missing.length?missing.length+' missing':'Complete',missing.length?'bad':'')+'</summary>';
+  node.addEventListener('toggle',()=>{if(node.open&&!node.querySelector('.detail'))node.insertAdjacentHTML('beforeend','<div class="detail">'+body(r,s,m)+'</div>')});
+  $('cases').appendChild(node);
+ }
+ if(!filtered.length)$('cases').textContent='No tickets match these filters.';
+ $('more').hidden=filtered.length<=limit;
+}
+$('method').innerHTML=Object.entries(methods).map(([m,v])=>'<option value="'+m+'">'+v+'</option>').join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)switchTab(b.dataset.tab);
+ if(b.dataset.k)methodsTable(+b.dataset.k);
+ if(b.dataset.depth){depth=+b.dataset.depth;plot();}
+ if(b.id==='more'){limit+=10;list(false);}
+ if(b.dataset.action){
+  const loss=b.dataset.action==='loss';
+  $('filter').value=loss?'lost':'';$('method').value='hybrid';$('scope').value='';$('search').value=b.dataset.action==='alternate'?'fresh_gcp_002':'';$('set').value=loss?'expanded':'fresh';
+  switchTab('explore');$('nav').scrollIntoView();
+ }
+});
+for(const k of ['set','method','filter','scope','search'])$(k).addEventListener('input',()=>{
+ if(['set','method'].includes(k)&&['lost','fail'].includes($('filter').value))$('filter').value='';
+ list();
+});
+$('depthCohort').addEventListener('change',plot);
+methodsTable(5);plot();answers();list();
+</script></body></html>

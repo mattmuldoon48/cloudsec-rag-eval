@@ -1,0 +1,36 @@
+{"tag":"f6c4485b4ce3","grade":"partial","supported":true,"reason":"It names the day limit and success check but omits the same-account requirement and the missed deadline result."}
+{"tag":"dd91772e6683","grade":"partial","supported":false,"reason":"It describes missed rotation failure but omits the day limit and wrongly suggests the schedule is satisfied."}
+{"tag":"d52c7ce06c1e","grade":"partial","supported":false,"reason":"It identifies the limit, success check and same-account key but incorrectly says the customer key check runs periodically."}
+{"tag":"050e354ff334","grade":"incorrect","supported":false,"reason":"It recommends SAS and disabling Shared Key to block public reads and never identifies the user delegation SAS."}
+{"tag":"9f6443748571","grade":"correct","supported":true,"reason":"It identifies the user delegation SAS and explains that the account-wide restriction overrides older public settings."}
+{"tag":"df0fa28f26e2","grade":"incorrect","supported":false,"reason":"It never identifies the working SAS type and incorrectly treats container-level changes as necessary."}
+{"tag":"9641066954a5","grade":"partial","supported":false,"reason":"It identifies the three effects but omits existing-resource remediation and substitutes an unspecified rejection message for HTTP 403."}
+{"tag":"76f003173f80","grade":"incorrect","supported":false,"reason":"It mistakes policy denial for a deployment stack deletion or detachment confirmation."}
+{"tag":"359217874c18","grade":"incorrect","supported":false,"reason":"Although it maps the effects correctly, it explicitly gives HTTP 400 instead of the required 403 Forbidden."}
+{"tag":"d3e519ab2ce9","grade":"correct","supported":true,"reason":"It requires at least one syntax or semantic validator and a minimum 30-minute final bake time."}
+{"tag":"05a36e6bcbbc","grade":"correct","supported":true,"reason":"It specifies a nonempty validator list and identifies 30 minutes as the threshold the 20-minute bake fails."}
+{"tag":"56c3cd395bcf","grade":"partial","supported":true,"reason":"It requires a validator but never specifies the 30-minute minimum bake time."}
+{"tag":"a6aaca5e5eeb","grade":"incorrect","supported":false,"reason":"It gives restore prerequisites but wrongly recommends retention policies to generate the weekly inventory report."}
+{"tag":"6221bc5b442b","grade":"partial","supported":true,"reason":"It identifies the three prerequisites and the weekly Blob inventory report but omits enabling point-in-time restore itself."}
+{"tag":"0d7a2c4e7e6d","grade":"incorrect","supported":false,"reason":"It identifies restore prerequisites but directs compliance to Storage batch operations instead of Azure Blob inventory."}
+{"tag":"36c14a07ca29","grade":"partial","supported":false,"reason":"It correctly distinguishes labels from production tags but omits cost grouping and wrongly excludes organization-level policy assignment."}
+{"tag":"dd15ac95038d","grade":"partial","supported":true,"reason":"It correctly denies label propagation but leaves out team cost grouping and tag-based policy enforcement."}
+{"tag":"e5a1e0fa58c6","grade":"partial","supported":false,"reason":"It correctly denies label propagation but falsely excludes children from policy inheritance and omits the production tag solution."}
+{"tag":"85af7c3d933f","grade":"incorrect","supported":false,"reason":"It mentions dry run and an inventory feed but falsely promises that a rolling policy and these settings provide a year of snapshots."}
+{"tag":"3f321ec8b0de","grade":"partial","supported":true,"reason":"It explains the billed dry run, audit logs and Pub/Sub feed but omits the year of snapshot exports."}
+{"tag":"fed6d872a279","grade":"incorrect","supported":false,"reason":"It identifies dry run and the feed but wrongly relies on built-in history for a year instead of periodic exports."}
+{"tag":"aa38081c96d8","grade":"incorrect","supported":false,"reason":"It treats logging as the missing activation step when the policy needs a folder association."}
+{"tag":"a4c5f322c506","grade":"partial","supported":true,"reason":"It identifies goto_next, deny logging and Firewall Insights but omits folder association and the binding effect of higher-level decisions."}
+{"tag":"f179d039db2a","grade":"incorrect","supported":false,"reason":"It names Firewall Insights but mistakenly attributes inactivity to missing logging or monitoring instead of missing association."}
+{"tag":"894a954fe99d","grade":"partial","supported":false,"reason":"It names exemptedProjects but assumes it is in the CodeBuild project configuration and misses the plaintext credentials and secondary artifact."}
+{"tag":"b21f178256bc","grade":"incorrect","supported":false,"reason":"It flags encrypted artifacts, reverses the privileged-build exception and gives no usable exception parameter."}
+{"tag":"7e2d839c6bbf","grade":"partial","supported":false,"reason":"It identifies the two violations and exemptedProjects but invents a requirement to record justification in the list."}
+{"tag":"5e9d2286e35a","grade":"incorrect","supported":false,"reason":"It treats active status as sufficient to excuse the overdue IAM key and misses the root key violation."}
+{"tag":"f831bf565b23","grade":"correct","supported":true,"reason":"It flags the 96-day IAM key for rotation and distinguishes the separate root key existence check from rotation."}
+{"tag":"f217e76485a8","grade":"incorrect","supported":false,"reason":"It wrongly deems the IAM key inactive and applies the 90-day rotation rule to root credentials."}
+{"tag":"3e70edf4ba32","grade":"correct","supported":true,"reason":"It combines Workforce Identity Federation with a manager-approved PAM entitlement for time-limited elevated access."}
+{"tag":"b871864f10be","grade":"partial","supported":false,"reason":"It identifies workforce federation but puts approval before the request and omits the time-limited PAM grant."}
+{"tag":"69626b78f88b","grade":"partial","supported":false,"reason":"It describes a temporary PAM grant but implies the entitlement alone enables partner sign-in without identifying Workforce Identity Federation."}
+{"tag":"eccb3fb79bb1","grade":"partial","supported":false,"reason":"It gives separate certificate renewal and the 24-hour delay but adds an unsupported role recommendation for managing secret values."}
+{"tag":"5bdfbb6dc2b5","grade":"incorrect","supported":false,"reason":"It explicitly says a key rotation policy applies to every key despite the per-key requirement."}
+{"tag":"00ef48dca04f","grade":"partial","supported":true,"reason":"It gives the separate renewal workflow and 24-hour cache delay but omits per-key version creation and certificate contact notifications."}

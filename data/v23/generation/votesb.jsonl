@@ -1,0 +1,36 @@
+{"tag":"8cf1a752e7e4","grade":"partial","supported":false,"reason":"It flags both risks and names exemptedProjects but invents a requirement to record a justification and omits the specific fixes."}
+{"tag":"66e43ad78513","grade":"partial","supported":false,"reason":"It names the exception list but omits both risks and assumes the field resides in the project configuration."}
+{"tag":"8b974de415fa","grade":"incorrect","supported":false,"reason":"It flags encrypted artifacts in error and gives no usable method for recording the approved exception."}
+{"tag":"d4b639c4b0a1","grade":"incorrect","supported":false,"reason":"It lists the restore prerequisites but omits point-in-time restore and incorrectly directs compliance to configure retention policies for reporting."}
+{"tag":"1233b168c924","grade":"partial","supported":true,"reason":"It gives the prerequisites and the weekly inventory solution but omits enabling point-in-time restore itself."}
+{"tag":"17c196538474","grade":"incorrect","supported":false,"reason":"It omits point-in-time restore and incorrectly recommends Storage batch operations for the weekly Azure inventory report."}
+{"tag":"cd59ba936b7f","grade":"partial","supported":true,"reason":"It correctly denies label inheritance but leaves out team cost grouping and tag-based production policy enforcement."}
+{"tag":"b0cf5caf2459","grade":"partial","supported":false,"reason":"It distinguishes labels from policy tags but omits cost grouping and wrongly excludes organization-level policy attachment."}
+{"tag":"4ba68ff8f897","grade":"partial","supported":false,"reason":"It correctly denies label inheritance but wrongly excludes children from descendants and omits cost grouping and production tags."}
+{"tag":"f4aef58fc393","grade":"correct","supported":true,"reason":"It identifies user delegation SAS and explains that account-wide anonymous access restrictions override older public container settings."}
+{"tag":"1dbeb336e5a6","grade":"incorrect","supported":false,"reason":"It leaves the signed link type unspecified and wrongly says the old containers must be changed individually."}
+{"tag":"db6c198f8dcc","grade":"incorrect","supported":false,"reason":"It ultimately recommends SAS and Shared Key settings to stop anonymous access instead of the account-wide anonymous access restriction."}
+{"tag":"0f88fa161e40","grade":"correct","supported":true,"reason":"It requires at least one syntax or semantic validator and a final bake time of at least 30 minutes."}
+{"tag":"99190136f8a0","grade":"correct","supported":true,"reason":"It states that the profile needs at least one validator and explains that 20 minutes falls below the 30-minute minimum."}
+{"tag":"11823495216f","grade":"partial","supported":true,"reason":"It calls for a validator but never says to increase the final bake time to at least 30 minutes."}
+{"tag":"e510e95aaeaa","grade":"partial","supported":true,"reason":"It identifies workforce federation and a manager-approved entitlement workflow but omits temporary roles and a time-limited grant."}
+{"tag":"8556699500bd","grade":"partial","supported":false,"reason":"It describes the temporary PAM grant and manager approval but implies that the entitlement alone enables the partner login."}
+{"tag":"03f14558771b","grade":"correct","supported":true,"reason":"It combines Workforce Identity Federation with a PAM entitlement for temporary elevated access subject to manager approval."}
+{"tag":"670f8b7c020b","grade":"incorrect","supported":false,"reason":"It identifies dry run and Pub/Sub but wrongly relies on built-in asset history for a full year."}
+{"tag":"939d99c2626b","grade":"partial","supported":true,"reason":"It describes the billing-enabled dry run, audit logs and Pub/Sub feed but omits the annual snapshot retention solution."}
+{"tag":"0a935aba1a8b","grade":"incorrect","supported":false,"reason":"It wrongly promises a year of snapshots from a dry run, a change feed and a rolling policy."}
+{"tag":"2c7e6b0ea2bf","grade":"partial","supported":true,"reason":"It gives the day limit and rotation success check but omits the requirement for a customer-managed key in the same account."}
+{"tag":"f7fee0ba00f0","grade":"partial","supported":false,"reason":"It names the day limit, success check and same-account key but incorrectly states that the customer key check runs periodically."}
+{"tag":"a713e10384ab","grade":"partial","supported":false,"reason":"It explains missed rotation failure but omits the day limit and same-account key requirement and asserts success without evidence."}
+{"tag":"146e46a74f86","grade":"incorrect","supported":false,"reason":"It wrongly treats the overdue IAM key as inactive and applies the 90-day rotation period to the root key."}
+{"tag":"42299140dd32","grade":"incorrect","supported":false,"reason":"It ignores both the overdue 96-day IAM key and the prohibition on any root access key."}
+{"tag":"b0586a025de3","grade":"correct","supported":true,"reason":"It flags the IAM key as overdue and distinguishes the root rotation exclusion from the separate ban on root access keys."}
+{"tag":"2ef5aa03d307","grade":"incorrect","supported":false,"reason":"It mistakes rejection for deployment stack deletion or detachment and never maps all three policy effects to the requested jobs."}
+{"tag":"90a7ce7ec4e8","grade":"partial","supported":false,"reason":"It identifies all three effects but omits managed-identity remediation and the 403 status and assumes a response message absent from the notes."}
+{"tag":"0ff86e31143f","grade":"incorrect","supported":false,"reason":"It maps the effects correctly but gives HTTP 400 instead of the required 403 Forbidden and omits managed-identity remediation."}
+{"tag":"a501ea7d7c04","grade":"partial","supported":false,"reason":"It names goto_next and Firewall Insights but omits folder association and assumes deny logging was disabled."}
+{"tag":"e0b0dea729f1","grade":"incorrect","supported":false,"reason":"It suggests missing logging or monitoring causes inactivity and overlooks the required policy association with the folder."}
+{"tag":"16ae418e51a5","grade":"partial","supported":false,"reason":"It identifies logging for deny evidence but assumes this was the missing step and omits folder association, delegation and Firewall Insights."}
+{"tag":"576cfdf2a1e3","grade":"incorrect","supported":false,"reason":"It correctly identifies the 24-hour cache but contradicts the per-key requirement by claiming one rotation policy applies vault-wide."}
+{"tag":"dd6dcd50d448","grade":"partial","supported":false,"reason":"It gives separate renewal and the 24-hour delay but omits notifications and wrongly describes a secret-reading role as managing values."}
+{"tag":"3fce2dedb0c0","grade":"partial","supported":true,"reason":"It correctly rejects a single policy and gives separate renewal and the 24-hour delay but omits certificate contact notifications and per-key version creation."}

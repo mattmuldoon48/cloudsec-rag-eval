@@ -1,0 +1,12 @@
+{
+  "version": "2.6",
+  "corpus": "82f62533ebae77e490f9ba72f6365f63a811598487cab22bbd9919fc23f3f70f",
+  "sample": "All V2.3 existing tickets absent from V2.4 and V2.5 scored groups. Previously used in retrieval studies.",
+  "cases": "f30da758f1b8af811efbeaa5fba2200d72e2e7a21f38f94dc5a6b8a04a2aa8df",
+  "packets": "bf83cffa66e27fde6d5dcddbab96152465bcfefeb44cb768a274122d79012ca4",
+  "instruction": "Resolve the user's exact situation using only the supplied notes. Address every requested decision separately, including any conditions, limits or exceptions that change the result. Apply the rules to the facts given. Keep the precise names and numbers from the evidence. Omit unrelated controls. Write 1 to 4 short lines, one finding per line, with the supporting note number(s) like [2] on every line. No headings or introduction. If a requested detail is absent, say what is missing without guessing. If nothing answers the question, reply only INSUFFICIENT EVIDENCE. Stay under 85 words.",
+  "rubric": "14a62296a6b9a304495a22ea33d24626c73026ece9af10955e6bd62debc273ba",
+  "primary": "Paired change in both-correct-and-supported count between fixed ten and adaptive. Compare context words, complete inputs and citation coverage separately.",
+  "secondary": "Same-depth controls, cloud breakdowns and two-sided exact McNemar tests. Local structured generation compared separately with the original 9B responses on all 12 V2.5 tickets.",
+  "allocation": "Six shuffled sessions of 36 questions, balanced by cloud and arm. Each pair goes to distinct sessions. Reviewers see only anonymous answers, references and the supplied evidence for each candidate."
+}
