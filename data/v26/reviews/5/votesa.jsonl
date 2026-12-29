@@ -1,0 +1,36 @@
+{"tag": "46105777e936", "grade": "correct", "supported": true, "reason": "It distinguishes automatic deletion of the identity from manual cleanup of orphaned storage roles."}
+{"tag": "631cb0954be2", "grade": "correct", "supported": true, "reason": "It covers continuous backup into the original account, a second layer using a Key Vault key and DNS updates through a zone group."}
+{"tag": "a946d0fefee0", "grade": "correct", "supported": true, "reason": "It specifies surviving capacity, more conservative autohealing than traffic diversion and promotion of the standby with user redirection."}
+{"tag": "9f79ce91acfa", "grade": "correct", "supported": true, "reason": "It requires explicit non-root Linux users, read-only container roots and transit encryption for all EFS volumes."}
+{"tag": "86ac8e6389d2", "grade": "correct", "supported": true, "reason": "It explains why the inherited unconditional folder role survives both project changes and still grants access after hours."}
+{"tag": "bf0688ca7b69", "grade": "correct", "supported": true, "reason": "It identifies both failures and requires UP status and CloudWatch logging on each tunnel."}
+{"tag": "6db88e047461", "grade": "correct", "supported": true, "reason": "It explains acknowledgment of a discarded duplicate and the need for a consumer to retrieve and complete dead letters."}
+{"tag": "52749bc674cc", "grade": "correct", "supported": true, "reason": "It selects Premium for both WAF rule types and names the origin owner as the required approver for private traffic."}
+{"tag": "bc39dc1c4ce3", "grade": "correct", "supported": true, "reason": "It covers on-demand Autokey keys, rings, accounts and grants while separating key administrators from data users."}
+{"tag": "87d179fecc77", "grade": "partial", "supported": true, "reason": "It correctly explains public access controls but lacks the shared user-assigned identity and storage account role scope absent from the notes."}
+{"tag": "b6d42d66cb8f", "grade": "correct", "supported": true, "reason": "It explains variable delivery times, default overwrite, the 8 to 24 hour data lag and daily budget evaluation."}
+{"tag": "e1eeb5f47b16", "grade": "correct", "supported": true, "reason": "It covers immutable user-managed locations and advance configuration of a delay that disables the version while recovery is possible."}
+{"tag": "184bf07b3020", "grade": "correct", "supported": true, "reason": "It gives the organization trust boundary, the read-only aggregator limit and the S3 Block Public Access override."}
+{"tag": "f618420224ce", "grade": "correct", "supported": true, "reason": "It specifies primary-only final backups, asynchronous replica lag and both bounds of the recovery window."}
+{"tag": "d79a4c14a664", "grade": "partial", "supported": true, "reason": "It explains the account-level Block Public Access override but leaves the backfill method unanswered because replication is absent from the notes."}
+{"tag": "cedb01709d10", "grade": "correct", "supported": true, "reason": "It specifies private endpoint DNS, stateful return traffic and separate inbound evaluation of new callbacks."}
+{"tag": "a6a0e2425e4f", "grade": "correct", "supported": true, "reason": "It recommends warm minimum instances, a startup probe and a service maximum with database headroom for short spikes."}
+{"tag": "a22e2b1a8850", "grade": "partial", "supported": true, "reason": "It explains the 128 KB threshold and daily prefix inventory but leaves expiry of existing objects unresolved."}
+{"tag": "b0ad90d6261d", "grade": "correct", "supported": true, "reason": "It covers exclusion of GetObject from history, who can create the organization trail and how to select S3 data events."}
+{"tag": "637bc25b4282", "grade": "correct", "supported": true, "reason": "It distinguishes control plane locks from blob deletion and recommends both blob and container soft delete in advance."}
+{"tag": "a139c6a16049", "grade": "partial", "supported": true, "reason": "It explains the compliance lock and continuing charges but omits the AWS Budgets forecast notification missing from the notes."}
+{"tag": "ca40a3857efd", "grade": "correct", "supported": true, "reason": "It covers centralized temporary roles, a non-granting permissions boundary and an SCP that also limits member root."}
+{"tag": "4d8627ca90e5", "grade": "correct", "supported": true, "reason": "It chooses standard snapshots for speed after deletion, places the schedule in the disk region and rules out overwriting the test instance."}
+{"tag": "3f54f78e2287", "grade": "partial", "supported": true, "reason": "It locates yesterday\u2019s noncurrent generation but omits how to combine both tests in one lifecycle Delete rule."}
+{"tag": "689fc0560b1c", "grade": "correct", "supported": true, "reason": "It pairs S3 Versioning for recoverable invoices with explicit CloudTrail S3 data events for PutObject."}
+{"tag": "ee0c02cd4144", "grade": "correct", "supported": true, "reason": "It combines Entra Workload ID federation of a projected token with a Key Vault CSI certificate mount."}
+{"tag": "1ac49b68832b", "grade": "correct", "supported": true, "reason": "It distinguishes synchronous HA commits from asynchronous reporting and directs all corrections to the writable primary."}
+{"tag": "41aec18a3d8a", "grade": "correct", "supported": true, "reason": "It explains why usage continues, distinguishes both optional threshold fields and selects detailed BigQuery export for VM costs."}
+{"tag": "3e00f7030d73", "grade": "correct", "supported": true, "reason": "It assigns Invoker on invoicing to the checkout runtime account and requires a Google-signed OIDC ID token with requests."}
+{"tag": "58dc5f0ee1b2", "grade": "correct", "supported": true, "reason": "It names all three checks, sets the delivery age and designated key parameters and rejects 180 days under the 365-day default."}
+{"tag": "bc7805c97c28", "grade": "correct", "supported": true, "reason": "It combines a conditional Repository Reader grant with Premium Private Link and warns that deleting untagged manifests can break digest pulls."}
+{"tag": "0d5804273f07", "grade": "partial", "supported": true, "reason": "It identifies Admin Activity and Data Access defaults but omits a log-based alert with a minimum notification interval."}
+{"tag": "3408e50fa29d", "grade": "correct", "supported": true, "reason": "It selects Service Health for maintenance, Application Insights Performance for bottlenecks and Traffic Manager Performance for low latency."}
+{"tag": "5700655efeab", "grade": "correct", "supported": true, "reason": "It links the spike to recorded compliance items from rule deletion and identifies dollar rankings in Cost Anomaly Detection."}
+{"tag": "4f3b5242747d", "grade": "correct", "supported": true, "reason": "It gives governance mode, a recurring restore testing plan and simultaneous S3 retention and legal hold on one version."}
+{"tag": "55f68b9bd385", "grade": "correct", "supported": true, "reason": "It gives issuer and audience validation, caller-based rate limiting with HTTP 429 and managed identity access to Key Vault."}
