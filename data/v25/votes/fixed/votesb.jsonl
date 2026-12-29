@@ -1,0 +1,24 @@
+{"tag":"ca9c2294033c","grade":"correct","supported":true,"reason":"It specifies private API access for admins, AKS data roles for Entra users and a common initiative through the Azure Policy add-on."}
+{"tag":"91c07da4795d","grade":"correct","supported":true,"reason":"It pairs Connection Monitor path and loss measurements with stored flow logs for endpoints, ports and throughput."}
+{"tag":"d194d0d21ee4","grade":"correct","supported":true,"reason":"It identifies the backup status failure on configuration changes and the periodic check for encryption with the matching key."}
+{"tag":"e3101fe2d4b6","grade":"correct","supported":true,"reason":"It explains layer 7 WAF coverage, firewall logging in Detection mode, Prevention mode and custom rule precedence."}
+{"tag":"cb401beda83b","grade":"correct","supported":true,"reason":"It separates path configuration tests from traffic observations and explains why sampled flow logs cannot account for every packet."}
+{"tag":"8bd6c2f1bd09","grade":"correct","supported":true,"reason":"It sets the zone requirement to three and requires both log types, identifying the third zone and flow logging as the missing changes."}
+{"tag":"12e6a9503b72","grade":"correct","supported":true,"reason":"It covers direct redirects on every HTTP listener, the invalid header setting and the approved ACL association and ARN restriction."}
+{"tag":"7787df5c6509","grade":"partial","supported":true,"reason":"It correctly organizes departments, environments and projects but leaves out the Shared VPC host and service project arrangement."}
+{"tag":"0e24fec3c0ad","grade":"correct","supported":true,"reason":"It explains why Azure DevOps needs a permitted path and how to collect vault identities, timestamps and operations in storage."}
+{"tag":"6dd70bf490ec","grade":"correct","supported":true,"reason":"It explains asynchronous replica lag and how a failover group preserves both listener names when moving databases together."}
+{"tag":"97bb223170d4","grade":"correct","supported":true,"reason":"It requires MFA for the remaining user and a physical second factor for root while disallowing virtual root MFA."}
+{"tag":"e9079f27d540","grade":"correct","supported":true,"reason":"It budgets for separate endpoint IPs, checks client DNS resolution and distinguishes firewall access from data authorization."}
+{"tag":"244635317096","grade":"correct","supported":true,"reason":"It explains why an existing role grant overrides the folder restriction and puts the ABAC condition on that role assignment."}
+{"tag":"78825e30faf9","grade":"correct","supported":true,"reason":"It covers archived release images, template-based managed instance groups and a trusted image policy limiting boot disk sources."}
+{"tag":"69c68d32d3b9","grade":"partial","supported":true,"reason":"It correctly defines the regional timeout counter and excludes request IDs but omits the latency distribution metric and duration extractor."}
+{"tag":"26db51171c08","grade":"correct","supported":true,"reason":"It applies both plan requirements to one rule and correctly separates the 30-day retention failure from the 60-day encryption failure."}
+{"tag":"9c2c0b686755","grade":"correct","supported":true,"reason":"It covers version-aware aliases, deployIfNotExists, managed identity permissions and remediation for existing resources."}
+{"tag":"c51c7ab35613","grade":"correct","supported":true,"reason":"It explains mandatory Shielded GKE Nodes in Autopilot and recommends checking Sandbox compatibility with Linux features and accelerators."}
+{"tag":"2e8ae800774a","grade":"correct","supported":true,"reason":"It identifies stage accessLogSettings, the default execution logging levels for every method and X-Ray tracing for the API."}
+{"tag":"05f4e9d3c2f2","grade":"correct","supported":true,"reason":"It covers the Storage Intelligence prerequisite, a single batch metadata update and system control of generation numbers."}
+{"tag":"7b7873d42d63","grade":"correct","supported":true,"reason":"It separates topic key management from the message storage policy required to restrict storage and processing regions."}
+{"tag":"9fca5cc4c327","grade":"correct","supported":true,"reason":"It keeps the review open because older public snapshots count and specifies that publiclyAccessible must be false on the instance."}
+{"tag":"c304af8e320f","grade":"correct","supported":true,"reason":"It distinguishes cluster monitoring from per-container logging and explains how secretKeys applies to names while excluding S3 values."}
+{"tag":"24446b37c79c","grade":"correct","supported":true,"reason":"It covers import into a new version, reversible disabling and recovery until destruction permanently discards the material."}
