@@ -1,0 +1,7 @@
+{
+  "type": "supplementary assistant comparison",
+  "selected": "all 24 scored items and 6 unscored examples",
+  "distribution": "random.Random(702) shuffle followed by even/odd indices",
+  "input": "same revised instruction and numbered notes, no reference or prior output",
+  "protocol": "Score in the same blind queues, preserve primary paired experiment unchanged. Assistant has a different inference and reasoning budget. No matched speed or token comparisons."
+}
