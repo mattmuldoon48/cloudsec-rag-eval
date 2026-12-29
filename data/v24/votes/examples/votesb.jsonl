@@ -1,0 +1,12 @@
+{"tag":"4162c59e3e5c","grade":"correct","supported":true,"reason":"It identifies the missing passwordless authentication method and accurately explains the secret access role and App Service reference in [2] and [4]."}
+{"tag":"cb7c650ccc57","grade":"incorrect","supported":false,"reason":"It asserts passwordless identity authentication without evidence and wrongly excludes passwords from the string secrets accepted in [1]."}
+{"tag":"9f695a78dbd8","grade":"correct","supported":true,"reason":"It covers recurring restore tests and validation from [4] and regular snapshots and same-Region recovery through EC2 from [1]."}
+{"tag":"1e634c9e546e","grade":"partial","supported":false,"reason":"It identifies restore tests and the correct zone scope, but [1] establishes neither the claimed AWS Backup limitation nor the required manual or policy workflow."}
+{"tag":"0b4ac4fd5ee3","grade":"partial","supported":false,"reason":"It recommends disabling anonymous reads and using a delegation SAS, but it misreads the service-level endpoints in [1] as blob-level and cites [2] for a time limit given in [3]."}
+{"tag":"7fe0ba7d6523","grade":"correct","supported":true,"reason":"It combines the account-wide anonymous access restriction in [4] with a scoped read link in [3] and the Shared Key exception in [2]."}
+{"tag":"ee6098da8636","grade":"correct","supported":true,"reason":"It uses the always-recorded Admin Activity entries in [3] and explains matching, testing and routing notifications using [4]."}
+{"tag":"e2ed41847877","grade":"partial","supported":false,"reason":"The alert query is useful, but [3] says Admin Activity is always recorded and discusses Private Logs Viewer for Data Access entries."}
+{"tag":"c8070545d991","grade":"correct","supported":true,"reason":"It names the bucket control and explains how stricter account settings prevail, both supported by [1]."}
+{"tag":"d23b73b190ea","grade":"partial","supported":false,"reason":"It identifies Block Public Access, but the cited AWS Config checks in [2] and [3] cover only ACL use and TLS, leaving monitoring of that setting unsupported."}
+{"tag":"582e80508762","grade":"correct","supported":true,"reason":"It recommends a project lien and correctly explains the authorized removal condition in [1]."}
+{"tag":"f5d6d96a8a76","grade":"partial","supported":false,"reason":"It only suggests checking for a lien and advises avoiding cross-project dependencies even though [1] says they can trigger automatic protection."}
