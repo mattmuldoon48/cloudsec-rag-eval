@@ -6,7 +6,7 @@ This is a sanitized checked-in example copied from a real local run:
 reports/runs/run_official_notes_top5_2026-05-25T22-27-41Z_2590bdc2-a9d8-4a25-bd6b-7ff3cec8bbd0.json
 ```
 
-It is included to support the README metrics without committing generated answers.
+It supports the [V1 comparison](../../docs/evaluation.md#eval-coverage) and omits generated answers.
 
 ## Summary
 
