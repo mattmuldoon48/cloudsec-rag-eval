@@ -1,0 +1,779 @@
+{
+  "schema": "cloudsec-run/v2.3",
+  "method": "hybrid-adaptive",
+  "corpus": "82f62533ebae77e490f9ba72f6365f63a811598487cab22bbd9919fc23f3f70f",
+  "split": "transfer",
+  "rows": [
+    {
+      "id": "transfer_aws_001",
+      "question": "Our EC2 instance passed the public IP check, but its subnet still assigns public IPv6 addresses automatically. Does the instance result cover IPv6, and what should we change on the subnet?",
+      "required": [
+        "aws_v22_ec2_instance_no_public_ip",
+        "aws_v22_subnet_auto_assign_public_ip_disabled"
+      ],
+      "ranked": [
+        "aws_v22_subnet_auto_assign_public_ip_disabled",
+        "aws_v22_ec2_instance_no_public_ip",
+        "aws_v22_rds_instance_public_access_check",
+        "aws_v22_ec2_instance_managed_by_ssm",
+        "aws_v22_inspector_ec2_scan_enabled"
+      ],
+      "words": 171
+    },
+    {
+      "id": "transfer_aws_002",
+      "question": "We use the Athena engine. Our analysts want workgroup settings to win when a client supplies different settings. Security also requires encryption for stored data. What should I verify for each workgroup?",
+      "required": [
+        "aws_v22_athena_workgroup_encrypted_at_rest",
+        "aws_v22_athena_workgroup_enforce_workgroup_configuration"
+      ],
+      "ranked": [
+        "aws_v22_athena_workgroup_enforce_workgroup_configuration",
+        "aws_v22_athena_workgroup_encrypted_at_rest",
+        "gcp_v22_secret_scope",
+        "gcp_v22_hsm",
+        "gcp_v22_key_duties"
+      ],
+      "words": 185
+    },
+    {
+      "id": "transfer_aws_003",
+      "question": "We enabled automatic backups for an EFS file system and selected a required key in the encryption rule. What should I look for on the file system, and which of these AWS Config checks runs on a schedule?",
+      "required": [
+        "aws_v22_efs_automatic_backups_enabled",
+        "aws_v22_efs_encrypted_check"
+      ],
+      "ranked": [
+        "aws_v22_efs_automatic_backups_enabled",
+        "aws_v22_efs_encrypted_check",
+        "aws_v22_backup_recovery_point_encrypted",
+        "aws_v22_fsx_windows_audit_log_configured",
+        "aws_v22_ecs_task_definition_efs_encryption_enabled"
+      ],
+      "words": 157
+    },
+    {
+      "id": "transfer_aws_004",
+      "question": "An RDS instance is now private and the team checked every snapshot made since the change. Can we close the public access review if an older snapshot is still public? What should we verify on the instance itself?",
+      "required": [
+        "aws_v22_rds_instance_public_access_check",
+        "aws_v22_rds_snapshots_public_prohibited"
+      ],
+      "ranked": [
+        "aws_v22_rds_snapshots_public_prohibited",
+        "aws_v22_rds_instance_public_access_check",
+        "aws_v22_ebs_snapshot_public_restorable_check",
+        "aws_v22_ebs_snapshot_block_public_access",
+        "aws_rds_backups"
+      ],
+      "words": 190
+    },
+    {
+      "id": "transfer_aws_005",
+      "question": "All of our IAM users have MFA except one new hire. The account owner also uses a virtual MFA device for root sign-in. Which gaps do we need to close for the user coverage and root hardware requirements?",
+      "required": [
+        "aws_v22_iam_user_mfa_enabled",
+        "aws_v22_root_account_hardware_mfa_enabled"
+      ],
+      "ranked": [
+        "aws_v22_root_account_hardware_mfa_enabled",
+        "aws_v22_iam_user_mfa_enabled",
+        "aws_v22_cognito_user_pool_mfa_enabled",
+        "aws_v22_access_keys_rotated",
+        "aws_v22_iam_user_unused_credentials_check"
+      ],
+      "words": 156
+    },
+    {
+      "id": "transfer_aws_006",
+      "question": "Our AWS Network Firewall deployment spans two zones and records alerts. We want AWS Config to check for three zones and capture gaps in both flow and alert logging. Which rule settings should we use, and what changes does the deployment need?",
+      "required": [
+        "aws_v22_netfw_logging_enabled",
+        "aws_v22_netfw_multi_az_enabled"
+      ],
+      "ranked": [
+        "aws_v22_netfw_multi_az_enabled",
+        "aws_v22_netfw_logging_enabled",
+        "gcp_v22_firewall_logging",
+        "aws_v22_appconfig_deployment_strategy_minimum_final_bake_time",
+        "gcp_v22_firewall_insights",
+        "aws_v22_route53_query_logging_enabled",
+        "aws_v22_codedeploy_auto_rollback_monitor_enabled",
+        "azure_alerts",
+        "azure_v22_waf_monitor",
+        "azure_v22_logs_silence",
+        "aws_config_rules",
+        "aws_v22_vpc_flow_logs_enabled",
+        "aws_v22_step_functions_state_machine_logging_enabled",
+        "aws_v22_ec2_vpn_connection_logging_enabled",
+        "aws_v22_s3_bucket_logging_enabled"
+      ],
+      "words": 553
+    },
+    {
+      "id": "transfer_aws_007",
+      "question": "One rule in our AWS Backup plan meets the required frequency but keeps backups too briefly. The other keeps them long enough but runs too rarely. We also found an encrypted recovery point that expires after 30 days and an unencrypted one that lasts 60 days. Which checks fail under the default recovery point retention setting?",
+      "required": [
+        "aws_v22_backup_plan_min_frequency_and_min_retention_check",
+        "aws_v22_backup_recovery_point_encrypted",
+        "aws_v22_backup_recovery_point_minimum_retention_check"
+      ],
+      "ranked": [
+        "aws_v22_backup_recovery_point_minimum_retention_check",
+        "aws_v22_backup_recovery_point_encrypted",
+        "aws_v22_backup_plan_min_frequency_and_min_retention_check",
+        "aws_backup_test",
+        "azure_backup",
+        "azure_v22_backup_deleted",
+        "azure_v22_sql_ltr",
+        "aws_backup_lock",
+        "aws_dynamo_pitr",
+        "aws_v22_docdb_cluster_backup_retention_check"
+      ],
+      "words": 454
+    },
+    {
+      "id": "transfer_aws_008",
+      "question": "We turned on Container Insights for our ECS cluster. An active task still has a logging finding even though the main container logs correctly. The sidecar has no log settings. We also load some environment variables from S3. What does AWS Config check at each level, and does the secret variable check cover those S3 values?",
+      "required": [
+        "aws_v22_ecs_container_insights_enabled",
+        "aws_v22_ecs_no_environment_secrets",
+        "aws_v22_ecs_task_definition_log_configuration"
+      ],
+      "ranked": [
+        "aws_v22_ecs_no_environment_secrets",
+        "aws_v22_ecs_container_insights_enabled",
+        "aws_v22_ecs_task_definition_log_configuration",
+        "aws_v22_ecs_containers_nonprivileged",
+        "aws_v22_elb_logging_enabled",
+        "gcp_v22_run_secret",
+        "aws_v22_s3_bucket_logging_enabled",
+        "aws_v22_ecs_task_definition_linux_user_non_root",
+        "aws_v22_ecs_containers_readonly_access",
+        "aws_v22_codebuild_project_envvar_awscred_check",
+        "aws_v22_eks_cluster_logging_enabled",
+        "aws_v22_step_functions_state_machine_logging_enabled",
+        "aws_v22_inspector_ecr_scan_enabled",
+        "aws_v22_aurora_mysql_cluster_audit_logging",
+        "aws_v22_guardduty_s3_protection_enabled"
+      ],
+      "words": 499
+    },
+    {
+      "id": "transfer_aws_009",
+      "question": "I can see access logs for our API Gateway REST API, but one method has execution logging turned off and the API has no traces. What do I need to review on the stage, on the methods and on the API to satisfy the three observability checks?",
+      "required": [
+        "aws_v22_api_gw_execution_logging_enabled",
+        "aws_v22_api_gw_xray_enabled",
+        "aws_v22_apigateway_stage_access_logs_enabled"
+      ],
+      "ranked": [
+        "aws_v22_api_gw_execution_logging_enabled",
+        "aws_v22_apigateway_stage_access_logs_enabled",
+        "aws_v22_api_gw_cache_enabled_and_encrypted",
+        "aws_v22_api_gw_xray_enabled",
+        "aws_v22_api_gwv2_authorization_type_configured"
+      ],
+      "words": 167
+    },
+    {
+      "id": "transfer_aws_010",
+      "question": "On our Application Load Balancer one HTTP listener forwards to another HTTP listener that redirects to HTTPS. We also need to discard malformed header fields and allow only an approved WAFv2 web ACL. What should I change or verify before the next review?",
+      "required": [
+        "aws_v22_alb_http_drop_invalid_header_enabled",
+        "aws_v22_alb_http_to_https_redirection_check",
+        "aws_v22_alb_waf_enabled"
+      ],
+      "ranked": [
+        "aws_v22_alb_http_to_https_redirection_check",
+        "aws_v22_alb_http_drop_invalid_header_enabled",
+        "aws_v22_alb_waf_enabled",
+        "aws_v22_api_gw_associated_with_waf",
+        "aws_v22_cloudfront_associated_with_waf",
+        "gcp_v22_ssl_policy",
+        "aws_v22_wafv2_logging_enabled",
+        "azure_v22_frontdoor_probe"
+      ],
+      "words": 285
+    },
+    {
+      "id": "transfer_aws_011",
+      "question": "Our CloudTrail event data store ingests live events from multiple Regions. Our only trail is also multi-Region but excludes KMS management events. How does AWS Config assess regional coverage for the store and the trail separately, and where does it look for evidence of KMS encryption?",
+      "required": [
+        "aws_v22_cloud_trail_encryption_enabled",
+        "aws_v22_cloudtrail_event_data_store_multi_region",
+        "aws_v22_multi_region_cloud_trail_enabled"
+      ],
+      "ranked": [
+        "aws_v22_multi_region_cloud_trail_enabled",
+        "aws_v22_cloudtrail_event_data_store_multi_region",
+        "aws_trail_history",
+        "aws_trail_org",
+        "aws_v22_cloud_trail_encryption_enabled",
+        "aws_trail_data",
+        "gcp_v22_key_location",
+        "gcp_replication"
+      ],
+      "words": 374
+    },
+    {
+      "id": "transfer_aws_012",
+      "question": "We removed public access from an SNS topic that sends to an SQS queue. The queue policy still grants public access and the queue has no dead-letter configuration. Where should we verify access on each resource, and what do we still need to change?",
+      "required": [
+        "aws_v22_sns_topic_no_public_access",
+        "aws_v22_sqs_queue_dlq_check",
+        "aws_v22_sqs_queue_no_public_access"
+      ],
+      "ranked": [
+        "aws_v22_sqs_queue_no_public_access",
+        "aws_v22_sns_topic_no_public_access",
+        "aws_v22_sqs_queue_dlq_check",
+        "aws_v22_lambda_dlq_check",
+        "azure_v22_bus_dead"
+      ],
+      "words": 169
+    },
+    {
+      "id": "transfer_azure_001",
+      "question": "An auditor needs to download one invoice from Azure Blob Storage today. We also want to identify requests that use links with excessive lifetimes before we start rejecting them. How should we handle the download and roll out the limit?",
+      "required": [
+        "azure_v22_storage_expiry",
+        "azure_v22_storage_sas"
+      ],
+      "ranked": [
+        "azure_v22_storage_expiry",
+        "azure_v22_storage_sas",
+        "azure_v22_blob_inventory",
+        "azure_blob_retention",
+        "azure_v22_api_throttle",
+        "azure_v22_storage_keys",
+        "azure_lifecycle",
+        "gcp_v22_signed_urls",
+        "azure_v22_storage_anonymous",
+        "azure_v22_storage_transport",
+        "azure_v22_events_capture",
+        "azure_blob_access",
+        "azure_tiers",
+        "azure_v22_blob_restore",
+        "azure_v22_storage_private"
+      ],
+      "words": 671
+    },
+    {
+      "id": "transfer_azure_002",
+      "question": "We're setting up a second Azure region for our build farm. Machines in both virtual networks need to talk privately and resolve the same internal domain. Workers are created and deleted daily. How can we keep their names current without running DNS servers?",
+      "required": [
+        "azure_v22_dns_auto",
+        "azure_v22_dns_zones",
+        "azure_v22_vnet_peer"
+      ],
+      "ranked": [
+        "azure_v22_dns_zones",
+        "azure_v22_dns_auto",
+        "azure_v22_cosmos_dns",
+        "azure_private_link",
+        "azure_v22_vnet_peer",
+        "azure_v22_firewall_dns",
+        "azure_v22_private_dns",
+        "gcp_v22_private_workers"
+      ],
+      "words": 343
+    },
+    {
+      "id": "transfer_azure_003",
+      "question": "The trusted services exception is on, but our Azure DevOps deployment pipeline still can't reach Key Vault through its firewall. What network assumption should we revisit, and what should we collect to review the next deployment's vault activity?",
+      "required": [
+        "azure_v22_vault_audit",
+        "azure_v22_vault_trusted"
+      ],
+      "ranked": [
+        "azure_v22_vault_trusted",
+        "azure_v22_vault_audit",
+        "azure_v22_vault_backup",
+        "azure_v22_vault_rotation",
+        "azure_v22_vault_strings"
+      ],
+      "words": 212
+    },
+    {
+      "id": "transfer_azure_004",
+      "question": "Our Azure checkout site sits behind Application Gateway v2 and already has DDoS Protection. We want to review suspicious web requests before enabling blocking. What extra protection should we configure, where can we inspect matches, and would our own rules run before the built-in ones?",
+      "required": [
+        "azure_v22_ddos_layers",
+        "azure_v22_waf_monitor",
+        "azure_v22_waf_precedence"
+      ],
+      "ranked": [
+        "azure_v22_ddos_layers",
+        "azure_v22_waf_monitor",
+        "azure_v22_waf_precedence",
+        "azure_v22_firewall_order",
+        "azure_v22_network_verify",
+        "azure_v22_vnet_asg",
+        "azure_policy",
+        "azure_v22_policy_delete",
+        "azure_v22_app_login",
+        "azure_v22_firewall_intelligence",
+        "azure_v22_frontdoor_waf",
+        "azure_v22_gateway_tls",
+        "azure_v22_app_scm",
+        "azure_v22_logs_availability",
+        "azure_nsg"
+      ],
+      "words": 597
+    },
+    {
+      "id": "transfer_azure_005",
+      "question": "Our reporting screen sometimes misses an order just committed to the Azure SQL primary. It reads from a geographic secondary. Is that expected, and how can we move several databases during a regional outage without editing all the read and write connection strings?",
+      "required": [
+        "azure_v22_sql_listener",
+        "azure_v22_sql_replica"
+      ],
+      "ranked": [
+        "azure_v22_sql_listener",
+        "azure_v22_sql_replica",
+        "azure_failover",
+        "gcp_sql_read_replicas",
+        "gcp_sql_ha",
+        "azure_v22_sql_rules",
+        "azure_redundancy",
+        "azure_v22_sql_audit"
+      ],
+      "words": 391
+    },
+    {
+      "id": "transfer_azure_006",
+      "question": "Our provisioning tools use different API versions, and the property we're checking has moved between versions. How can Azure Policy test it consistently, deploy a missing configuration from a template and catch up resources that were already deployed?",
+      "required": [
+        "azure_v22_policy_alias",
+        "azure_v22_policy_deploy",
+        "azure_v22_policy_remediate"
+      ],
+      "ranked": [
+        "azure_v22_policy_alias",
+        "azure_v22_policy_deploy",
+        "azure_v22_policy_related",
+        "gcp_v22_tags",
+        "azure_v22_policy_remediate",
+        "azure_policy",
+        "azure_v22_deployment_stack",
+        "azure_v22_policy_block",
+        "azure_v22_api_client_cert",
+        "azure_v22_policy_bundle",
+        "azure_v22_app_slots",
+        "azure_v22_policy_values",
+        "azure_v22_app_scm",
+        "gcp_v22_canary",
+        "azure_v22_blob_versions"
+      ],
+      "words": 602
+    },
+    {
+      "id": "transfer_azure_007",
+      "question": "We tightened the folder ACL in our Azure data lake, but a team with a broad read role can still open files there. Why does the role win, and where can we make its grant depend on attributes of the reader or resource?",
+      "required": [
+        "azure_v22_lake_acl",
+        "azure_v22_rbac_condition"
+      ],
+      "ranked": [
+        "azure_v22_lake_acl",
+        "azure_v22_rbac_condition",
+        "azure_blob_access",
+        "gcp_v22_managed_folder",
+        "gcp_allow_inheritance",
+        "azure_v22_vault_roles",
+        "azure_v22_rbac_fields",
+        "azure_locks"
+      ],
+      "words": 392
+    },
+    {
+      "id": "transfer_azure_008",
+      "question": "A new operations team is taking over our private AKS clusters. The nodes can reach the API, but the admins' workstations can't. With Private Link and Azure RBAC for Kubernetes in use, what do we need for admin connectivity, Entra user permissions and a common set of Kubernetes security checks across clusters?",
+      "required": [
+        "azure_v22_aks_authz",
+        "azure_v22_aks_policy",
+        "azure_v22_aks_private"
+      ],
+      "ranked": [
+        "azure_v22_aks_private",
+        "azure_v22_aks_authz",
+        "azure_v22_aks_policy",
+        "azure_v22_aks_workload",
+        "azure_v22_logs_private",
+        "azure_v22_aks_ranges",
+        "azure_v22_aks_local",
+        "azure_v22_aks_pods",
+        "gcp_v22_pod_identity",
+        "gcp_v22_cluster_isolation"
+      ],
+      "words": 400
+    },
+    {
+      "id": "transfer_azure_009",
+      "question": "Our Azure warehouse application slows down for a few minutes each afternoon. What should we enable to track packet loss and delays along the path, then look back at which endpoints and ports carried traffic and the throughput of those connections?",
+      "required": [
+        "azure_v22_network_monitor",
+        "azure_v22_network_records"
+      ],
+      "ranked": [
+        "azure_v22_network_monitor",
+        "azure_v22_network_records",
+        "azure_insights",
+        "azure_routing",
+        "gcp_v22_connectivity",
+        "azure_v22_storage_private",
+        "azure_v22_network_hop",
+        "azure_v22_vnet_service",
+        "azure_v22_firewall_order",
+        "gcp_v22_firewall_logging",
+        "azure_v22_sql_listener",
+        "azure_v22_network_verify",
+        "gcp_v22_flow_logs",
+        "azure_v22_nat_egress",
+        "azure_v22_ddos_layers"
+      ],
+      "words": 624
+    },
+    {
+      "id": "transfer_azure_010",
+      "question": "We're budgeting private addresses for an app that uses Blob and Queue on one Azure Storage account. Can we assume one address will cover both? A test client still resolves the service to a public IP, and a colleague says allowing its network in the storage firewall is enough to read the data. What should we check?",
+      "required": [
+        "azure_v22_private_dns",
+        "azure_v22_storage_firewall",
+        "azure_v22_storage_private"
+      ],
+      "ranked": [
+        "azure_v22_storage_private",
+        "azure_v22_storage_firewall",
+        "azure_v22_private_dns",
+        "azure_v22_storage_anonymous",
+        "azure_v22_app_endpoint",
+        "azure_private_link",
+        "azure_v22_storage_keys",
+        "azure_v22_storage_transport",
+        "azure_v22_cosmos_ip",
+        "azure_v22_aks_private",
+        "azure_v22_storage_sas",
+        "azure_blob_retention",
+        "gcp_v22_bucket_network",
+        "azure_v22_blob_scopes",
+        "azure_v22_sql_rules"
+      ],
+      "words": 622
+    },
+    {
+      "id": "transfer_azure_011",
+      "question": "We want to spend less on older Log Analytics records while keeping recent logs easy to query. During an investigation we may need to run full KQL repeatedly against one week of an older table. How should we store the logs and handle that week, including cleanup?",
+      "required": [
+        "azure_v22_logs_restore",
+        "azure_v22_logs_retention"
+      ],
+      "ranked": [
+        "azure_v22_logs_retention",
+        "azure_v22_logs_restore",
+        "azure_v22_logs_search",
+        "gcp_v22_analytics",
+        "azure_v22_logs_export",
+        "gcp_log_buckets",
+        "nist_logs",
+        "azure_v22_logs_transform",
+        "gcp_v22_table_expiry",
+        "aws_v22_cw_loggroup_retention_period_check",
+        "azure_alerts",
+        "gcp_audit",
+        "gcp_v22_bq_snapshot",
+        "gcp_log_alerts",
+        "azure_activity"
+      ],
+      "words": 705
+    },
+    {
+      "id": "transfer_azure_012",
+      "question": "We're releasing a web app on a Standard App Service plan. How can QA try the build at a separate address before cutover? Once it's live, we want to take unhealthy instances out of rotation and hear when customers in different regions might see slow or failed requests.",
+      "required": [
+        "azure_v22_app_check",
+        "azure_v22_app_slots",
+        "azure_v22_logs_availability"
+      ],
+      "ranked": [
+        "azure_v22_app_slots",
+        "azure_v22_app_check",
+        "azure_v22_app_scm",
+        "azure_v22_app_outbound",
+        "gcp_v22_startup_probe",
+        "azure_v22_logs_availability",
+        "azure_v22_app_endpoint",
+        "azure_v22_app_login",
+        "gcp_v22_project_boundary",
+        "azure_health",
+        "azure_v22_vnet_peer",
+        "azure_v22_app_secret",
+        "azure_v22_storage_private",
+        "azure_v22_ddos_layers",
+        "gcp_v22_build_approval"
+      ],
+      "words": 595
+    },
+    {
+      "id": "transfer_gcp_001",
+      "question": "Our Cloud Build job needs a password to download a package from a server reachable only on our VPC. What should we change so the job can reach the server and we can keep the password out of Git?",
+      "required": [
+        "gcp_v22_build_secrets",
+        "gcp_v22_private_workers"
+      ],
+      "ranked": [
+        "gcp_v22_build_secrets",
+        "gcp_v22_private_workers",
+        "gcp_v22_direct_egress",
+        "aws_v22_cognito_user_pool_password_policy_check",
+        "gcp_v22_impersonation",
+        "aws_v22_cognito_user_pool_mfa_enabled",
+        "gcp_v22_provenance",
+        "gcp_v22_build_approval"
+      ],
+      "words": 306
+    },
+    {
+      "id": "transfer_gcp_002",
+      "question": "An analyst is on our list of dataset readers, but her read just failed. We granted her role a few minutes ago. How can we independently check who has read grants and investigate her failed request?",
+      "required": [
+        "gcp_v22_analyzer",
+        "gcp_v22_iam_delays",
+        "gcp_v22_troubleshooter"
+      ],
+      "ranked": [
+        "gcp_v22_analyzer",
+        "azure_v22_rbac_condition",
+        "gcp_v22_authorized_dataset",
+        "gcp_conditions",
+        "gcp_v22_authorized_view",
+        "gcp_allow_inheritance",
+        "azure_v22_lake_acl",
+        "aws_iam_analyzer",
+        "azure_v22_vault_roles",
+        "aws_v22_lambda_dlq_check",
+        "gcp_sql_read_replicas",
+        "aws_iam_boundaries",
+        "azure_v22_rbac_deny",
+        "aws_rds_standby",
+        "azure_v22_vault_audit"
+      ],
+      "words": 747
+    },
+    {
+      "id": "transfer_gcp_003",
+      "question": "We publish through the global Pub/Sub endpoint. Our compliance team wants control of the encryption key and a say in where messages are stored and processed. Will choosing a key cover both requirements?",
+      "required": [
+        "gcp_v22_message_residency",
+        "gcp_v22_topic_cmek"
+      ],
+      "ranked": [
+        "gcp_v22_topic_cmek",
+        "gcp_v22_message_residency",
+        "gcp_v22_ordering",
+        "gcp_v22_schema",
+        "azure_v22_storage_cmk",
+        "gcp_v22_bucket_events",
+        "gcp_v22_subscription_filter",
+        "gcp_v22_bq_cmek",
+        "gcp_v22_key_location",
+        "azure_v22_cosmos_cmk"
+      ],
+      "words": 375
+    },
+    {
+      "id": "transfer_gcp_004",
+      "question": "Each department needs to manage its own production and test environments. Our application teams also want independent API settings, billing and permissions, while the network team wants to manage one network for all of them. How should we lay out our Google Cloud resources?",
+      "required": [
+        "gcp_v22_folders",
+        "gcp_v22_project_boundary",
+        "gcp_v22_shared_vpc"
+      ],
+      "ranked": [
+        "gcp_v22_project_boundary",
+        "gcp_v22_folders",
+        "gcp_organization_policy",
+        "gcp_v22_assured",
+        "gcp_v22_tags",
+        "gcp_v22_workload_account",
+        "gcp_v22_vpc",
+        "gcp_v22_role_types",
+        "gcp_v22_shared_vpc",
+        "gcp_v22_project_labels",
+        "gcp_v22_key_duties",
+        "aws_config_rules",
+        "gcp_v22_iap",
+        "azure_v22_api_identity",
+        "gcp_v22_service_agents"
+      ],
+      "words": 628
+    },
+    {
+      "id": "transfer_gcp_005",
+      "question": "Two VMs communicate intermittently. Support wants to check the configured path between them and see evidence of actual traffic. Can we also account for every packet this way?",
+      "required": [
+        "gcp_v22_connectivity",
+        "gcp_v22_flow_logs"
+      ],
+      "ranked": [
+        "gcp_v22_connectivity",
+        "gcp_v22_flow_logs",
+        "azure_v22_network_monitor",
+        "azure_v22_network_verify",
+        "azure_v22_network_hop",
+        "gcp_v22_pod_policy",
+        "azure_v22_aks_pods",
+        "gcp_v22_pga",
+        "azure_v22_app_check",
+        "azure_diagnostics"
+      ],
+      "words": 409
+    },
+    {
+      "id": "transfer_gcp_006",
+      "question": "Our Google Cloud application logs already include request duration, region and a unique request ID. We want a latency breakdown and a count of timeout errors by region without changing the app. How should we define the metrics, and should we include the request ID as a label?",
+      "required": [
+        "gcp_v22_log_counter",
+        "gcp_v22_log_distribution",
+        "gcp_v22_metric_labels"
+      ],
+      "ranked": [
+        "gcp_v22_metric_labels",
+        "gcp_v22_log_counter",
+        "gcp_v22_workload_account",
+        "gcp_v22_ops_agent",
+        "gcp_v22_armor",
+        "gcp_v22_requester_pays",
+        "gcp_v22_log_distribution",
+        "gcp_v22_min_instances",
+        "gcp_log_buckets",
+        "gcp_v22_storage_retry",
+        "gcp_v22_key_location",
+        "gcp_log_alerts",
+        "gcp_v22_project_labels",
+        "azure_insights",
+        "gcp_v22_service_usage"
+      ],
+      "words": 671
+    },
+    {
+      "id": "transfer_gcp_007",
+      "question": "We're reviewing a GKE Autopilot cluster that runs unfamiliar plug-ins in Pods. What can we tell reviewers about node identity and integrity, and what should we evaluate to isolate those plug-ins from the host kernel if some need accelerators?",
+      "required": [
+        "gcp_v22_sandbox",
+        "gcp_v22_shielded_nodes"
+      ],
+      "ranked": [
+        "gcp_v22_sandbox",
+        "gcp_v22_shielded_nodes",
+        "gcp_v22_node_scaling",
+        "gcp_v22_pod_identity",
+        "gcp_v22_pod_policy"
+      ],
+      "words": 187
+    },
+    {
+      "id": "transfer_gcp_008",
+      "question": "We want to rebuild a previous Compute Engine release if needed and manage the resulting VMs together. Teams can read public images, but boot disks must come from approved projects. How should we handle the release images, the fleet and that restriction?",
+      "required": [
+        "gcp_v22_image_archive",
+        "gcp_v22_image_policy",
+        "gcp_v22_mig_template"
+      ],
+      "ranked": [
+        "gcp_v22_image_policy",
+        "gcp_v22_image_archive",
+        "gcp_v22_mig_template",
+        "gcp_v22_vm_metadata",
+        "gcp_v22_delete_protection",
+        "gcp_snapshot_schedule",
+        "gcp_v22_canary",
+        "azure_v22_vm_launch"
+      ],
+      "words": 328
+    },
+    {
+      "id": "transfer_gcp_009",
+      "question": "We need to correct caching directives and add a custom release tag to millions of Cloud Storage objects. Can we do it in one job and assign our own generation numbers at the same time?",
+      "required": [
+        "gcp_v22_bulk_operations",
+        "gcp_v22_object_metadata"
+      ],
+      "ranked": [
+        "gcp_v22_object_metadata",
+        "gcp_versioning",
+        "gcp_v22_bulk_operations",
+        "gcp_v22_revision_traffic",
+        "gcp_v22_preconditions",
+        "gcp_replication",
+        "gcp_v22_canary",
+        "gcp_autoclass"
+      ],
+      "words": 378
+    },
+    {
+      "id": "transfer_gcp_010",
+      "question": "We're moving an application to Cloud KMS and want to keep its existing on-premises key material. During cutover we may need to suspend use of a version and bring it back. How do we do that, and when does retiring a version become irreversible?",
+      "required": [
+        "gcp_v22_key_disabled",
+        "gcp_v22_key_import",
+        "gcp_v22_key_retirement"
+      ],
+      "ranked": [
+        "gcp_v22_key_import",
+        "gcp_v22_key_disabled",
+        "gcp_v22_key_retirement",
+        "gcp_v22_key_location",
+        "gcp_v22_key_ring"
+      ],
+      "words": 208
+    },
+    {
+      "id": "transfer_gcp_011",
+      "question": "Our Cloud Run service reads a password from an environment variable. We want the running service to pick up the latest value on reads and our deployment workflow to start when a new version lands in Secret Manager. How can we arrange both?",
+      "required": [
+        "gcp_v22_run_secret",
+        "gcp_v22_secret_events"
+      ],
+      "ranked": [
+        "gcp_v22_run_secret",
+        "gcp_v22_secret_events",
+        "gcp_v22_runtime_iam",
+        "gcp_v22_secret_scope",
+        "gcp_v22_build_secrets",
+        "aws_v22_ecs_no_environment_secrets",
+        "gcp_secret_versions",
+        "gcp_rotation"
+      ],
+      "words": 370
+    },
+    {
+      "id": "transfer_gcp_012",
+      "question": "Our regional Pub/Sub pull subscriber handles only shipment updates. The event type is currently in the message body. We want Pub/Sub to select the right events, keep updates for each shipment in order and avoid repeat delivery after a successful acknowledgment. What should we change?",
+      "required": [
+        "gcp_v22_exactly_once",
+        "gcp_v22_ordering",
+        "gcp_v22_subscription_filter"
+      ],
+      "ranked": [
+        "gcp_v22_exactly_once",
+        "gcp_v22_ordering",
+        "gcp_v22_seek",
+        "gcp_v22_subscription_filter",
+        "azure_v22_grid_delivery",
+        "gcp_v22_bucket_events",
+        "gcp_v22_dead_letter",
+        "gcp_v22_retry_backoff",
+        "gcp_v22_schema",
+        "gcp_v22_message_residency",
+        "gcp_v22_secret_events",
+        "gcp_v22_cluster_events",
+        "gcp_v22_topic_cmek",
+        "gcp_v22_asset_feed",
+        "gcp_budget_events"
+      ],
+      "words": 586
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": "2.3",
+  "retrieval": {
+    "train": "661 V2.1 eligible development cases grouped by evidence set",
+    "target_retained": 0.98,
+    "depths": [
+      5,
+      8,
+      10,
+      15
+    ],
+    "folds": 5,
+    "policy": "First acceptable depth using grouped out-of-fold logistic regression, minimizing mean context words subject to retention of 98% of development successes at depth 15.",
+    "embedding_sha256": "72035255148896d95a3172fff38523b4d95af0a3986c946cdbf5591c0589c17f",
+    "test": "120 pre-existing V2 and V2.2 tickets. No new holdout claims."
+  },
+  "generation": {
+    "ids": [
+      "fresh_aws_001",
+      "fresh_aws_002",
+      "fresh_aws_011",
+      "fresh_aws_012",
+      "fresh_azure_001",
+      "fresh_azure_002",
+      "fresh_azure_011",
+      "fresh_azure_012",
+      "fresh_gcp_001",
+      "fresh_gcp_002",
+      "fresh_gcp_011",
+      "fresh_gcp_012"
+    ],
+    "packets_sha256": "eacc20437c60f6a4d9421419a6e9e90d2e640a5f0c53af17b19e6acf73308d41",
+    "context": "Original V2.2 top five hybrid",
+    "models": {
+      "qwen15": {
+        "name": "Qwen2.5-1.5B-Instruct Q4_K_M",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "size": 1117320736,
+        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      },
+      "qwen4": {
+        "name": "Qwen3-4B-Instruct-2507 Q4_K_M",
+        "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+        "size": 2497281120,
+        "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+      }
+    },
+    "reference_model": "frozen V2.2 Qwen3-0.6B",
+    "temperature": 0,
+    "seed": 410,
+    "max_tokens": 160,
+    "rubric_sha256": "9d7bc3615d04c2f4811936a6e520b0ad7b59e314b0dd36ac538df2b2684db94b",
+    "grade": "Two new independent, blinded AI reviewers per response. Both must find it fully correct and supported."
+  }
+}

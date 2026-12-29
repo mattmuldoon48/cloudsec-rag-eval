@@ -1,0 +1,15 @@
+{
+  "dataset": "ef5bcaab81185422cc25e75a57a39d53a4ffaef234cbfe0cb09de4b6f7ff0765",
+  "sha256": {
+    "policy.json": "9ddc74631611fe1aca6b390aba36a556fc0375c8751c1ef9e0c00d44e466c5a8",
+    "transfer.npz": "199ec3f5fd4864764e904b4377cff84c0407e3f6c462c9ee07ead3ed0022d18a",
+    "examples.npz": "ee9c5446c2ed64f948614a83a3b689450bb719ec4b736f1bdb74c18b5c077630",
+    "baseline.json": "5eef4beb476b22a4b1818cbf9b0def8720f67f06ae0a0095d7ac7796b98e3d6a",
+    "transfer-baseline.json": "48dc0fe7a4b93032756c9c741948f07715dd3f87f0a2efc71d010c66cfc94f51",
+    "generation/packets.jsonl": "91174699dab8fa54e83b4b05c9bcd3ee6945b7a99c01a413f2600831a67245f1",
+    "generation/qwen15.jsonl": "e136eaf0afe01834ae5970f3c77ee79cdc1dc390b2daf082abcbdd603ca49bdd",
+    "generation/qwen4.jsonl": "76111843b0b1bed77c47abbd50e3eb743f98ccea11081de2beab4b994edc8a89",
+    "generation/votesa.jsonl": "4a678c7f70cd035df646fdc840ca97d883c09919c8bdc2a467d458f1d93d8b24",
+    "generation/votesb.jsonl": "a836682572c57d848ddf192f545db0bf13a66cae9572722cfc45eea0a6c09ab8"
+  }
+}
