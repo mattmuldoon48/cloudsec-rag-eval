@@ -1,0 +1,24 @@
+{"tag":"88d3ea61844f","grade":"partial","supported":false,"reason":"It identifies the Entra user delegation SAS and account override but applies another cloud’s signed URL rationale to Azure."}
+{"tag":"5f672264c4c1","grade":"partial","supported":true,"reason":"It names user delegation SAS and confirms public reads can be stopped but omits the account-wide anonymous access setting."}
+{"tag":"31119d651505","grade":"partial","supported":true,"reason":"It suggests a short SAS and logging first but omits the one-blob read restriction and the expiration policy’s Block setting."}
+{"tag":"34ef02ca57ba","grade":"partial","supported":true,"reason":"It covers single-blob read access and the Log-to-Block rollout but omits limiting the auditor’s SAS to today and setting a policy maximum."}
+{"tag":"d87715d5368f","grade":"correct","supported":true,"reason":"It pairs the partner login through Workforce Identity Federation with a manager-approved entitlement for temporary elevated roles."}
+{"tag":"599b9e259a99","grade":"partial","supported":false,"reason":"It identifies federation and temporary PAM grants but treats justification or approval as mandatory without specifying the manager as the required approver."}
+{"tag":"9f4d71b70f73","grade":"partial","supported":true,"reason":"It identifies both access policies and the queue DLQ but omits removing the SQS public grant."}
+{"tag":"e41e3732fccc","grade":"partial","supported":false,"reason":"It omits removing the queue’s public grant and incorrectly says the notes lack Lambda dead-letter requirements."}
+{"tag":"bb75c0111338","grade":"partial","supported":true,"reason":"It covers slot validation and health checks but leaves regional performance alerts unanswered because those instructions are absent."}
+{"tag":"d3168ad7d15f","grade":"partial","supported":false,"reason":"It covers slot deployment and instance removal but proposes health probes and logs for regional monitoring without support."}
+{"tag":"3968a8b3f260","grade":"correct","supported":true,"reason":"It covers folder association, binding higher-level decisions, goto_next delegation, deny-rule logging and Firewall Insights."}
+{"tag":"671f1e204022","grade":"partial","supported":true,"reason":"It explains that creation alone has no effect but omits folder association, goto_next and enabling deny-rule logging."}
+{"tag":"44fe4a055c12","grade":"partial","supported":false,"reason":"It recommends a private pool and Secret Manager but falsely says the notes omit Cognito and impersonation details."}
+{"tag":"43d45d28a868","grade":"correct","supported":true,"reason":"It connects Cloud Build to the VPC through a private pool and directs the build to reference the password in Secret Manager."}
+{"tag":"e82c4ea267a6","grade":"incorrect","supported":false,"reason":"It correctly flags the overdue IAM key but wrongly calls the root key valid even though its existence fails the separate control."}
+{"tag":"f34637f8b968","grade":"partial","supported":true,"reason":"It applies the 90-day limit and root exclusion correctly but misses the separate failure for any root access key."}
+{"tag":"1eaaab329971","grade":"correct","supported":true,"reason":"It flags the unencrypted secondary artifact and plaintext AWS credentials and records the approved privileged project by name in exemptedProjects."}
+{"tag":"362944ab11ff","grade":"partial","supported":false,"reason":"It flags both issues and names exemptedProjects but asserts a lack of credential exceptions that the notes do not establish."}
+{"tag":"17f357709d20","grade":"partial","supported":true,"reason":"It explains the instance check’s IPv4 scope and the IPv6 change but omits disabling automatic public IPv4 assignment on the subnet."}
+{"tag":"cc07816a2a2d","grade":"partial","supported":true,"reason":"It correctly excludes IPv6 from the instance check but leaves out the subnet’s public IPv4 auto-assignment requirement."}
+{"tag":"57c06d2ee908","grade":"partial","supported":false,"reason":"It identifies all three effects but omits existing-resource remediation and HTTP 403 while assuming the response indicates a policy violation."}
+{"tag":"505edb59e46a","grade":"incorrect","supported":false,"reason":"It names the three effects but gives HTTP 400 for the rejected ARM request instead of HTTP 403 Forbidden."}
+{"tag":"76f63d575f5e","grade":"incorrect","supported":false,"reason":"It contradicts its exactly-once recommendation by claiming the delivery guarantee already applies without configuration."}
+{"tag":"440d7ce9fca5","grade":"partial","supported":true,"reason":"It covers attribute filtering, regional keyed publishing and exactly-once delivery but omits enabling subscription ordering and handling acknowledgment retries."}
