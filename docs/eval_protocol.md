@@ -9,7 +9,7 @@ The repository contains two local document sets under `data/raw_docs/`:
 - **Synthetic starter docs**: short, non-official sample notes used by the original starter eval (`data/eval_sets/cloudsec_eval_v1.jsonl`). These are useful for exercising the pipeline locally, but they should not be described as AWS, NIST, or production guidance.
 - **Official-source notes**: concise local notes derived from public AWS IAM, AWS CloudTrail, and NIST SP 800-61 Rev. 3 sources. These notes include source URLs in `data/doc_manifest.json`, but they are not full copies of the upstream documentation.
 
-The README metrics use the official-source-notes question set rather than the starter question set. This does not select an official-only retrieval corpus: with the default raw-document directory and manifest, index builds include both synthetic samples and official-source notes. Experiment names, `source_type`, and `is_official` do not filter indexed or retrieved documents. Synthetic samples can therefore appear as answer evidence. To evaluate an official-only corpus, prepare a separate raw-document directory and matching manifest, then build a separate index using the README's [alternate-corpus instructions](../README.md#ingest-an-alternate-corpus); treat those results as a different corpus experiment.
+The [V1 comparison](evaluation.md#eval-coverage) uses the official-source-notes question set. The default raw-document directory and manifest supply both synthetic samples and official-source notes. Experiment names, `source_type` and `is_official` do not filter the index or retrieved documents, so synthetic samples can appear as evidence. To evaluate an official-only corpus, prepare a separate directory and matching manifest, then follow the [alternate-corpus instructions](evaluation.md#ingest-an-alternate-corpus). Treat those results as a separate experiment.
 
 ## Chunking and retrieval setup
 
@@ -105,7 +105,7 @@ A question expecting one document scores `1.0` if that document appears in any r
 
 ### Replay saved rankings
 
-The [offline commands](../README.md#replay-the-comparison-offline) compute retrieval metrics from the document IDs preserved in rank order. Each position represents one chunk. Repeated document IDs consume separate positions. Keep the first k positions before deduplicating IDs for recall. If any row has fewer than k saved positions, the replay stops rather than extrapolating.
+The [offline commands](evaluation.md#replay-the-comparison-offline) compute retrieval metrics from the document IDs preserved in rank order. Each position represents one chunk. Repeated document IDs consume separate positions. Keep the first k positions before deduplicating IDs for recall. If any row has fewer than k saved positions, the replay stops rather than extrapolating.
 
 The May 25 runs share the same first three document IDs on every question. Keeping four positions from the saved top-five rankings yields 0.9467 mean recall. Questions 18 and 19 remain incomplete. No new answers were generated or judged. A test checks both reports against the 25 question definitions and counts which queries retrieved a synthetic source using the manifest's `is_official` field. That count measures exposure to synthetic evidence, regardless of whether an answer cited it.
 
