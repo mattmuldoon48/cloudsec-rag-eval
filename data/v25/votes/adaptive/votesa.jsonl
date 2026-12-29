@@ -1,0 +1,24 @@
+{"tag":"d3d95003a28f","grade":"correct","supported":true,"reason":"It extracts duration into a distribution, counts filtered timeouts and labels both by region to avoid a series per request."}
+{"tag":"c9898026d79e","grade":"correct","supported":true,"reason":"It requires direct HTTPS redirects, enables the header filter and limits wafWebAclIds to the attached approved ARN."}
+{"tag":"553cbe0ae207","grade":"correct","supported":true,"reason":"It applies both plan thresholds to one rule and distinguishes the 35-day retention failure from the encryption failure."}
+{"tag":"26adebcd075a","grade":"correct","supported":true,"reason":"It explains the Azure DevOps exclusion, the permitted network path and how to store identity, time and operation logs."}
+{"tag":"41ac5861958d","grade":"correct","supported":true,"reason":"It covers mandatory Shielded GKE Nodes and checks Linux and accelerator compatibility before using GKE Sandbox."}
+{"tag":"c582f6a0c4fb","grade":"correct","supported":true,"reason":"It covers the Storage Intelligence prerequisite, both batch metadata changes and system-assigned generation numbers."}
+{"tag":"6e51d022ee61","grade":"correct","supported":true,"reason":"It identifies the disabled backup policy failure, both check schedules and the required encryption and KMS key match."}
+{"tag":"16819ebec55f","grade":"correct","supported":true,"reason":"It pairs continuous loss and latency tests with path topology and locates the requested flow records in Azure Storage."}
+{"tag":"234d3d6201ef","grade":"correct","supported":true,"reason":"It specifies stage accessLogSettings, execution logging at accepted levels for every method and X-Ray tracing for the API."}
+{"tag":"a38fec4fca2e","grade":"correct","supported":true,"reason":"It separates control of the topic key from the policy restricting regional message storage and processing."}
+{"tag":"b0881947479a","grade":"correct","supported":true,"reason":"It separates departments and environments with folders, isolates project settings and centralizes networking through Shared VPC."}
+{"tag":"2f73594bd481","grade":"correct","supported":true,"reason":"It explains asynchronous replica lag and both stable listener names for a multi-database failover group."}
+{"tag":"70267a04ff9b","grade":"correct","supported":true,"reason":"It explains why the role grant takes precedence over ACLs and where to apply a supported ABAC condition."}
+{"tag":"9381e1b03a71","grade":"correct","supported":true,"reason":"It distinguishes configured paths from observed traffic and explains why sampled flow logs cannot cover every packet."}
+{"tag":"d3dc16201503","grade":"correct","supported":true,"reason":"It keeps the review open until the older public snapshot is fixed and checks that publiclyAccessible is false."}
+{"tag":"b6f836bd8303","grade":"correct","supported":true,"reason":"It covers key import, reversible disabling and permanent material loss only after destruction completes."}
+{"tag":"0e1c0b4e72b4","grade":"correct","supported":true,"reason":"It budgets for separate endpoints, checks client DNS and distinguishes public firewall access from read authorization."}
+{"tag":"5e3ce8692692","grade":"correct","supported":true,"reason":"It archives release images, groups template-based VMs and restricts boot image sources despite public read access."}
+{"tag":"145b3dc2b75a","grade":"correct","supported":true,"reason":"It sets the required zone count and both log types, then specifies adding a third zone and flow logging."}
+{"tag":"8a7d6ecf121e","grade":"correct","supported":true,"reason":"It covers version-aware aliases, deployIfNotExists, identity permissions and a remediation task for existing resources."}
+{"tag":"7ac5ce143c2f","grade":"correct","supported":true,"reason":"It distinguishes cluster monitoring from sidecar logging and explains that secretKeys excludes S3-loaded variables."}
+{"tag":"46f275c39383","grade":"correct","supported":true,"reason":"It covers the new hire under the all-user MFA rule and requires a physical second factor for root."}
+{"tag":"bbc1ebb8ddcf","grade":"correct","supported":true,"reason":"It explains layer 7 protection, firewall log review in Detection mode, later Prevention mode and custom rule precedence."}
+{"tag":"9558f18f74b5","grade":"correct","supported":true,"reason":"It specifies workstation access to private API endpoints, AKS data roles for Entra users and a shared policy initiative."}

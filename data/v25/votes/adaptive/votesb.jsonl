@@ -1,0 +1,24 @@
+{"tag":"0c69da1becfa","grade":"correct","supported":true,"reason":"It specifies a private endpoint path for admins, AKS data roles and a shared Azure Policy initiative with the add-on."}
+{"tag":"b1f29f228573","grade":"correct","supported":true,"reason":"It pairs Connection Monitor loss and latency tests with virtual network flow records in Azure Storage for endpoints, ports and throughput."}
+{"tag":"b2b19b1b2620","grade":"correct","supported":true,"reason":"It identifies the disabled backup status, both check schedules and the need for encryption with the matching KMS key."}
+{"tag":"d4f0a76b929f","grade":"correct","supported":true,"reason":"It covers layer 7 WAF protection, Detection and Prevention modes, firewall diagnostic logs and custom rule precedence."}
+{"tag":"f409e2df7b6f","grade":"correct","supported":true,"reason":"It distinguishes path checks from actual communication and explains why sampled VPC Flow Logs cannot capture every packet."}
+{"tag":"834648e3b9eb","grade":"correct","supported":true,"reason":"It specifies both Config rule parameters, the third zone and adding flow logs alongside alerts."}
+{"tag":"85c48513238c","grade":"correct","supported":true,"reason":"It requires direct HTTPS redirects on every HTTP listener, enables invalid header filtering and restricts the ALB to the approved WAFv2 ARN."}
+{"tag":"fdcdc4447a9f","grade":"correct","supported":true,"reason":"It delegates department folders with environment subfolders, separates application projects and attaches them to a Shared VPC host."}
+{"tag":"3ea4943879ff","grade":"correct","supported":true,"reason":"It explains the Azure DevOps exclusion and calls for a permitted network path and stored Key Vault logs of identities, times and operations."}
+{"tag":"06d9466f75bc","grade":"correct","supported":true,"reason":"It explains asynchronous replica lag and recommends a failover group with stable read-write and read-only listeners."}
+{"tag":"9afa3b125fe3","grade":"correct","supported":true,"reason":"It calls for MFA on the last IAM user and explains why root sign-in requires a physical factor."}
+{"tag":"57fd7b45822e","grade":"correct","supported":true,"reason":"It budgets for separate Blob and Queue IPs, checks client DNS and distinguishes firewall access from read authorization."}
+{"tag":"d45537664862","grade":"correct","supported":true,"reason":"It explains why the role grant takes priority over the ACL and places attribute conditions on the role assignment."}
+{"tag":"88fbafe8b3c0","grade":"correct","supported":true,"reason":"It archives release images, uses an instance template in a managed group and restricts boot images to trusted projects."}
+{"tag":"a9ac886d93aa","grade":"correct","supported":true,"reason":"It extracts durations for a distribution, counts filtered timeouts and avoids a time series per request by omitting the unique ID from regional labels."}
+{"tag":"92b4f30acbda","grade":"correct","supported":true,"reason":"It applies the single-rule plan requirement and correctly identifies the 30-day retention failure and the 60-day encryption failure."}
+{"tag":"dbcb48daff53","grade":"correct","supported":true,"reason":"It uses a version-aware alias, deployIfNotExists, managed identity permissions and a remediation task for existing resources."}
+{"tag":"5dbf68d24e1f","grade":"correct","supported":true,"reason":"It explains mandatory Shielded GKE Nodes in Autopilot and checks GKE Sandbox support for Linux features and accelerators."}
+{"tag":"5b40ab3293c3","grade":"correct","supported":true,"reason":"It checks stage accessLogSettings, enables execution logging for every method at accepted levels and calls for X-Ray tracing."}
+{"tag":"4f1fdd001f37","grade":"correct","supported":true,"reason":"It identifies the Storage Intelligence prerequisite, one batch job for editable metadata and the system-controlled generation numbers."}
+{"tag":"803d8781ffca","grade":"correct","supported":true,"reason":"It distinguishes topic key control through Cloud KMS from regional storage and processing limits through a message storage policy."}
+{"tag":"30ed3d7b3153","grade":"correct","supported":true,"reason":"It keeps the review open until older public snapshots are secured and verifies publiclyAccessible is false on the instance."}
+{"tag":"3feae18179a4","grade":"correct","supported":true,"reason":"It separates cluster monitoring from per-container logging, identifies the sidecar gap and explains why secretKeys excludes S3 variables."}
+{"tag":"ac3cf9d81352","grade":"correct","supported":true,"reason":"It covers import into a new version, reversible disabling and loss of key material when scheduled destruction finishes."}
