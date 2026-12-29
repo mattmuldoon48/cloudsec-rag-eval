@@ -1,0 +1,36 @@
+{"tag":"6a09a682c53a","grade":"partial","supported":true,"reason":"It identifies both failing checks and correctly records the project exception but leaves out removing the plaintext credentials."}
+{"tag":"3f580e84dc25","grade":"partial","supported":true,"reason":"It flags both issues and names the exemption list but omits the steps to remove the credentials and encrypt every output."}
+{"tag":"8cf1a752e7e4","grade":"partial","supported":false,"reason":"It identifies the findings and exemption list but invents a requirement to put justification in the list instead of specifying the project name."}
+{"tag":"d493667ed0a6","grade":"partial","supported":true,"reason":"It identifies restore and weekly legal hold reporting but omits the change feed prerequisite."}
+{"tag":"f775cbeb281c","grade":"correct","supported":true,"reason":"It gives all three prerequisites before point-in-time restore and specifies weekly Parquet inventory with legal hold data."}
+{"tag":"1233b168c924","grade":"partial","supported":true,"reason":"It lists the prerequisites and correct inventory report but omits configuring point-in-time restore itself."}
+{"tag":"6151bbc237c1","grade":"partial","supported":false,"reason":"It correctly rejects automatic label propagation but omits cost grouping and wrongly makes resource tags mandatory for all policy enforcement."}
+{"tag":"54020a64317c","grade":"correct","supported":true,"reason":"It separates team cost labels from conditional production tags and correctly explains that project labels do not propagate."}
+{"tag":"b0cf5caf2459","grade":"partial","supported":false,"reason":"It correctly explains label inheritance and suggests tags but overlooks team billing labels and wrongly rules out organization-level policy attachment."}
+{"tag":"95ca485a249c","grade":"correct","supported":true,"reason":"It identifies the Entra-backed user delegation SAS and the storage account restriction that overrides old public settings."}
+{"tag":"c1c06f5bbe0a","grade":"partial","supported":true,"reason":"It names the correct SAS and confirms public reads can be blocked but omits the account-wide anonymous access setting."}
+{"tag":"f4aef58fc393","grade":"partial","supported":false,"reason":"It identifies the correct SAS and account override but applies a Cloud Storage signed URL exception to Azure without support."}
+{"tag":"721ecb2e7166","grade":"partial","supported":true,"reason":"It gives the validator count and 30-minute threshold but omits the syntax or semantic validation requirement."}
+{"tag":"9d840d4f4adb","grade":"correct","supported":true,"reason":"It specifies at least one syntax or semantic validator and a final bake time of at least 30 minutes."}
+{"tag":"99190136f8a0","grade":"partial","supported":true,"reason":"It identifies both failing thresholds but leaves out what the required validator must check."}
+{"tag":"03f14558771b","grade":"partial","supported":true,"reason":"It covers federation and manager approval but omits defining temporary roles and having auditors request a grant against the entitlement."}
+{"tag":"4e06e1c46c56","grade":"partial","supported":true,"reason":"It covers external sign-in, temporary roles and manager approval but omits the auditors' request for a time-limited grant."}
+{"tag":"176c525d2715","grade":"correct","supported":true,"reason":"It covers partner federation, eligible auditors, temporary roles, manager approval and the time-limited grant request."}
+{"tag":"4908477523ad","grade":"partial","supported":true,"reason":"It correctly covers the dry run and Pub/Sub feed and acknowledges the missing snapshot guidance but leaves the year-long export requirement unanswered."}
+{"tag":"52af44ac5043","grade":"partial","supported":false,"reason":"It identifies dry run but invents a one-year feed scope and overlooks the documented Pub/Sub notification method."}
+{"tag":"670f8b7c020b","grade":"partial","supported":false,"reason":"It identifies the dry run and Pub/Sub feed but wrongly relies on built-in history for a year of snapshots."}
+{"tag":"6b90dcb5e0c0","grade":"correct","supported":true,"reason":"It names the daily interval parameter, diagnoses the missed rotation and requires a customer-managed key in the same account."}
+{"tag":"922f6cf037b6","grade":"partial","supported":true,"reason":"It names the interval parameter and success check but omits the missed deadline finding and the same-account key requirement."}
+{"tag":"2c7e6b0ea2bf","grade":"partial","supported":true,"reason":"It identifies the interval parameter and due-date check but omits the failure finding and the same-account restriction on the replacement key."}
+{"tag":"5dcf9ef70772","grade":"incorrect","supported":false,"reason":"It incorrectly clears the root key even though its existence fails the separate root key check regardless of age."}
+{"tag":"b0586a025de3","grade":"correct","supported":true,"reason":"It flags the overdue user key and correctly distinguishes the root rotation exemption from the prohibition on root keys."}
+{"tag":"9315ffec5406","grade":"correct","supported":true,"reason":"It applies the 90-day rotation check to the user key and the separate existence check to the root key."}
+{"tag":"0ff86e31143f","grade":"partial","supported":false,"reason":"It matches all three effects but omits managed-identity remediation and incorrectly gives HTTP 400 instead of 403."}
+{"tag":"fce6a9bedcbe","grade":"partial","supported":false,"reason":"It selects the correct effects but misses the remediation task and incorrectly reports a 400 response instead of 403 Forbidden."}
+{"tag":"c171924afb46","grade":"partial","supported":true,"reason":"It explains each effect and the remediation task but cannot supply the 403 status absent from the notes."}
+{"tag":"95e1d8bc5839","grade":"correct","supported":true,"reason":"It covers folder association, binding decisions, goto_next delegation, deny-rule logging and Firewall Insights."}
+{"tag":"a501ea7d7c04","grade":"partial","supported":false,"reason":"It identifies delegation and Firewall Insights but skips folder association and assumes without evidence that logging was disabled."}
+{"tag":"94c92190a6e9","grade":"partial","supported":true,"reason":"It explains why creation alone has no effect and mentions Firewall Insights but omits folder association, goto_next and instructions to enable deny-rule logging."}
+{"tag":"3fce2dedb0c0","grade":"partial","supported":true,"reason":"It covers separate certificate renewal and the 24-hour cache but omits per-key policies for new versions and notifications to contacts."}
+{"tag":"5ced0a052f4e","grade":"partial","supported":true,"reason":"It identifies the separate renewal workflow and cache duration but omits a policy per key and certificate contact notifications."}
+{"tag":"42f5e27cc0bb","grade":"correct","supported":true,"reason":"It explains per-key version creation, separate certificate renewal with contact notifications and the 24-hour secret cache."}

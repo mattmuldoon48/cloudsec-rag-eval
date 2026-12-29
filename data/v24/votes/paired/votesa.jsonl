@@ -1,0 +1,36 @@
+{"tag":"8c8a3e01e985","grade":"correct","supported":true,"reason":"It names the daily interval parameter, diagnoses the missed rotation and requires a same-account customer-managed key."}
+{"tag":"f6c4485b4ce3","grade":"partial","supported":true,"reason":"It identifies the interval and success checks but omits the same-account key requirement and the current failure."}
+{"tag":"48144b83ccbb","grade":"partial","supported":true,"reason":"It gives the days parameter and success check but omits the missed-deadline diagnosis and same-account restriction."}
+{"tag":"9f6443748571","grade":"partial","supported":false,"reason":"It identifies the right SAS and account override but imports a Cloud Storage signed-URL exception into Azure advice."}
+{"tag":"8e0244f9d0b4","grade":"correct","supported":true,"reason":"It identifies the Entra-backed user delegation SAS and explains how account-wide restrictions override old public settings."}
+{"tag":"5f672264c4c1","grade":"partial","supported":true,"reason":"It names the correct SAS and confirms reads can be blocked but omits the Entra backing and account-wide setting."}
+{"tag":"505edb59e46a","grade":"incorrect","supported":false,"reason":"Despite matching the three effects, it gives HTTP 400 for the rejected ARM request instead of the required 403."}
+{"tag":"359217874c18","grade":"incorrect","supported":false,"reason":"It maps the effects correctly but directly contradicts the expected 403 Forbidden response by asserting HTTP 400."}
+{"tag":"f20dac1c35ef","grade":"partial","supported":true,"reason":"It explains all three effects and remediation but correctly observes that the notes omit the requested HTTP status."}
+{"tag":"652ee0f293ed","grade":"partial","supported":true,"reason":"It identifies the validator count and 30-minute minimum but omits that the validator must check syntax or semantics."}
+{"tag":"42bb23d876f1","grade":"correct","supported":true,"reason":"It calls for at least one syntax or semantic validator and a final bake time of at least 30 minutes."}
+{"tag":"05a36e6bcbbc","grade":"partial","supported":true,"reason":"It gives the minimum count and bake threshold but leaves the required syntax or semantic validation unspecified."}
+{"tag":"07c41fceb30e","grade":"partial","supported":true,"reason":"It identifies point-in-time restore and weekly Parquet inventory but omits the required change feed."}
+{"tag":"735c75b52caf","grade":"correct","supported":true,"reason":"It lists all three prerequisites before point-in-time restore and specifies weekly Parquet inventory with legal holds."}
+{"tag":"6221bc5b442b","grade":"partial","supported":true,"reason":"It names the prerequisites and inventory report but omits configuring point-in-time restore itself."}
+{"tag":"e1f32710640f","grade":"correct","supported":true,"reason":"It separates project labels for team costs from production tags for policy enforcement and explains that labels do not propagate."}
+{"tag":"681ff94afefd","grade":"partial","supported":false,"reason":"It correctly rejects automatic label propagation but wrongly makes tag enforcement universal and omits cost grouping."}
+{"tag":"36c14a07ca29","grade":"partial","supported":false,"reason":"It recognizes label non-propagation but wrongly restricts policy attachment to projects and folders and omits team cost grouping."}
+{"tag":"fed6d872a279","grade":"incorrect","supported":false,"reason":"Despite identifying dry run and Pub/Sub, it recommends built-in history for a year when the limit is 35 days."}
+{"tag":"47549ea300a7","grade":"incorrect","supported":false,"reason":"It invents a one-year feed scope and denies evidence for notifications despite the explicit Pub/Sub instructions."}
+{"tag":"f3dbf11acc0c","grade":"partial","supported":true,"reason":"It explains the dry-run prerequisites and Pub/Sub feed but accurately notes the missing year-long snapshot instructions."}
+{"tag":"671f1e204022","grade":"partial","supported":true,"reason":"It correctly diagnoses creation alone as ineffective but omits folder association, goto_next and instructions for logging the deny."}
+{"tag":"5a0c562c757a","grade":"correct","supported":true,"reason":"It covers folder association, binding higher-level decisions, goto_next delegation, deny-rule logs and Firewall Insights."}
+{"tag":"a4c5f322c506","grade":"partial","supported":false,"reason":"It identifies goto_next and Firewall Insights but omits folder association and assumes without evidence that deny logging was disabled."}
+{"tag":"1eaaab329971","grade":"partial","supported":true,"reason":"It flags the secondary package and plaintext credentials and records the project name but omits the specific variables and corrective actions."}
+{"tag":"7e2d839c6bbf","grade":"partial","supported":false,"reason":"It identifies the issues and exemption list but invents a requirement to record written justification in that list."}
+{"tag":"1ea280b01813","grade":"correct","supported":true,"reason":"It flags any unencrypted output and both plaintext credential variables and explains how to list the approved project in exemptedProjects."}
+{"tag":"f831bf565b23","grade":"correct","supported":true,"reason":"It calls the 96-day IAM key overdue and distinguishes the root rotation exclusion from the violation caused by root key existence."}
+{"tag":"a1ce146d6e89","grade":"correct","supported":true,"reason":"It applies the 90-day user limit and correctly explains why the separate root check fails regardless of age."}
+{"tag":"e82c4ea267a6","grade":"incorrect","supported":false,"reason":"It correctly recognizes the user key is overdue but wrongly treats the existing root key as valid."}
+{"tag":"b1291c769dcb","grade":"correct","supported":true,"reason":"It covers partner federation, auditor eligibility, temporary roles, manager approval and a time-limited PAM grant request."}
+{"tag":"3e70edf4ba32","grade":"partial","supported":true,"reason":"It identifies federation and manager-approved temporary PAM access but omits defining eligible roles and requesting a grant against the entitlement."}
+{"tag":"d87715d5368f","grade":"partial","supported":true,"reason":"It covers partner federation, temporary roles and manager approval but omits how auditors request a time-limited grant."}
+{"tag":"f6a00f67365a","grade":"partial","supported":true,"reason":"It gives separate renewal and the 24-hour cache limit but omits per-key configuration and certificate contact notifications."}
+{"tag":"00ef48dca04f","grade":"partial","supported":true,"reason":"It correctly rejects a single policy and identifies renewal and caching but omits configuring each key and notifying contacts."}
+{"tag":"7a1885ce0787","grade":"correct","supported":true,"reason":"It explains per-key version rotation, separate certificate renewal with contact notifications and up to 24 hours of secret caching."}
