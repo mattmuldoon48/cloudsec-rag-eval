@@ -1,0 +1,24 @@
+{"tag":"98481d8d5caa","grade":"incorrect","supported":false,"reason":"The delegation SAS is right, but Cloud Storage public access prevention is the wrong control for Azure containers."}
+{"tag":"1ae003f7a4c7","grade":"partial","supported":false,"reason":"It identifies both Azure controls but incorrectly applies Cloud Storage service account signing rules to the Azure scenario."}
+{"tag":"cd82d23373a8","grade":"partial","supported":true,"reason":"It explains the IPv4-only instance check but omits the need to disable automatic public IPv4 assignment on the subnet too."}
+{"tag":"5781d29bc155","grade":"correct","supported":true,"reason":"It explains why the instance result says nothing about IPv6 and directs the team to disable both address families on the subnet."}
+{"tag":"faa9ba0d12dc","grade":"partial","supported":true,"reason":"It covers the single-blob read and Log-to-Block rollout but omits today's validity window and setting the policy lifetime limit."}
+{"tag":"2d344300ecd8","grade":"partial","supported":true,"reason":"It recommends the scoped SAS and logging before blocking but omits both the download window and the expiration policy limit."}
+{"tag":"67940b9c1759","grade":"partial","supported":false,"reason":"It identifies federation and PAM but presents justification or approval as mandatory without specifying a manager-approved entitlement."}
+{"tag":"b9aefb6c704f","grade":"correct","supported":true,"reason":"It combines partner sign-in through Workforce Identity Federation with a time-limited PAM entitlement requiring manager approval."}
+{"tag":"b51d0ef2d478","grade":"correct","supported":true,"reason":"The private worker pool provides network access and the Secret Manager reference keeps the password out of Git."}
+{"tag":"b46c4b3ca383","grade":"partial","supported":false,"reason":"It recommends the private pool and secret reference but falsely claims the notes omit Cognito and impersonation details."}
+{"tag":"952cb124c7bc","grade":"incorrect","supported":false,"reason":"It correctly flags the overdue user key but wrongly calls the existing root key a pass when its presence fails the separate root control."}
+{"tag":"df8a1e6d4b9f","grade":"partial","supported":true,"reason":"It flags the 96-day key and excludes root from rotation but omits the failed root key existence check."}
+{"tag":"6903058848c9","grade":"correct","supported":true,"reason":"It flags the unencrypted secondary output and plaintext credentials and records the approved project name in exemptedProjects."}
+{"tag":"ed4caf11e1bb","grade":"correct","supported":true,"reason":"It flags both the unencrypted secondary package and plaintext credentials and identifies exemptedProjects for the privileged build."}
+{"tag":"81184672295f","grade":"partial","supported":false,"reason":"It names the three effects and remediation task but omits the managed identity and infers an ARM response description without giving HTTP 403."}
+{"tag":"2649b2402298","grade":"partial","supported":false,"reason":"It names all three effects but omits the remediation task and identity and assumes the response explains the violation without identifying HTTP 403."}
+{"tag":"c3e599e6ffef","grade":"correct","supported":true,"reason":"It covers folder association, binding higher-level decisions, goto_next delegation, rule logging and Firewall Insights."}
+{"tag":"f1f5fc71cfb4","grade":"correct","supported":true,"reason":"It explains folder enforcement and delegation and identifies deny-rule logging and Firewall Insights for the two reviews."}
+{"tag":"919595bce083","grade":"incorrect","supported":false,"reason":"It contradicts its exactly-once recommendation by claiming Pub/Sub already guarantees the required delivery behavior without changes."}
+{"tag":"7cbf745944f1","grade":"partial","supported":true,"reason":"It covers attributes, regional publishing, ordering keys and exactly-once delivery but omits enabling subscription ordering and handling acknowledgment state and IDs."}
+{"tag":"d61a3fc8aa39","grade":"incorrect","supported":false,"reason":"It asks the team to verify that SNS grants public access even though the grant was removed and fails to direct removal of the SQS grant."}
+{"tag":"b61fc198aafb","grade":"partial","supported":false,"reason":"It checks both policies and adds the DLQ but omits removing the SQS public grant and falsely says Lambda DLQ guidance is absent."}
+{"tag":"780dc2acd3ea","grade":"partial","supported":false,"reason":"It covers slot testing and health checks but substitutes Cloud Run startup advice for multi-region availability and latency alerts."}
+{"tag":"7a4724e93a4c","grade":"partial","supported":true,"reason":"It covers slot testing and instance health checks and accurately notes that regional alerting instructions are missing."}
