@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CloudSecRAG · Reference review</title>
+<style>
+:root{--ink:#173047;--dim:#50667b;--line:#d6e1e9;--accent:#006d59;--light:#ebf7f2;--paper:#fff;--error:#973d23}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+button,textarea,select,input{font:inherit;color:inherit}
+button,textarea,select,input[type=text]{border:1px solid #afbfce;border-radius:8px;padding:9px 14px;background:white}
+button{font-weight:640;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2191ce;outline-offset:3px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:2px 0}
+input[type=text],textarea,select{display:block;width:100%;margin:6px 0 12px;padding:10px;resize:vertical;font-size:16px}
+a{color:#195c86;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.8px;line-height:1.25}
+h2{font-size:19px;line-height:1.4;letter-spacing:-.24px}
+h3{font-size:16px;line-height:1.4}.small,small{font-size:13px;line-height:1.5;color:var(--dim)}
+.wrap{max-width:1180px;margin:auto;padding-inline:30px}
+header{background:#112f43;color:#fff}
+header .wrap{padding-top:19px;padding-bottom:19px}
+.logo,.row,.nav,.check,.count{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:18px;font-weight:740;letter-spacing:-.5px}.logo b{color:#82e3c5}
+.version{color:#c6dce9;font-size:12px;border:1px solid #487284;padding:2px 9px;border-radius:6px;letter-spacing:.3px}
+.row{justify-content:space-between}
+.btn{border:1px solid var(--accent);background:var(--accent);color:white}
+.btn:not(:disabled):hover{background:#005948;color:white}
+header .btn{background:#98ecd0;color:#143a38;border-color:#98ecd0}
+header .btn:not(:disabled):hover{color:#133c3b;background:#bcf4e2}
+.intro{padding-top:28px;padding-bottom:22px}
+.intro p{color:var(--dim);max-width:730px;margin-top:6px}
+.count{color:var(--dim);font-size:14px}
+progress{accent-color:var(--accent);width:142px;height:12px;max-width:100%}
+main{display:grid;grid-template-columns:248px 1fr;gap:22px;padding-bottom:36px}
+main>div{min-width:0}article{overflow-wrap:anywhere}
+aside,article,.decision,dialog{background:#fff;border-radius:14px;border:1px solid var(--line)}
+aside{align-self:start;padding:15px}
+article,.decision{padding:24px;min-width:0}
+aside h2{margin-bottom:9px;font-size:17px}
+#queue{display:grid;gap:4px}
+#queue button{padding:10px;text-align:left;border:1px solid transparent;display:grid;gap:3px;min-width:0;font-size:13px;font-weight:600;color:#345064}
+#queue button:hover{background:#f2f6f7}
+#queue button[aria-current=true]{background:#ebf7f2;border-color:#8ac9b7;color:#065944}
+#queue small{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:430;font-size:12px}
+#queue .row{gap:4px}
+.tag{padding:2px 8px;font-size:11px;font-weight:670;letter-spacing:.1px;color:#51667b;background:#edf2f6;border-radius:6px}
+.tag.done{background:#dbf1e9;color:#035846}
+.tag.draft{background:#fff1d1;color:#88510d}
+.kicker{font-size:12px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+#question{font-weight:630;font-size:19px;margin:13px 0;letter-spacing:-.3px}
+.answer{padding:14px 16px;background:#eff4f8;border-radius:10px;margin-bottom:22px}
+.answer p{margin-top:5px}
+.source{border-top:1px solid var(--line);padding:16px 0 0;margin-top:14px}
+.source p{margin-top:6px}
+.source .row{margin:12px 0 0}
+.source a{font-weight:600;font-size:14px}
+.source mark{background:#fff2c9;color:inherit;padding:0 1px}
+.check{cursor:pointer;align-items:flex-start;flex-wrap:nowrap;font-size:14px;font-weight:570}
+.decision{margin-top:16px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{padding:0;font-size:19px;font-weight:700}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#choices label{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:11px;border-radius:8px;cursor:pointer;font-size:14px}
+#choices label:has(:checked){background:var(--light);border-color:var(--accent)}
+#choices small{display:block;font-size:12px}
+#choices input{accent-color:var(--accent);width:16px;height:16px;flex:none;margin:3px 0}
+#tip{margin-top:8px}
+#saveStatus,#draftStatus{font-size:13px;color:var(--dim)}
+#saveStatus,.warn{margin:10px 0;color:var(--error)}
+#saveStatus:empty,.warn:empty{display:none}
+.footer{padding:14px 4px 0}
+.mobile{display:none}
+[hidden]{display:none!important}
+dialog{max-width:min(92vw,480px);padding:24px;color:var(--ink)}
+dialog::backdrop{background:#0b233fc2}
+dialog p{margin:10px 0 16px}
+dialog .nav{margin-top:20px;justify-content:flex-end}
+#export{display:inline-flex;gap:8px;align-items:center}
+@media(max-width:920px){
+ main{grid-template-columns:1fr;gap:0}aside{display:none}.mobile{display:block}
+ .intro{padding-top:18px;padding-bottom:12px}.intro p{font-size:14px}
+ .wrap{padding-inline:18px}
+ #jump{margin-top:4px}.count{gap:6px}
+}
+@media(max-width:570px){
+ .wrap{padding-inline:12px}
+ article,.decision{padding:16px 14px}
+ header .wrap{padding-block:14px}.version{display:none}
+ #export{padding:9px 11px;font-size:14px}.logo{font-size:16px;gap:6px}
+ .count{width:100%}.count progress{flex:1}
+ #question{font-size:17px}
+ .source .row{display:grid;gap:10px}
+ #choices{grid-template-columns:1fr}
+ .nav{gap:6px}.decision button{padding:9px 11px;font-size:14px}
+ .decision .row{align-items:stretch}
+ .decision .row .btn{flex-grow:1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="logo"><svg width="25" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 25 6v7q0 8-12 14Q1 21 1 13V6Z" fill="#82e3c5"/><path d="m6 13 5 5 9-10" stroke="#113348" stroke-width="3" fill="none"/></svg><span>CloudSec<b>RAG</b></span><span class="version">V2.3</span></div>
+<button type="button" id="export" class="btn" disabled><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v11M5 8l5 5 5-5M2 13v5h16v-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>Export JSON</button>
+</div></header>
+<div class="intro wrap">
+<div class="row"><h1>Reference review</h1><div class="count" aria-live="polite"><progress value="0" max="12" aria-label="Tickets reviewed" id="progress"></progress><span id="meter"></span></div></div>
+<p>Check the proposed answer against each source. Save a decision for each ticket you review. Export includes saved decisions only.</p>
+</div>
+<noscript>Open this file in a browser with JavaScript enabled to review the tickets.</noscript>
+<main class="wrap">
+<aside><h2>Review queue</h2><div id="queue"></div></aside>
+<div>
+<div class="mobile"><label class="kicker" for="jump">Go to ticket</label><select id="jump"></select></div>
+<article id="case">
+<div class="row"><span id="identity" class="kicker"></span><span class="tag" id="state"></span></div>
+<h2 id="question" tabindex="-1"></h2>
+<div class="answer"><div class="kicker">Proposed answer</div><p id="answer"></p></div>
+<h2>Check the evidence</h2>
+<p class="small" id="sourceHelp">The highlights show excerpts from the local summaries. Follow each source link to verify the claim in the current documentation. Links require internet access.</p>
+<div id="sources"></div>
+</article>
+<div class="decision">
+<fieldset>
+<legend>Your decision</legend>
+<div id="choices">
+<label><input type="radio" name="decision" value="approve"><span><b>Approve</b><small>The answer is accurate and complete.</small></span></label>
+<label><input type="radio" name="decision" value="correct"><span><b>Revise answer</b><small>The same evidence supports a correction.</small></span></label>
+<label><input type="radio" name="decision" value="flag"><span><b>Flag for review</b><small>A claim or source needs investigation.</small></span></label>
+<label><input type="radio" name="decision" value="exclude"><span><b>Exclude</b><small>The ticket is unsuitable for evaluation.</small></span></label>
+</div>
+<div id="tip" class="small">Approval and revision require checking every source. Flagged and excluded tickets stay out of the verified set.</div>
+</fieldset>
+<div id="revision" hidden><label for="correction"><b>Revised answer</b></label><textarea id="correction" rows="5" maxlength="4000"></textarea></div>
+<label for="comment"><b>Reason for your decision</b></label>
+<textarea id="comment" rows="3" maxlength="2000" placeholder="Which details did you confirm, or what should change?" required></textarea>
+<div id="saveStatus" role="alert"></div>
+<div class="row">
+<div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+<button type="button" id="save" class="btn">Save &amp; continue</button>
+</div>
+</div>
+<div class="footer"><p id="draftStatus" role="status"></p>
+<p class="small">Edits reopen a saved decision as a draft. Export before changing devices. Keep sensitive information out of review notes.</p></div>
+</div>
+</main>
+<dialog id="confirm" aria-labelledby="title">
+<form id="download">
+<h2 id="title">Export your review</h2>
+<p id="counts"></p>
+<label for="reviewer">Reviewer name or alias</label>
+<input type="text" id="reviewer" maxlength="100" autocomplete="off" required>
+<label class="check"><input id="attested" type="checkbox" required><span>I personally reviewed the saved decisions and verified the sources marked as checked.</span></label>
+<div class="warn" id="problem" role="alert"></div>
+<div class="nav"><button type="button" id="cancel">Cancel</button><button class="btn" type="submit">Download JSON</button></div>
+</form>
+</dialog>
+<script type="application/json" id="data">__REVIEW_QUEUE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent),tickets=data.tickets;
+const localKey='cloudsec-feedback-'+data.queue;
+const providers={aws:'AWS',azure:'Azure',gcp:'Google Cloud'};
+const decisions={approve:'Approved',correct:'Revised',flag:'Flagged',exclude:'Excluded'};
+const radios=[...document.querySelectorAll('input[name=decision]')];
+let current=0,entries={},storage=true;
+function el(tag,text,classname){
+ const node=document.createElement(tag);node.textContent=text;if(classname)node.className=classname;return node;
+}
+function persist(){
+ try{localStorage.setItem(localKey,JSON.stringify(entries));storage=true;}
+ catch{storage=false;}
+ $('draftStatus').textContent=storage?'Progress saved in this browser for this file.':'Local storage is unavailable. Keep this tab open and export saved decisions before closing.';
+}
+function validText(value,max){
+ return typeof value==='string'&&value===value.trim()&&value.length>0&&value.length<=max&&!/[\p{C}\p{Zl}\p{Zp}\p{Zs}]/u.test(value.replace(/[ \n]/g,''));
+}
+function problem(t,r){
+ if(!r||r.id!==t.id||!Object.hasOwn(decisions,r.decision))return 'Choose a decision first.';
+ const ids=t.sources.map(n=>n.id);
+ if(!Array.isArray(r.checked)||!r.checked.every(id=>ids.includes(id))||r.checked.length!==new Set(r.checked).size)return 'Check your source selections.';
+ if(['approve','correct'].includes(r.decision)&&r.checked.length!==ids.length)return 'Verify each linked source before approving or revising the answer.';
+ if(r.decision==='correct'&&(!validText(r.correction,4000)||r.correction===t.answer||!/[\p{L}\p{N}]/u.test(r.correction)))return 'Enter the revised answer supported by these sources.';
+ if(!validText(r.comment,2000))return 'Explain your decision before saving.';
+ return '';
+}
+function value(){
+ const t=tickets[current];
+ return {id:t.id,decision:radios.find(n=>n.checked)?.value||'',checked:[...$('sources').querySelectorAll('input:checked')].map(n=>n.value),
+ comment:$('comment').value.trim(),correction:$('correction').value.trim()};
+}
+function finalized(t){
+ const e=entries[t.id];
+ if(!e||e.saved!==true||problem(t,e))return null;
+ return {id:t.id,decision:e.decision,checked:e.checked,comment:e.comment,correction:e.decision==='correct'?e.correction:''};
+}
+function records(){return tickets.map(finalized).filter(Boolean);}
+function badge(t){
+ const e=finalized(t);
+ if(e)return [decisions[e.decision],'done'];
+ return entries[t.id]?['Draft','draft']:['Pending',''];
+}
+function sidebar(){
+ const n=records().length;
+ $('progress').max=tickets.length;$('progress').value=n;$('meter').textContent=n+' of '+tickets.length+' saved';
+ $('export').disabled=!n;
+ const [label,cls]=badge(tickets[current]);$('state').textContent=label;$('state').className='tag '+cls;
+ tickets.forEach((t,i)=>{
+   const [label,cls]=badge(t),b=$('queue').children[i],flag=b.querySelector('.tag');
+   b.setAttribute('aria-current',String(current===i));
+   flag.textContent=label;flag.className='tag '+cls;
+   $('jump').options[i].textContent=(i+1)+' · '+providers[t.provider]+' · '+t.sources.length+' sources · '+label;
+ });
+}
+function show(i,focus=true){
+ current=i;
+ const t=tickets[i],r=entries[t.id]||{};
+ $('jump').value=i;$('identity').textContent=providers[t.provider]+'  /  '+t.id+'  ·  '+(i+1)+' of '+tickets.length;
+ $('question').textContent=t.question;$('answer').textContent=t.answer;
+ $('sources').replaceChildren();
+ t.sources.forEach((n,k)=>{
+   const section=el('section','','source');
+   section.append(el('h3',(k+1)+'. '+n.title));
+   const p=el('p',''),start=n.text.indexOf(n.excerpt);
+   p.append(n.text.slice(0,start),el('mark',n.excerpt),n.text.slice(start+n.excerpt.length));
+   const link=el('a','Open '+new URL(n.url).hostname);link.href=n.url;link.target='_blank';link.rel='noopener noreferrer';
+   const control=el('label','','check'),box=el('input','');
+   box.type='checkbox';box.value=n.id;box.checked=!!r.checked?.includes(n.id);
+   control.append(box,'I checked source '+(k+1));
+   const row=el('div','','row');row.append(link,control);section.append(p,row);$('sources').append(section);
+ });
+ radios.forEach(b=>b.checked=r.decision===b.value);
+ $('revision').hidden=r.decision!=='correct';$('correction').value=r.correction??t.answer;$('comment').value=r.comment||'';
+ $('prev').disabled=i===0;$('next').disabled=i===tickets.length-1;$('saveStatus').textContent='';
+ $('save').textContent=records().length===tickets.length?'Save decision':'Save & continue';
+ sidebar();
+ if(focus){$('question').focus({preventScroll:true});$('case').scrollIntoView({block:'start'});}
+}
+function edit(){
+ const r=value();
+ entries[r.id]={...r,saved:false};$('revision').hidden=r.decision!=='correct';
+ $('saveStatus').textContent='';persist();sidebar();
+}
+document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input,textarea'))edit()});
+$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
+$('jump').onchange=()=>show(+$('jump').value);
+$('save').onclick=()=>{
+ const t=tickets[current],r=value(),err=problem(t,r);
+ if(err){$('saveStatus').textContent=err;return;}
+ entries[r.id]={...r,saved:true};persist();
+ for(let offset=1;offset<tickets.length;offset++){
+   const i=(current+offset)%tickets.length;
+   if(!finalized(tickets[i])){show(i);return;}
+ }
+ sidebar();$('save').textContent='Save decision';$('export').focus();$('export').click();
+};
+$('export').onclick=()=>{
+ const n=records().length;
+ if(!n)return;
+ const remaining=tickets.length-n;
+ $('counts').textContent='This file will include '+n+' saved '+(n===1?'decision':'decisions')+'. '+remaining+' of '+tickets.length+' tickets will remain unreviewed.';
+ $('attested').checked=false;$('problem').textContent='';$('confirm').showModal();
+};
+$('cancel').onclick=()=>$('confirm').close();
+$('download').onsubmit=e=>{
+ e.preventDefault();
+ const reviewer=$('reviewer').value.trim(),rows=records();
+ if(!validText(reviewer,100)||!rows.length||!$('attested').checked){$('problem').textContent='Enter your name or alias and confirm the review.';return;}
+ const obj={schema:data.schema,dataset:data.dataset,queue:data.queue,reviewer,attested:true,
+            exported_at:new Date().toISOString(),decisions:rows};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+'\n'],{type:'application/json'}));
+ const a=el('a','');a.href=url;a.download='CloudSecRAG_Review_'+obj.exported_at.replace(/[:.]/g,'-')+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);$('confirm').close();
+};
+tickets.forEach((t,i)=>{
+ const btn=el('button',''),line=el('span','','row');
+ line.append(el('span',String(i+1).padStart(2,'0')+' · '+providers[t.provider]),el('span','','tag'));
+ btn.append(line,el('small',t.sources[0].title));btn.title=t.question;btn.onclick=()=>show(i);$('queue').append(btn);
+ $('jump').add(new Option('',i));
+});
+try{
+ const previous=JSON.parse(localStorage.getItem(localKey)||'{}');
+ for(const t of tickets){
+  const r=previous?.[t.id];
+  if(r&&r.id===t.id&&Array.isArray(r.checked)&&typeof r.comment==='string'&&typeof r.correction==='string')entries[t.id]=r;
+ }
+}catch{storage=false;}
+if(storage)persist();else $('draftStatus').textContent='Storage unavailable. Export saved decisions before closing this file.';
+show(Math.max(0,tickets.findIndex(t=>!finalized(t))),false);
+</script>
+</body></html>
