@@ -1,0 +1,20 @@
+{
+  "experiment": "cloudsec-v2.2",
+  "base_corpus": "492aec00de41d1ea3e75f27d75708bfcf1cde5f5fa29b844c163e64df7cf0ceb",
+  "training": "bc74b810117ea2b75a34ed9bc55ddf5afcf968874262b4f617a05c031f723bc0",
+  "ranker_sha256": "07a724120d567a90fbd95302cf5d6936d9b8c949f2ae0b9f3bd96ed4c66aecb7",
+  "sources": {"minimum_total": 500, "providers": ["aws", "azure", "gcp"]},
+  "fresh_per_provider": {"2": 10, "3": 10},
+  "primary": "complete@5",
+  "methods": ["bm25", "rrf", "dense", "hybrid", "tuned"],
+  "comparisons": ["original tickets on 102 notes", "original tickets on expanded notes", "new tickets on expanded notes"],
+  "generation": {
+    "method": "hybrid",
+    "k": 5,
+    "models": ["qwen", "tinyllama"],
+    "temperature": 0,
+    "max_tokens": 160,
+    "seed": 410,
+    "reference_visible": false
+  }
+}
